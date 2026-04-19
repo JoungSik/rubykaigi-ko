@@ -254,15 +254,40 @@
   .lang-badge.ja { background: #fff0d0; color: #8a5a00; }
   .lang-badge.en { background: #d8e8ff; color: #1e4a8a; }
 
+  /* Abstract preview (2-line clamp) */
+  .abstract-preview {
+    font-size: 0.88rem;
+    color: #444;
+    line-height: 1.5;
+    margin-top: 6px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .more-btn {
+    margin-top: 8px;
+    background: transparent;
+    border: none;
+    padding: 2px 0;
+    color: var(--red);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+  }
+  .more-btn:hover { text-decoration: underline; }
+
+  /* Hidden-by-default details block, used for print only */
   .details {
+    display: none;
     margin-top: 10px;
     padding-top: 10px;
     border-top: 1px dashed rgba(0,0,0,0.12);
-    display: none;
     font-size: 0.9rem;
     color: #333;
   }
-  .talk.expanded .details { display: block; }
   .details .label {
     font-weight: 700;
     font-size: 0.78rem;
@@ -272,28 +297,100 @@
     margin-top: 6px;
     margin-bottom: 3px;
   }
-  .details .abstract {
-    line-height: 1.55;
-    white-space: pre-wrap;
+  .details .abstract { line-height: 1.55; white-space: pre-wrap; }
+  .details .abstract-en { font-size: 0.82rem; color: #666; margin-top: 6px; line-height: 1.5; }
+  .details .bio { font-size: 0.85rem; color: #555; }
+
+  /* Modal (session detail dialog) */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 12, 12, 0.55);
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    z-index: 1000;
+    padding: 40px 16px;
+    overflow-y: auto;
   }
-  .details .abstract-en {
-    font-size: 0.82rem;
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #fff;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 720px;
+    padding: 24px 28px 28px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+    position: relative;
+    margin: auto 0;
+  }
+  .modal-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    background: transparent;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
     color: #666;
-    margin-top: 6px;
-    line-height: 1.5;
+    padding: 6px 10px;
+    line-height: 1;
+    border-radius: 6px;
   }
-  .details .bio {
-    font-size: 0.85rem;
-    color: #555;
-  }
-  .toggle-hint {
-    font-size: 0.78rem;
+  .modal-close:hover { background: #f5f5f5; color: #000; }
+  .modal-meta {
+    font-size: 0.82rem;
     color: var(--muted);
-    margin-top: 4px;
-    user-select: none;
+    margin-bottom: 4px;
+    font-weight: 600;
   }
-  .toggle-hint::before { content: '▾ '; }
-  .talk.expanded .toggle-hint::before { content: '▴ '; }
+  .modal-title-ko {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 4px 0 6px;
+    color: #1a1a1a;
+    line-height: 1.3;
+  }
+  .modal-title-en {
+    font-size: 0.92rem;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 8px;
+  }
+  .modal-speaker { font-size: 0.95rem; color: #333; margin-bottom: 14px; }
+  .modal h3 {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    margin: 16px 0 6px;
+  }
+  .modal .abstract { line-height: 1.65; white-space: pre-wrap; color: #222; font-size: 0.95rem; }
+  .modal .abstract-en { line-height: 1.55; white-space: pre-wrap; color: #555; font-size: 0.85rem; }
+  .modal .bio { line-height: 1.55; white-space: pre-wrap; color: #444; font-size: 0.9rem; }
+  .modal-footer {
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 8px;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .modal-link {
+    color: var(--red);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .modal-link:hover { text-decoration: underline; }
+  @media (max-width: 640px) {
+    .modal-backdrop { padding: 0; }
+    .modal { border-radius: 0; min-height: 100vh; padding: 20px 18px 28px; }
+  }
+  body.modal-open { overflow: hidden; }
 
   /* My Schedule */
   .my-schedule-empty {
@@ -326,7 +423,7 @@
   footer a { color: var(--red); }
 
   @media print {
-    .tabs, .toolbar, .star-btn, .toggle-hint, header { display: none !important; }
+    .tabs, .toolbar, .star-btn, .more-btn, .abstract-preview, .modal-backdrop, header { display: none !important; }
     section.day { display: block !important; page-break-inside: avoid; }
     .talk { break-inside: avoid; }
     body { background: #fff; }
@@ -349,16 +446,21 @@
 </nav>
 
 <div class="toolbar">
-  <div class="hint">카드 제목을 누르면 상세 내용이 펼쳐지고, ⭐ 별 아이콘을 누르면 내 스케줄에 담깁니다.</div>
+  <div class="hint">카드를 누르면 세부 정보가 열리고, ⭐ 별을 누르면 내 스케줄에 담깁니다.</div>
   <div class="actions">
-    <button class="btn" id="btn-expand-all">모두 펼치기</button>
-    <button class="btn" id="btn-collapse-all">모두 접기</button>
     <button class="btn danger" id="btn-clear">내 스케줄 초기화</button>
-    <button class="btn primary" id="btn-print">인쇄 / PDF 저장</button>
+    <button class="btn primary" id="btn-print">내 스케줄 인쇄 / PDF 저장</button>
   </div>
 </div>
 
 <div id="schedule-root"></div>
+
+<div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+  <div class="modal" id="modal">
+    <button class="modal-close" data-action="close-modal" aria-label="닫기">✕</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
 
 </main>
 <footer>
@@ -504,7 +606,7 @@ function toggleSelected(id) {
 // Rendering
 // ============================================================
 function talkCard(s, opts = {}) {
-  const details = s.abstractKo || s.abstractEn
+  const printOnlyDetails = s.abstractKo || s.abstractEn || s.bio
     ? `<div class="details">
          ${s.abstractKo ? `<div class="label">Abstract (한국어)</div><div class="abstract">${escapeHtml(s.abstractKo)}</div>` : ""}
          ${s.abstractEn ? `<div class="label">Abstract (원문)</div><div class="abstract-en">${escapeHtml(s.abstractEn)}</div>` : ""}
@@ -517,6 +619,11 @@ function talkCard(s, opts = {}) {
   const trackHint = opts.showTrack
     ? `<div style="font-size:0.78rem;color:var(--muted);margin-bottom:4px">${escapeHtml(TRACKS[s.track])} · ${escapeHtml(s.time)}</div>`
     : "";
+  const previewText = (s.abstractKo || "").replace(/\s+/g, " ").trim();
+  const preview = previewText
+    ? `<div class="abstract-preview" data-action="open-detail">${escapeHtml(previewText)}</div>`
+    : "";
+  const hasDetail = s.abstractKo || s.abstractEn || s.bio;
   return `
     <article class="talk ${s.track} ${selected.has(s.id) ? "selected" : ""}" data-id="${s.id}">
       <div class="track-row">
@@ -524,19 +631,58 @@ function talkCard(s, opts = {}) {
         <button class="star-btn" title="내 스케줄에 담기/빼기" data-action="star">${selected.has(s.id) ? "★" : "☆"}</button>
       </div>
       ${trackHint}
-      <div class="talk-title-ko" data-action="expand">
+      <div class="talk-title-ko" data-action="open-detail">
         ${escapeHtml(s.titleKo)} ${langBadges}
       </div>
       <div class="talk-title-en">${escapeHtml(s.titleEn)}</div>
       <div class="talk-speaker">${escapeHtml(s.speaker)}</div>
-      ${details ? `<div class="toggle-hint" data-action="expand">상세 보기</div>${details}` : ""}
+      ${preview}
+      ${hasDetail ? `<button class="more-btn" data-action="open-detail">자세히 보기 →</button>` : ""}
+      ${printOnlyDetails}
     </article>`;
 }
 
-function toggleExpand(card) {
-  card.classList.toggle("expanded");
-  const hint = card.querySelector(".toggle-hint");
-  if (hint) hint.textContent = card.classList.contains("expanded") ? "접기" : "상세 보기";
+// ============================================================
+// Modal (session detail)
+// ============================================================
+let lastFocusedBeforeModal = null;
+function openModal(sessionId) {
+  const s = sessions.find(x => x.id === sessionId);
+  if (!s) return;
+  const backdrop = document.getElementById("modal-backdrop");
+  const body = document.getElementById("modal-body");
+  const langBadges = s.lang === "enja"
+    ? `<span class="lang-badge en">EN</span><span class="lang-badge ja">JA</span>`
+    : `<span class="lang-badge ${s.lang}">${s.lang.toUpperCase()}</span>`;
+  body.innerHTML = `
+    <div class="modal-meta">${escapeHtml(TRACKS[s.track])} · ${escapeHtml(s.time)}${s.keynote ? " · 키노트" : ""}</div>
+    <h2 class="modal-title-ko" id="modal-title">${escapeHtml(s.titleKo)} ${langBadges}</h2>
+    <div class="modal-title-en">${escapeHtml(s.titleEn)}</div>
+    <div class="modal-speaker">${escapeHtml(s.speaker)}</div>
+    ${s.abstractKo ? `<h3>Abstract (한국어)</h3><div class="abstract">${escapeHtml(s.abstractKo)}</div>` : ""}
+    ${s.abstractEn ? `<h3>Abstract (원문)</h3><div class="abstract-en">${escapeHtml(s.abstractEn)}</div>` : ""}
+    ${s.bio ? `<h3>Speaker</h3><div class="bio">${escapeHtml(s.bio)}</div>` : ""}
+    <div class="modal-footer">
+      <button class="btn" data-action="toggle-star-modal" data-id="${s.id}">${selected.has(s.id) ? "⭐ 내 스케줄에서 빼기" : "☆ 내 스케줄에 담기"}</button>
+      ${s.officialUrl ? `<a class="modal-link" href="${escapeHtml(s.officialUrl)}" target="_blank" rel="noopener">공식 페이지 열기 ↗</a>` : ""}
+    </div>
+  `;
+  lastFocusedBeforeModal = document.activeElement;
+  backdrop.classList.add("open");
+  backdrop.setAttribute("aria-hidden", "false");
+  document.body.classList.add("modal-open");
+  document.getElementById("modal").querySelector(".modal-close").focus();
+}
+
+function closeModal() {
+  const backdrop = document.getElementById("modal-backdrop");
+  if (!backdrop.classList.contains("open")) return;
+  backdrop.classList.remove("open");
+  backdrop.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("modal-open");
+  if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
+    lastFocusedBeforeModal.focus();
+  }
 }
 
 function escapeHtml(s) {
@@ -693,22 +839,6 @@ document.querySelectorAll(".tab").forEach(tab => {
   });
 });
 
-document.getElementById("btn-expand-all").addEventListener("click", () => {
-  document.querySelectorAll(".talk").forEach(t => {
-    t.classList.add("expanded");
-    const hint = t.querySelector(".toggle-hint");
-    if (hint) hint.textContent = "접기";
-  });
-});
-
-document.getElementById("btn-collapse-all").addEventListener("click", () => {
-  document.querySelectorAll(".talk").forEach(t => {
-    t.classList.remove("expanded");
-    const hint = t.querySelector(".toggle-hint");
-    if (hint) hint.textContent = "상세 보기";
-  });
-});
-
 document.getElementById("btn-clear").addEventListener("click", () => {
   if (selected.size === 0) return;
   if (confirm(`내 스케줄 ${selected.size}개를 모두 초기화할까요?`)) {
@@ -732,13 +862,12 @@ document.getElementById("btn-print").addEventListener("click", () => {
   document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
   document.querySelector('.tab[data-tab="my"]').classList.add("active");
   renderSchedule("my");
-  // Expand all for print
-  document.querySelectorAll(".talk").forEach(t => t.classList.add("expanded"));
+  closeModal();
   // Give the browser a tick to apply the render before opening the print dialog
   setTimeout(() => window.print(), 50);
 });
 
-// Event delegation on root container for star/expand actions
+// Event delegation on root container for star / detail-open actions
 document.getElementById("schedule-root").addEventListener("click", (e) => {
   const btn = e.target.closest("[data-action]");
   if (!btn) return;
@@ -749,8 +878,33 @@ document.getElementById("schedule-root").addEventListener("click", (e) => {
   if (action === "star") {
     e.stopPropagation();
     toggleSelected(id);
-  } else if (action === "expand") {
-    toggleExpand(card);
+  } else if (action === "open-detail") {
+    openModal(id);
+  }
+});
+
+// Modal interactions (close + star toggle from modal)
+const modalBackdrop = document.getElementById("modal-backdrop");
+modalBackdrop.addEventListener("click", (e) => {
+  if (e.target === modalBackdrop) {
+    closeModal();
+    return;
+  }
+  const btn = e.target.closest("[data-action]");
+  if (!btn) return;
+  const action = btn.dataset.action;
+  if (action === "close-modal") {
+    closeModal();
+  } else if (action === "toggle-star-modal") {
+    const id = btn.dataset.id;
+    toggleSelected(id);
+    btn.textContent = selected.has(id) ? "⭐ 내 스케줄에서 빼기" : "☆ 내 스케줄에 담기";
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && modalBackdrop.classList.contains("open")) {
+    closeModal();
   }
 });
 
