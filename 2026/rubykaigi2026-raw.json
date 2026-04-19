@@ -1,0 +1,2469 @@
+{
+  "conference": "RubyKaigi 2026",
+  "dateRange": "2026-04-22 ~ 2026-04-24",
+  "location": "Hakodate Arena, Hokkaido, Japan",
+  "sourceUrls": [
+    "https://rubykaigi.org/2026/schedule/day1/",
+    "https://rubykaigi.org/2026/schedule/day2/",
+    "https://rubykaigi.org/2026/schedule/day3/"
+  ],
+  "tracks": [
+    {
+      "name": "Large Hall",
+      "hashtag": "#rubykaigiA"
+    },
+    {
+      "name": "Sub Arena",
+      "hashtag": "#rubykaigiB"
+    },
+    {
+      "name": "Small Hall",
+      "hashtag": "#rubykaigiC"
+    }
+  ],
+  "totalSessions": 68,
+  "sessions": [
+    {
+      "day": 1,
+      "date": "2026-04-22",
+      "startTime": "09:30",
+      "endTime": "10:30",
+      "tracks": [
+        "a"
+      ],
+      "primaryTrack": "a",
+      "slug": "tagomoris",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/tagomoris.html",
+      "title": "The Journey of Box Building",
+      "language": "ja",
+      "tags": [
+        "JA",
+        "Keynote"
+      ],
+      "isKeynote": true,
+      "abstract": "\"Ruby Box\" is a new experimental feature, introduced at Ruby 4.0.\nI'll introduce the very basic of Ruby Box, and then will explain the problems, hard things, and technically interesting points around finding/determining boxes while running Ruby programs.",
+      "speakers": [
+        {
+          "name": "Satoshi Tagomori",
+          "handle": "@tagomoris",
+          "bio": "A Ruby committer, OSS developer, and a PdM at SAKURA internet.",
+          "avatarUrl": "https://www.gravatar.com/avatar/002525eada5741b7954ce22c1a066d32?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/tagomoris"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/tagomoris"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 1,
+      "date": "2026-04-22",
+      "startTime": "10:50",
+      "endTime": "11:20",
+      "tracks": [
+        "a"
+      ],
+      "primaryTrack": "a",
+      "slug": "hasumikin",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/hasumikin.html",
+      "title": "Funicular: A Browser App Framework Powered by PicoRuby.WASM",
+      "language": "ja",
+      "tags": [
+        "JA"
+      ],
+      "isKeynote": false,
+      "abstract": "PicoRuby's compact design and built-in multitasking capabilities unlock the potential for developing entirely Ruby-based applications that run directly in the browser.\nIn this talk, we'll discuss the technical details of Funicular, a new web frontend framework, providing a lightweight and Ruby-centric alternative to existing solutions.\nDiscover how Full-Stack Ruby can make your Ruby life fun!",
+      "speakers": [
+        {
+          "name": "Hitoshi HASUMI",
+          "handle": "@hasumikin",
+          "bio": "Creator of PicoRuby and PicoRuby.wasm.\nCommitter of mruby and mruby/c.",
+          "avatarUrl": "https://www.gravatar.com/avatar/d62b18efd2549587e712cebf6403861a?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/hasumikin"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/hasumikin"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 1,
+      "date": "2026-04-22",
+      "startTime": "10:50",
+      "endTime": "11:20",
+      "tracks": [
+        "b"
+      ],
+      "primaryTrack": "b",
+      "slug": "anmarchenko",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/anmarchenko.html",
+      "title": "When Can You Skip a Test? Tracking Test Impact",
+      "language": "en",
+      "tags": [
+        "EN"
+      ],
+      "isKeynote": false,
+      "abstract": "Running a full test suite for a Ruby app on every change works at a small scale, but eventually becomes slow and expensive. Many existing tools that try to run only the tests affected by a change either skip too much and then miss test failures or add so much overhead that they are unusable in CI. To solve this I built a test impact analysis engine for the open-source Datadog test optimization gem. This tool now runs in production and saves engineering teams 150 000+ hours of CI time per year.\n\nIn this talk I’ll show how that work became a deep dive into the Ruby internals with some surprising findings about what coverage means in Ruby: turns out it is far from being only about the lines of code. In this talk I will tell you about a journey of building a high-performance library that tracks what is really covered by your tests and share the tricks I learned along the way.",
+      "speakers": [
+        {
+          "name": "Andrey Marchenko",
+          "handle": "",
+          "bio": "I am a Senior Developer at Datadog working on developer tooling for large-scale Ruby applications. I have spent the last few years building test optimization tools that make CI faster and more reliable for hundreds of real world Ruby applications. I am the author of open source datadog-ci gem that includes the most performant and widely used Test Impact Analysis engine for selective test running.",
+          "avatarUrl": "https://www.gravatar.com/avatar/0b72720892b550afb4970444079d18bc?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/anmarchenko"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 1,
+      "date": "2026-04-22",
+      "startTime": "10:50",
+      "endTime": "11:20",
+      "tracks": [
+        "c"
+      ],
+      "primaryTrack": "c",
+      "slug": "jimlock",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/jimlock.html",
+      "title": "Back to the roots of date",
+      "language": "ja",
+      "tags": [
+        "JA"
+      ],
+      "isKeynote": false,
+      "abstract": "The date library was originally implemented in Ruby, but during the transition from version 1.8.7 to the 1.9 series, it was rewritten in C to improve performance. Currently, the date library lacks a dedicated maintainer, which has become a burden for Ruby committers. Therefore, I am taking on the challenge of replacing the date library with a pure Ruby implementation.",
+      "speakers": [
+        {
+          "name": "ODA Hirohito",
+          "handle": "@jimlock",
+          "bio": "A programmer, Ruby Hacker wannabe.",
+          "avatarUrl": "https://www.gravatar.com/avatar/72e4a8bf47620de5381ff20f3deda977?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/jinroq"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/jimlock"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 1,
+      "date": "2026-04-22",
+      "startTime": "11:30",
+      "endTime": "12:00",
+      "tracks": [
+        "a"
+      ],
+      "primaryTrack": "a",
+      "slug": "ydah_",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/ydah_.html",
+      "title": "Liberating Ruby's Parser from Lexer Hacks",
+      "language": "en",
+      "tags": [
+        "EN"
+      ],
+      "isKeynote": false,
+      "abstract": "In traditional LR parsing, the lexer must decide what token to return before the parser sees it. But for context-sensitive syntax, the correct tokenization depends on context that only the parser knows. The lexer can't see it—so Ruby's lexer resorts to manual lex state management, guessing context through hand-written code. This scatters language rules across implementation details, makes bugs hard to reproduce, and complicates every syntax change. PSLR(1): Pseudo-Scannerless Minimal LR(1), which I've implemented in Lrama , inverts this relationship: the parser tells the lexer which tokens are valid at each point. In this talk, I'll show how PSLR(1) bridges the information gap between parser and lexer, and explore how it could liberate Ruby's parser from the Lexer Hack curse.",
+      "speakers": [
+        {
+          "name": "Yudai Takada",
+          "handle": "@ydah_",
+          "bio": "Ruby committer. A committer of Lrama LALR parser generator. Co-Founder of Kyobashi.rb .",
+          "avatarUrl": "https://www.gravatar.com/avatar/9de693b82eb0750d11d715cc9a447965?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/ydah"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/ydah_"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 1,
+      "date": "2026-04-22",
+      "startTime": "11:30",
+      "endTime": "12:00",
+      "tracks": [
+        "b"
+      ],
+      "primaryTrack": "b",
+      "slug": "TonsOfFun",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/TonsOfFun.html",
+      "title": "Million-Agent Ruby: Ractor-Local GC in the Age of AI",
+      "language": "en",
+      "tags": [
+        "EN"
+      ],
+      "isKeynote": false,
+      "abstract": "Ractors promised true parallelism, but \"Stop-the-World\" Garbage Collection remained the final bottleneck—until now. Ruby 4.x introduces Ractor-Local GC, a monumental shift in memory management that decouples object heaps and allows for disjoint collection.\nThis talk explores the technical breakthroughs of the MaNy Project (M:N threading) and how they enable \"Hyper-Generational\" on device workloads in Ruby. Using ragents—a Ractor-native AI agent framework—we demonstrate how to bridge the conceptual gap between Memory Management and LLM Context Management. We will visualize the synergy between heap compaction and token window summarization, proving how Ruby 4.x enables near-linear scaling for autonomous agent swarms. Attendees will leave with a deep understanding of Ruby 4.x internals and a blueprint for high-concurrency AI orchestration.",
+      "speakers": [
+        {
+          "name": "Justin Bowen",
+          "handle": "",
+          "bio": "Rubyist and AI Researcher with over a decade of experience focused on high-concurrency systems and GPU accelerated computing in Ruby. Pushing for AI tooling in Ruby to compete with Python. I am the creator of Active Agent, Solid Agent and now ragents, a Ractor-native framework for autonomous AI agents. My work focuses on bridging the gap between Ruby's VM internals and the practical demands of modern AI inference and orchestration, specifically regarding memory locality and parallel execution.",
+          "avatarUrl": "https://www.gravatar.com/avatar/8d4cdbaaac5f41c3f64585553787fdfa?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/TonsOfFun"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 1,
+      "date": "2026-04-22",
+      "startTime": "11:30",
+      "endTime": "12:00",
+      "tracks": [
+        "c"
+      ],
+      "primaryTrack": "c",
+      "slug": "tikkss",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/tikkss.html",
+      "title": "Portable and Fast - How to implement a parallel test runner",
+      "language": "ja",
+      "tags": [
+        "JA"
+      ],
+      "isKeynote": false,
+      "abstract": "When a library grows, its test suites become slow. This makes programmers unhappy. Parallel testing based on the multiprocess is a common practice to solve this. However, most testing frameworks and tools are not \"portable\" enough to support various environments. Because they depend on Unix specific features like fork or external libraries including other bundled gems like drb.\n\nTo address this, test-unit (as a bundled gem) now natively supports portable and fast parallel test running based on the multiprocess. It is designed to work in various environments (e.g. Windows) out of the box.\n\nThis talk describes the journey of implementing parallel running to a historical testing framework without breaking backward compatibility. If you are interested in speeding up your test suites, implementing portable parallel libraries or maintaining historical codebases, this talk will help you.",
+      "speakers": [
+        {
+          "name": "Tsutomu Katsube",
+          "handle": "",
+          "bio": "He is a member of the test-unit team and Red Data Tools - Data processing with Ruby! .",
+          "avatarUrl": "https://www.gravatar.com/avatar/453897ead672f8e8fc03536bea57d7b6?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/tikkss"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 1,
+      "date": "2026-04-22",
+      "startTime": "13:30",
+      "endTime": "14:00",
+      "tracks": [
+        "a"
+      ],
+      "primaryTrack": "a",
+      "slug": "koic",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/koic.html",
+      "title": "Exploring RuboCop with MCP",
+      "language": "ja",
+      "tags": [
+        "JA"
+      ],
+      "isKeynote": false,
+      "abstract": "This talk explores the potential of tools in the Ruby ecosystem in the AI era, with a particular focus on linters and formatters.\n\nTraditionally, RuboCop has been triggered by humans or by other programs. In the AI era, AI agents have emerged as a new kind of trigger. This talk discusses practical ways to combine generative AI with linters and formatters, such as running these tools alongside AI agents, by integrating an MCP (Model Context Protocol) server implemented in Ruby.\n\nWhile the AI landscape is evolving rapidly and technologies are changing at a fast pace, this talk aims to provide an opportunity for Ruby ecosystem developers to consider how existing Ruby tools like RuboCop can evolve in the AI era through MCP.",
+      "speakers": [
+        {
+          "name": "Koichi ITO",
+          "handle": "@koic",
+          "bio": "Koichi Ito is a member of the RuboCop core team, the MCP (Model Context Protocol) steering group, and an open source software maintainer. He is a long-time practitioner of Ruby and Rails application development with eXtreme Programming. He is also an Engineering Manager and Distinguished Engineer at ESM, Inc.",
+          "avatarUrl": "https://www.gravatar.com/avatar/023b04c98f39cc041293d780352432ff?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/koic"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/koic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 1,
+      "date": "2026-04-22",
+      "startTime": "13:30",
+      "endTime": "14:00",
+      "tracks": [
+        "b"
+      ],
+      "primaryTrack": "b",
+      "slug": "osyoyu",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/osyoyu.html",
+      "title": "ext/profile, or How to Make Profilers Tell the Truth",
+      "language": "en",
+      "tags": [
+        "EN"
+      ],
+      "isKeynote": false,
+      "abstract": "When our code runs in slow motion, we reach for profilers. They promise to tell us what’s making it slow.\n\nOr do they? Profilers do not always “tell the truth”. Their non-deterministic nature comes with pitfalls: sampling bias, hidden methods optimized away, misattributed work between threads. Existing profilers rely on a surprising number of tricks to observe Ruby execution internals.\n\nAs Ruby evolves with features such as Ractors, M:N threading and JIT, the limits of this external approach are becoming increasingly apparent. The more complex the runtime becomes, the harder it is for profilers outside of the VM.\n\nLet us explore the capabilities and limits of today's Ruby profilers, and show how embedding a profiler, say 'ext/profile', directly into CRuby lets us break fundamental limits of external profiling. What should be called “true”? We will find out by the end.",
+      "speakers": [
+        {
+          "name": "Daisuke Aritomo",
+          "handle": "@osyoyu",
+          "bio": "Programmer interested in improving performance. Author of the Pf2 profiler.",
+          "avatarUrl": "https://www.gravatar.com/avatar/b027af25b08668e27090bb564741c1dd?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/osyoyu"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/osyoyu"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 1,
+      "date": "2026-04-22",
+      "startTime": "13:30",
+      "endTime": "14:00",
+      "tracks": [
+        "c"
+      ],
+      "primaryTrack": "c",
+      "slug": "hadashiA",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/hadashiA.html",
+      "title": "mruby on C#: From VM Implementation to Game Scripting",
+      "language": "ja",
+      "tags": [
+        "JA"
+      ],
+      "isKeynote": false,
+      "abstract": "What if mruby could run anywhere—without any C compilation? \nI built MRubyCS , a complete mruby VM implementation in pure C#. This makes embedding mruby in cross-platform applications far easier.  Cross-platform distribution means juggling build targets, static/dynamic linking, and diverse host machines—a constant hassle (iOS, Web, Win, Mac, consoles, etc.). And on closed platforms like game consoles (Ps, Switch, Xbox..), it's often impractical without SDK access—now it just works. Unity and .NET already handle platform abstraction for you.\nThis also opens new doors for the Ruby community. Game development has long been a space where Ruby has limited presence. With mruby running in Unity, Ruby developers can bring their language into one of the world's most popular game engines—for scripting game logic, building tools, and more.\nBeyond the VM implementation story, I'll show practical game scripting with VitalRouter.MRuby and Fiber-based coroutines!",
+      "speakers": [
+        {
+          "name": "hadashiA",
+          "handle": "@hadashiA",
+          "bio": "I'm a game developer and software engineer with experience in large-scale, performance-critical application development across web and game industries. In recent years, I've been actively developing open-source libraries for C# and Unity.",
+          "avatarUrl": "https://www.gravatar.com/avatar/2f91c641d4f440c261fcc8bfff163102?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/hadashiA"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/hadashiA"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 1,
+      "date": "2026-04-22",
+      "startTime": "14:10",
+      "endTime": "14:40",
+      "tracks": [
+        "a"
+      ],
+      "primaryTrack": "a",
+      "slug": "luke-gruber",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/luke-gruber.html",
+      "title": "Ruby’s Scheduler: Improving I/O",
+      "language": "en",
+      "tags": [
+        "EN"
+      ],
+      "isKeynote": false,
+      "abstract": "Ruby’s thread scheduler is a round-robin scheduler, which makes it simple and completely fair. However, this hurts the responsiveness of I/O-bound threads for mixed I/O and CPU workloads because I/O-bound threads have to wait for CPU-bound threads to finish their timeslice. Many Ruby applications have this type of workload, so would benefit from a priority scheduler. In this talk, we will examine how a priority scheduler works and the benefits it can give to a Ruby application.",
+      "speakers": [
+        {
+          "name": "Luke Gruber",
+          "handle": "",
+          "bio": "Luke is a Ruby core committer interested in concurrency and parallelism in Ruby's VM. He has an interest in improving Ractors as well as improving Ruby's VM for non-Ractor workloads. He works at Shopify.",
+          "avatarUrl": "https://www.gravatar.com/avatar/427a784b02e6ebfa41b33a3977b0c8aa?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/luke-gruber"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 1,
+      "date": "2026-04-22",
+      "startTime": "14:10",
+      "endTime": "14:40",
+      "tracks": [
+        "b"
+      ],
+      "primaryTrack": "b",
+      "slug": "yujiyokoo",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/yujiyokoo.html",
+      "title": "mruby in the 8-bit world: mruby VM for Zilog Z80",
+      "language": "en",
+      "tags": [
+        "EN"
+      ],
+      "isKeynote": false,
+      "abstract": "Zilog Z80 was a popular 8-bit processor back in its day, and still remains popular in many use cases today. It was widely used for personal computers and game consoles including Sega Master System and Game Gear. However, there is currently no Ruby implementation that runs on Z80.\n\nI am working on mrubyz, which is an mruby VM implementation that aims to run the mruby bytecode on the Z80 processor, with caveats and limitations.\n\nIt is very limited in terms of supported features and instructions. Also, Z80 is a rather old, and slow processor with many limitations. However, I am making it usable for some purposes.\n\nThis presentation will share with you what it takes to run (a subset of) Ruby on an old 8-bit processor, and some insights gained from developing one.",
+      "speakers": [
+        {
+          "name": "Yuji Yokoo",
+          "handle": "@yujiyokoo",
+          "bio": "Yuji is a software developer based in Tokyo, Japan. He was born and raised in Tokyo, spent over 2 decades in Adelaide, Australia, and has recently migrated back to Japan. He used to be a Windows desktop application developer until he discovered Ruby.",
+          "avatarUrl": "https://www.gravatar.com/avatar/b87628a711b78598dcd409da186cd633?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/yujiyokoo"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/yujiyokoo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 1,
+      "date": "2026-04-22",
+      "startTime": "14:10",
+      "endTime": "14:40",
+      "tracks": [
+        "c"
+      ],
+      "primaryTrack": "c",
+      "slug": "kazuho",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/kazuho.html",
+      "title": "Rapid Start: Faster Internet Connections, with Ruby's Help",
+      "language": "ja",
+      "tags": [
+        "JA"
+      ],
+      "isKeynote": false,
+      "abstract": "Making communication faster has long meant removing bottlenecks, one by one. In the past, bandwidth was the primary bottleneck. As bandwidth became more abundant, latency emerged as the next major constraint. Early efforts to reduce it included HTTP/2 multiplexing, TLS 1.3, and QUIC's shorter handshakes.\n\nNow that QUIC has been standardized and is gaining adoption, attention is shifting to the next bottleneck: the startup phase—the time it takes to discover and fully utilize available bandwidth after a connection is established.\n\nThis session introduces \"Rapid Start,\" a new approach currently being evaluated by Fastly. It reviews Slow Start, the conventional method for bandwidth probing, explaining why startup can be slow, what assumptions it relies on, and where its limitations appear. It then shows how Rapid Start changes the initial behavior of bandwidth estimation to shorten startup time, highlighting its design points, trade-offs, and how Ruby was used to analyze its behavior.",
+      "speakers": [
+        {
+          "name": "Kazuho Oku",
+          "handle": "@kazuho",
+          "bio": "As a Senior Principal OSS Developer at Fastly, Kazuho Oku is the lead developer of H2O, an open-source HTTP server used by Fastly. His work includes HTTP/1.1, HTTP/2, HTTP/3, QUIC, TLS, and related technologies. He is also active in Internet standardization and is a co-author of RFCs including HTTP 103 Early Hints, Extensible Priorities, and TLS Encrypted Client Hello.",
+          "avatarUrl": "https://www.gravatar.com/avatar/fa21138b8e3e53b10e9e6c74644477fd?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "X.com",
+              "url": "https://x.com/kazuho"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 1,
+      "date": "2026-04-22",
+      "startTime": "14:50",
+      "endTime": "15:20",
+      "tracks": [
+        "a"
+      ],
+      "primaryTrack": "a",
+      "slug": "spikeolaf",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/spikeolaf.html",
+      "title": "Kingdom of the Machine: The Tale of Operators and Commands",
+      "language": "ja",
+      "tags": [
+        "JA"
+      ],
+      "isKeynote": false,
+      "abstract": "Leaving aside the trivialities of specific implementation details 1 , what are the fundamental problems a parser must confront and solve 2 ?\n\nLet’s consider the input: 1 + 2 * 3 . Suppose a grammar dictates that this input should be structured as 1 + (2 * 3) . As a parser reads the input from left to right, it reaches 1 + 2 and recognizes that the next token is * . At this point, it must decide whether to group the preceding part into a single unit or continue. This challenge is independent of how the parser is implemented; it's a universal problem inherent to parsing itself.\n\nIn this session, I will highlight several such problems within the parsing domain and explore how different parser implementations try to solve them.\n\nIn truth, the \"how\" is where the real struggle lies… ↩\n\nI will limit my scope to one-way, non-backtracking parsers that read input from left to right. ↩",
+      "speakers": [
+        {
+          "name": "Yuichiro Kaneko",
+          "handle": "@spikeolaf",
+          "bio": "The author of Lrama LALR parser generator. Ruby committer.",
+          "avatarUrl": "https://www.gravatar.com/avatar/b3ba3ccedfbf4d605f00bafd1a732529?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/yui-knk"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/spikeolaf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 1,
+      "date": "2026-04-22",
+      "startTime": "14:50",
+      "endTime": "15:20",
+      "tracks": [
+        "b"
+      ],
+      "primaryTrack": "b",
+      "slug": "asonas",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/asonas.html",
+      "title": "From Live Code to Sound: Building a Ruby Live Coding Engine",
+      "language": "en",
+      "tags": [
+        "EN"
+      ],
+      "isKeynote": false,
+      "abstract": "What if we could create sounds incrementally, shaping music as we type Ruby in a live coding session?\n\nI built strudel-rb, a Ruby implementation inspired by Strudel (a browser-based live coding environment for algorithmic music at https://strudel.cc ),  so we can live-code in Ruby while generating rhythmic patterns and melodies from Ruby syntax.\n\nIn this presentation, I will talk about parsing a sequence of sounds defined in Mini-Notation, how to calculate the timing of sound playback, syntax that Ruby cannot handle when adapting Strudel-style syntax, and techniques for preventing sound from stopping when a syntax error occurs during live-coding.",
+      "speakers": [
+        {
+          "name": "Yuya Fujiwara",
+          "handle": "@asonas",
+          "bio": "I am Software engineer.",
+          "avatarUrl": "https://www.gravatar.com/avatar/1ac0db1ea05c74a21a07549c285b0b0d?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/asonas"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/asonas"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 1,
+      "date": "2026-04-22",
+      "startTime": "14:50",
+      "endTime": "15:20",
+      "tracks": [
+        "c"
+      ],
+      "primaryTrack": "c",
+      "slug": "kishima",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/kishima.html",
+      "title": "PicoRuby as a Multi-VM Operating System",
+      "language": "ja",
+      "tags": [
+        "JA"
+      ],
+      "isKeynote": false,
+      "abstract": "With the emergence of PicoRuby, mruby-centered technologies have increasingly been used as lightweight operating environments for microcontrollers.\n\nIn this talk, I present a more self-contained approach: an operating system for microcontrollers built around PicoRuby , where the mruby VM serves as the system core. I call this framework Family mruby OS .\n\nThe system enables developers to write and run Ruby applications directly on a microcontroller with a GUI, using a USB keyboard, mouse, and display—without relying on a PC.\n\nBy leveraging FreeRTOS, multiple PicoRuby VMs, as well as VMs of other languages, can run concurrently at the machine-code level, enabling true multi-VM execution while keeping Ruby responsible for application lifecycle management.\n\nI will explain the design and implementation of this framework, discuss the key technical challenges involved, and demonstrate the system running on real hardware.",
+      "speakers": [
+        {
+          "name": "Katsuhiko Kageyama",
+          "handle": "@kishima",
+          "bio": "I am an embedded software engineer and engineering manager at aptpod, Inc.\nOutside of my day job, I have been working on personal mruby-related projects for many years.\nRecently, my focus has been on PicoRuby and their practical applications.",
+          "avatarUrl": "https://www.gravatar.com/avatar/30b735d887bdd9c0b0b9ff466ba887d0?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/kishima"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/kishima"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 1,
+      "date": "2026-04-22",
+      "startTime": "16:00",
+      "endTime": "16:30",
+      "tracks": [
+        "a"
+      ],
+      "primaryTrack": "a",
+      "slug": "tekknolagi",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/tekknolagi.html",
+      "title": "The design and implementation of ZJIT & the next five years",
+      "language": "en",
+      "tags": [
+        "EN"
+      ],
+      "isKeynote": false,
+      "abstract": "The ZJIT team talked about ZJIT briefly last year right before it was merged. Now I will talk about what has changed, where the optimization ideas come from, and what the future holds, including constant-folding, value numbering, escape analysis, scalar replacement, register allocation, and more. I will walk through the rich history of dynamic language compiler research and how it can be applied to a language as dynamic as Ruby. Last, we will see if Ruby 4 holds up to the performance expectations from RubyKaigi 2022.",
+      "speakers": [
+        {
+          "name": "Max Bernstein",
+          "handle": "",
+          "bio": "Max learned Ruby back when it was at version 1.9 and he is now in his second era of writing Ruby code. He leads the ZJIT team at Shopify. He loves reading about and writing about compilers. When he is not doing that, he is teaching, baking, cooking, riding his bike, and climbing.",
+          "avatarUrl": "https://www.gravatar.com/avatar/950c41bd923d6335fb42750d87ae145b?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/tekknolagi"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 1,
+      "date": "2026-04-22",
+      "startTime": "16:00",
+      "endTime": "16:30",
+      "tracks": [
+        "b"
+      ],
+      "primaryTrack": "b",
+      "slug": "Bakaface",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/Bakaface.html",
+      "title": "TutorialKit.rb: interactive Ruby gem docs powered by Wasm",
+      "language": "en",
+      "tags": [
+        "EN"
+      ],
+      "isKeynote": false,
+      "abstract": "What if trying a Ruby gem was as easy as opening a web page – no local setup, no \"bundle install,\" no version headaches? TutorialKit.rb enables interactive, runnable tutorials for Ruby gems directly in the browser by combining Ruby on WebAssembly with an in-browser development runtime.\n\nThis talk presents the grant-funded evolution of the project: TutorialKit.rb was awarded a Ruby Association Grant in 2025, and the work from that grant is the core of what I'll share at RubyKaigi 2026.\n\nFirst of all I'll showcase building an example tutorial using the framework.\n. RubyKaigi is a technical conference, so then we'll go beyond the demo and focus on the engineering: the architecture that wires Browser → WebContainer → Ruby WASM, the Ruby ⇄ WebContainer bridge, and the build/distribution pipeline that makes a full-featured development workflow possible inside the browser.",
+      "speakers": [
+        {
+          "name": "Albert Pazderin",
+          "handle": "",
+          "bio": "Passionately building things with Ruby since 2015",
+          "avatarUrl": "https://www.gravatar.com/avatar/79cc3ead2153cc6e20195587750a4e06?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/Bakaface"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 1,
+      "date": "2026-04-22",
+      "startTime": "16:00",
+      "endTime": "16:30",
+      "tracks": [
+        "c"
+      ],
+      "primaryTrack": "c",
+      "slug": "youchan",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/youchan.html",
+      "title": "Guide to getting started walking source codes of CRuby",
+      "language": "ja",
+      "tags": [
+        "JA"
+      ],
+      "isKeynote": false,
+      "abstract": "Have you ever wanted to read CRuby's source code?\nDo you want to understand how Ruby works?\nI wrote a self-published book called “CRuby Adventures Log (CRubyのぼうけんのしょ)”. In this book, you'll read CRuby's source code alongside the author, exploring its inner workings as if on an adventure.\nIn this talk, I'll share the essence of the book and techniques for deciphering source code that I gained through writing it.",
+      "speakers": [
+        {
+          "name": "Yoh Osaki",
+          "handle": "@youchan",
+          "bio": "Author of Gibier which is presentation tool written by Ruby.\nMember of Asakusa.rb, Chidoriashi.rb",
+          "avatarUrl": "https://www.gravatar.com/avatar/b54abc5e7463fe6470c379e97e3f2477?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/youchan"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/youchan"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 1,
+      "date": "2026-04-22",
+      "startTime": "16:40",
+      "endTime": "17:10",
+      "tracks": [
+        "a"
+      ],
+      "primaryTrack": "a",
+      "slug": "tompng",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/tompng.html",
+      "title": "Digits, Digits, and Digits",
+      "language": "ja",
+      "tags": [
+        "JA"
+      ],
+      "isKeynote": false,
+      "abstract": "Do you know BigDecimal's BigMath module?\nIt can calculate mathematical functions in arbitrary precision.\nBut it takes few seconds calculating sin(1) for just 10000 digits in bigdecimal-3.1.9. It's not \"Big\" at all. We need more and more digits.\nIn this talk, I'll show how BigMath calculation is maintained, improved, and the fun part of designing digit calculation.",
+      "speakers": [
+        {
+          "name": "tomoya ishida",
+          "handle": "@tompng",
+          "bio": "TRICK 2022 Gold Medalist.\nRuby committer.\nMaintaining of IRB, Reline, ReplTypeCompletor, RDoc, BigDecimal.\nCTO at codeTakt Inc.",
+          "avatarUrl": "https://www.gravatar.com/avatar/3a60115afa8e6d2a8415e4ec0594cfdc?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/tompng"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/tompng"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 1,
+      "date": "2026-04-22",
+      "startTime": "16:40",
+      "endTime": "17:10",
+      "tracks": [
+        "b"
+      ],
+      "primaryTrack": "b",
+      "slug": "Edouard-chin",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/Edouard-chin.html",
+      "title": "Faster Bundler, Happier Developers",
+      "language": "en",
+      "tags": [
+        "EN"
+      ],
+      "isKeynote": false,
+      "abstract": "Bundler has reliably helped the Ruby community install and manage dependencies for close to two decades, but with the announcement of Python's uv we found ourselves asking \"Could Bundler be faster?\".\nWe took this opportunity to investigate and fix a multitude of performance issues now released in Bundler 4.\n\nIn this talk, we’ll dive into why Bundler is slow, what we are doing about it, and how the Ruby community can help.\nOur goals are to evolve Rubygems and Bundler in order to offer Ruby developers an exceptionally fast experience when running bundle install .",
+      "speakers": [
+        {
+          "name": "Edouard Chin",
+          "handle": "",
+          "bio": "Edouard is a Staff Production engineer in the Ruby and Rails infra team at Shopify. He's an avid open-source contributor and is interested in developer tooling and developer productivity.",
+          "avatarUrl": "https://www.gravatar.com/avatar/a478cd8745e3f45919cb5835b321dc6b?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/Edouard-chin"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 1,
+      "date": "2026-04-22",
+      "startTime": "16:40",
+      "endTime": "17:10",
+      "tracks": [
+        "c"
+      ],
+      "primaryTrack": "c",
+      "slug": "harukasan",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/harukasan.html",
+      "title": "Building a Standalone Ruby Programming Environment",
+      "language": "ja",
+      "tags": [
+        "JA"
+      ],
+      "isKeynote": false,
+      "abstract": "Modern computing is too complex for young learners to get a feel for programming. Even to write Ruby, beginners must first learn, such as managing an OS, setting up an editor, and installing Ruby runtimes. This noise makes it hard to reach the essence of programming.\n\nIn this talk, I will demonstrate how a standalone Ruby computer was built with mruby. This $20 handmade single board computer provides a complete programming environment with display output and keyboard input, all without a host PC.\n\nI will dive into the implementation of its graphics engine featuring real-time 640x480 output and text/shape rendering, as well as a Ruby shell with USB keyboard input and serial communication with external R2P2 devices. By showing how every component runs on the mruby VM, I will demonstrate that it is powerful enough to build a complete computing experience from scratch on a tiny microcontroller.",
+      "speakers": [
+        {
+          "name": "Shunsuke Michii",
+          "handle": "@harukasan",
+          "bio": "Rubyist and maker who enjoys building electronic projects. Also the CTO of pixiv Inc.",
+          "avatarUrl": "https://www.gravatar.com/avatar/6b6742c46c6a73fef2179b420bc66e05?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/harukasan"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/harukasan"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 1,
+      "date": "2026-04-22",
+      "startTime": "17:20",
+      "endTime": "18:20",
+      "tracks": [
+        "a"
+      ],
+      "primaryTrack": "a",
+      "slug": null,
+      "officialUrl": "https://rubykaigi.org/2026/presentations/lt/",
+      "title": "Lightning Talks",
+      "language": null,
+      "tags": [],
+      "isKeynote": false,
+      "abstract": "",
+      "speakers": []
+    },
+    {
+      "day": 2,
+      "date": "2026-04-23",
+      "startTime": "09:30",
+      "endTime": "10:30",
+      "tracks": [
+        "a"
+      ],
+      "primaryTrack": "a",
+      "slug": "headius",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/headius.html",
+      "title": "Twenty Years of JRuby",
+      "language": "en",
+      "tags": [
+        "EN",
+        "Keynote"
+      ],
+      "isKeynote": true,
+      "abstract": "For the past twenty years, I have poured my heart and soul into JRuby to bring new opportunities to the Ruby world. We built the first JIT compiler for Ruby, helped the community embrace parallel threads, and became the only alternative Ruby deployed at scale.\n\nToday, JRuby continues to expand Ruby's horizons, offering unique features:\n\nAnd with JRuby 10.1, we're adding new and amazing features and optimizations every day. You've never seen Ruby like this!\n\nThis talk will explore the history of JRuby and show how you can take Ruby to new places and open up a whole new world of Ruby applications.",
+      "speakers": [
+        {
+          "name": "Charles Nutter",
+          "handle": "@headius",
+          "bio": "Charles Oliver Nutter has been a JRuby developer for 20 years, now self-funding its development through his startup Headius Enterprises. Charles wants to see Ruby succeed everywhere that other languages succeed, and believes JRuby is the best way to deploy Ruby for mobile devices, desktops, and enterprises.",
+          "avatarUrl": "https://www.gravatar.com/avatar/f1d37642fdaa1662ff46e4c65731e9ab?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/headius"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/headius"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "date": "2026-04-23",
+      "startTime": "10:50",
+      "endTime": "11:20",
+      "tracks": [
+        "a"
+      ],
+      "primaryTrack": "a",
+      "slug": "ko1",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/ko1.html",
+      "title": "The AST Galaxy to the Virtual Machine Blues",
+      "language": "en",
+      "tags": [
+        "EN"
+      ],
+      "isKeynote": false,
+      "abstract": "Ruby has long relied on virtual machines for performance, but their growing complexity can sometimes feel like the \"virtual machine blues.\" In this talk, I introduce ASTro, an AST-based reusable optimization framework, and share an experiment in reimplementing Ruby using this new approach.\n\nBefore Ruby 1.9, Ruby programs were executed by directly traversing their AST. While modern Ruby implementations have moved to bytecode VMs and JIT compilers, this talk revisits AST-based execution with today’s techniques by rebuilding parts of Ruby on top of ASTro.\n\nUsing ASTro, Ruby programs are optimized and compiled at the AST level, generating C source code and producing efficient native code. This is a research-stage experiment rather than a production proposal, and the talk focuses on what worked, what did not, and what we learned from the attempt.",
+      "speakers": [
+        {
+          "name": "Koichi Sasada",
+          "handle": "",
+          "bio": "Koichi Sasada is a programmer, mainly developing Ruby interpreter (CRuby/MRI). He received Ph.D (Information Science and Technology) from the University of Tokyo, 2007. He is currently developing a Ruby interpreter at STORES, Inc (2023-). He is also a director of Ruby Association.",
+          "avatarUrl": "https://www.gravatar.com/avatar/990397e8b38d6f5f4ae8ff343e8b883a?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/ko1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "date": "2026-04-23",
+      "startTime": "10:50",
+      "endTime": "11:20",
+      "tracks": [
+        "b"
+      ],
+      "primaryTrack": "b",
+      "slug": "_dak2_",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/_dak2_.html",
+      "title": "No Types Needed, Just Callable Method Check",
+      "language": "en",
+      "tags": [
+        "EN"
+      ],
+      "isKeynote": false,
+      "abstract": "In recent years, Ruby's type ecosystem has been growing steadily. More and more production applications are benefiting from type checking. However, as AI-generated Ruby code continues to improve in quality, I find myself questioning more often: do we really need types?\n\nIn this session, I'll share my realization that most of the benefits of typing really boil down to preventing NoMethodError . Based on this, I'll introduce Method-Ray , a gem I'm developing that provides this benefit without requiring any type annotations. I will cover its usage, development background, current architecture (implemented in Rust), and how it differs from existing type checkers.",
+      "speakers": [
+        {
+          "name": "Daichi Kamiyama",
+          "handle": "@_dak2_",
+          "bio": "I currently work at Timee Inc. in Japan as a product engineer using Ruby.\nI'm interested in types, architecture, and parsers.",
+          "avatarUrl": "https://www.gravatar.com/avatar/3fd7eaaf399d441ba6a6b63803cc0fe2?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/dak2"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/_dak2_"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "date": "2026-04-23",
+      "startTime": "10:50",
+      "endTime": "11:20",
+      "tracks": [
+        "c"
+      ],
+      "primaryTrack": "c",
+      "slug": "fd0",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/fd0.html",
+      "title": "Keeping Ruby Running on Cygwin",
+      "language": "ja",
+      "tags": [
+        "JA"
+      ],
+      "isKeynote": false,
+      "abstract": "Ruby runs on a wide variety of platforms, but behind that portability lies continuous and often invisible package maintenance for each environment.\n\nThis talk presents a case study of maintaining Ruby binary packages on the Cygwin environment, from the perspective of a downstream package maintainer rather than a Ruby core committer.\nIt focuses on how Ruby packages on Cygwin, which had fallen far behind upstream releases due to a lack of active maintenance, were restored and kept up to date, and on the technical challenges encountered along the way.\nThese include platform-specific build and test issues, packaging decisions, and the effects of Cygwin’s POSIX compatibility layer, toolchain, and library differences on Ruby.\nSome of these issues resulted in feedback and patches to Ruby upstream.\n\nThrough this experience, I will share practical lessons on keeping Ruby running on a non-mainstream platform, and the role of downstream maintenance in supporting Ruby’s multi-platform support.",
+      "speakers": [
+        {
+          "name": "Daisuke Fujimura",
+          "handle": "@fd0",
+          "bio": "Maintainer of the Ruby binary package on Cygwin, working on it in his spare time.\nInterested in software packaging, build systems, and platform engineering.",
+          "avatarUrl": "https://www.gravatar.com/avatar/b182ee2fb0ae91362f86cefaebff1368?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/fd00"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/fd0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "date": "2026-04-23",
+      "startTime": "11:30",
+      "endTime": "12:00",
+      "tracks": [
+        "a"
+      ],
+      "primaryTrack": "a",
+      "slug": "peterzhu2118",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/peterzhu2118.html",
+      "title": "Building the Next-Generation Garbage Collector in Ruby",
+      "language": "en",
+      "tags": [
+        "EN"
+      ],
+      "isKeynote": false,
+      "abstract": "Last year at RubyKaigi 2025 , the Modular Garbage Collector feature in Ruby was introduced. With this feature, we shipped an alternative garbage collector using the Memory Management Toolkit (MMTk) framework. At the time, however, MMTk was significantly slower than the default garbage collector in Ruby.\n\nOver the past year, the MMTk Ruby integration has been significantly improved and the performance is now on par with the default garbage collector. It now supports the Moving Immix garbage collection strategy, improved parallelism, and numerous optimizations.\n\nIn this talk, we will go over the Modular Garbage Collector feature and its differences with the default garbage collector, examine the techniques used to speed up the Ruby MMTk integration, and discuss how it can be improved further in the future.",
+      "speakers": [
+        {
+          "name": "Peter Zhu",
+          "handle": "@peterzhu2118",
+          "bio": "Peter is a Ruby core committer and Staff Engineer at Figma. He works on improving the performance of Ruby and is currently working on Modular GC and the MMTk integration. He is the co-author of the Variable Width Allocation feature in Ruby, which improves Ruby's performance by optimizing the memory layout. He is also the author of ruby_memcheck, a gem used to find memory leaks in native gems and it has found memory leaks in popular gems such as Nokogiri, protobuf, gRPC, and liquid-c.",
+          "avatarUrl": "https://www.gravatar.com/avatar/11b6d3359ac8e679edd1319f5173c8ea?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/peterzhu2118"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/peterzhu2118"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "date": "2026-04-23",
+      "startTime": "11:30",
+      "endTime": "12:00",
+      "tracks": [
+        "b"
+      ],
+      "primaryTrack": "b",
+      "slug": "udzura",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/udzura.html",
+      "title": "Uzumibi: Reinventing mruby for the Edges",
+      "language": "en",
+      "tags": [
+        "EN"
+      ],
+      "isKeynote": false,
+      "abstract": "Can Ruby be practically deployed in edge computing environments like Cloudflare Workers, Fastly Compute, or Spin? In this talk, I will introduce \"mruby/edge\" and \"Uzumibi,\" a framework built upon it to bring the power of Ruby to the edge.\n\nmruby/edge is an mruby-compatible VM built from scratch in Pure Rust. It generates highly portable Wasm binaries, enabling minimal builds under 400KiB.\n\nSince RubyKaigi 2024, mruby/edge has evolved significantly. It now supports basic OOP features, exception handling, closures, control structures, keyword args, and feature flags.\n\nUzumibi is a lightweight web framework leveraging mruby/edge. Uzumibi can run the same Ruby code across multiple edge platforms, providing a simple web API.\n\nmruby/edge and Uzumibi are opening new possibilities for Ruby in edge computing, where Ruby has traditionally been difficult to utilize.\nI'll discuss why I built a VM from scratch for Wasm and edges, share the challenges and solutions, and present the future roadmap.",
+      "speakers": [
+        {
+          "name": "Uchio KONDO",
+          "handle": "@udzura",
+          "bio": "Rubyist, Rustacean wannabe, and system programming novice, based in Fukuoka, Japan. Product engineer at SmartHR, Inc. Author of \"mruby system programming,\" co-translator of the Japanese edition of \"Learning eBPF,\" organizer of Fukuoka.rb, RubyKaigi speaker since 2016, RubyKaigi local organizer in 2019 at Fukuoka.",
+          "avatarUrl": "https://www.gravatar.com/avatar/2cf373725ded741824c50fd571eda6e1?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/udzura"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/udzura"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "date": "2026-04-23",
+      "startTime": "11:30",
+      "endTime": "12:00",
+      "tracks": [
+        "c"
+      ],
+      "primaryTrack": "c",
+      "slug": "m_seki",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/m_seki.html",
+      "title": "Programming with a DJ Controller - not vibe coding",
+      "language": "ja",
+      "tags": [
+        "JA"
+      ],
+      "isKeynote": false,
+      "abstract": "The current DJ scene is dominated by PCDJ controllers, which communicate with a PC via MIDI for performance. This eliminates the need to carry around equipment or vinyl records, making it easy to get started. However, many people who start easily quickly lose interest or realize the limits of their own talent. I am certainly one of them.\n\nDJ controllers are equipped with multiple switches such as jog wheels, volume controls, and buttons, and can be purchased for just a few tens of thousands of yen. It's difficult to assemble a similar device yourself by gathering the necessary parts. This presentation will introduce examples of effectively utilizing DJ controllers as Human Interface Devices (HIDs).\n\nI want to share the know-how of implementing each area in Ruby, from communication with the DJ controller to control of desktop applications and editors, and programming support.",
+      "speakers": [
+        {
+          "name": "Masatoshi SEKI",
+          "handle": "@m_seki",
+          "bio": "Masatoshi Seki is a Ruby committer and the author of several Ruby standard libraries including dRuby, ERB, and Rinda. He’s an expert in object-oriented programming, distributed systems, and eXtreme programming. He has been speaking at RubyKaigi every year since 2006 when the Kaigi first started. He has been a speaker at RubyKaigi every year since its first event in 2006 through 2024. Founder of ninja-testing.com.",
+          "avatarUrl": "https://www.gravatar.com/avatar/40f4d1f2e77078955bd01e9fb4a503ba?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/seki"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/m_seki"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "date": "2026-04-23",
+      "startTime": "13:30",
+      "endTime": "14:00",
+      "tracks": [
+        "a"
+      ],
+      "primaryTrack": "a",
+      "slug": "palkan_tula",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/palkan_tula.html",
+      "title": "Require Hooks: Filling the Gap in Ruby's Extensibility",
+      "language": "en",
+      "tags": [
+        "EN"
+      ],
+      "isKeynote": false,
+      "abstract": "Ruby is famously extensible: open classes, included , inherited and such, TracePoint, and more. Yet when it comes to intercepting the process of loading (or requiring) source code, we're left without a standard mechanism to do so.\n\nTranspilers, load flow analyzers, runtime type checkers—all of these could benefit from having a standard API for hijacking require calls. What if we had one? Actually, we do.\n\nLet me introduce the require-hooks gem, which brings a universal interface for intercepting require (and load ) calls in Ruby, allowing you to perform source transformations and more.",
+      "speakers": [
+        {
+          "name": "Vladimir Dementyev",
+          "handle": "@palkan_tula",
+          "bio": "Vladimir is a mathematician who found his happiness in programming Ruby and Erlang, contributing to open source and being an Evil Martian. Author of AnyCable, TestProf and many yet unknown ukulele melodies.",
+          "avatarUrl": "https://www.gravatar.com/avatar/52cc8a838bf44a589d2572833b2dd1b9?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/palkan"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/palkan_tula"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "date": "2026-04-23",
+      "startTime": "13:30",
+      "endTime": "14:00",
+      "tracks": [
+        "b"
+      ],
+      "primaryTrack": "b",
+      "slug": "ioquatix",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/ioquatix.html",
+      "title": "Surviving Black Friday: 100 billion requests with Falcon!",
+      "language": "en",
+      "tags": [
+        "EN"
+      ],
+      "isKeynote": false,
+      "abstract": "On Black Friday 2025, Shopify's Storefront served billions of requests on Falcon—23 million RPM at peak, zero dropped requests. One year earlier, we ran three different web servers and had no idea which parts of our 15-year-old Rails codebase were thread-safe.\n\nThis talk brings together three perspectives on migrating a massive Rails application to async Ruby in production:\n\nSamuel Williams discusses production reliability: worker health monitoring, proactive memory management, and fiber profiling to detect code blocking the event loop.\n\nMarc-André Cournoyer dives into \"long tasks\": an approach that lets CPU-bound Rails apps handle concurrent I/O without performance degradation. GraphQL @defer went from blocking workers for 30+ seconds to nearly free.\n\nJosh Teeter shares the infrastructure wins: the Outbox system (hundreds of Kafka connections → one per pod), debugging issues that only surfaced at BFCM scale, and orchestrating a zero-downtime rollout.",
+      "speakers": [
+        {
+          "name": "Samuel Williams",
+          "handle": "@ioquatix",
+          "bio": "Samuel Williams is the author of Falcon and Async, and a core contributor to Ruby’s concurrency ecosystem. He works on making Ruby fast and scalable in production, and maintains several open-source libraries.",
+          "avatarUrl": "https://www.gravatar.com/avatar/1373435a1059a97614969ab154c5b224?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/ioquatix"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/ioquatix"
+            }
+          ]
+        },
+        {
+          "name": "Marc-André Cournoyer",
+          "handle": "",
+          "bio": "",
+          "avatarUrl": "https://www.gravatar.com/avatar/0d949b795e64e062c4c001c6f5a6f3f3?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": []
+        },
+        {
+          "name": "Josh Teeter",
+          "handle": "",
+          "bio": "",
+          "avatarUrl": "https://www.gravatar.com/avatar/14590577295d1253c92aa4cf47b2685d?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": []
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "date": "2026-04-23",
+      "startTime": "13:30",
+      "endTime": "14:00",
+      "tracks": [
+        "c"
+      ],
+      "primaryTrack": "c",
+      "slug": "nagachika",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/nagachika.html",
+      "title": "Pure Intonation on Browser: Building a Sequencer with Ruby",
+      "language": "ja",
+      "tags": [
+        "JA"
+      ],
+      "isKeynote": false,
+      "abstract": "Ruby/WASM empowers Rubyists to build flexible applications directly on the browser. I developed \"purified-synth,\" a browser-based synthesizer and sequencer combining Ruby/WASM with the Web Audio API.\nThe core distinction of this project is its focus on \"Pure Intonation\" rather than the standard 12-tone equal temperament. While microtonal music often relies on approximations like 53-TET, this sequencer uses Ruby to calculate precise frequency ratios, enabling chords in their purest mathematical form.\nIn this session, I will demonstrate the implementation of this musical theory in Ruby and share practical techniques for building functional applications using Ruby/WASM. I will discuss the nuances of JavaScript interoperability (JS interop) and the architectural patterns required to bridge the gap between Ruby and Web APIs, providing insights for those looking to move beyond \"Hello World\" examples in Ruby/WASM.",
+      "speakers": [
+        {
+          "name": "nagachika",
+          "handle": "@nagachika",
+          "bio": "CRuby committer. CRuby stable branch maintainer.\nSound Programmer wannabe",
+          "avatarUrl": "https://www.gravatar.com/avatar/250aeda838f8596050901d8f7db3ef31?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/nagachika"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/nagachika"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "date": "2026-04-23",
+      "startTime": "14:10",
+      "endTime": "14:40",
+      "tracks": [
+        "a"
+      ],
+      "primaryTrack": "a",
+      "slug": "tenderlove",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/tenderlove.html",
+      "title": "A Faster FFI",
+      "language": "ja",
+      "tags": [
+        "JA"
+      ],
+      "isKeynote": false,
+      "abstract": "We all love programming in Ruby, but sometimes it is necessary to call native code.  Unfortunately, C extensions usually have better performance than using FFI.  In this presentation, I want to show how we can have an FFI implementation that matches, or even beats, the performance of using a C extension.  We’ll look at what makes FFI slow and how we can address performance.  Lets make FFI fast so that we can stop using C extensions!",
+      "speakers": [
+        {
+          "name": "Aaron Patterson",
+          "handle": "@tenderlove",
+          "bio": "Aaron is on the Ruby core team, the Rails core team, and the team that takes care of his cat, Gorby puff.   Someday he will find the perfect safety gear to wear while extreme programming.",
+          "avatarUrl": "https://www.gravatar.com/avatar/f29327647a9cff5c69618bae420792ea?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/tenderlove"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/tenderlove"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "date": "2026-04-23",
+      "startTime": "14:10",
+      "endTime": "14:40",
+      "tracks": [
+        "b"
+      ],
+      "primaryTrack": "b",
+      "slug": "soutaro",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/soutaro.html",
+      "title": "Making the RBS Parser Faster",
+      "language": "en",
+      "tags": [
+        "EN"
+      ],
+      "isKeynote": false,
+      "abstract": "At the last RubyKaigi, a talk introduced a major overhaul of the RBS parser, making it more portable so that it could be reused by other tools such as Sorbet. After the new parser was merged into the main branch, an issue was reported indicating roughly a 10% performance regression compared to the RBS 3.9 parser.\n\nHowever, this was not the worst case. We soon noticed that, for smaller files, the new parser could be up to five times slower than the previous implementation.\n\nIn this talk, I will walk you through a short journey of making the RBS parser faster by profiling the implementation, clarifying undocumented assumptions, and improving the parser implementation in C.",
+      "speakers": [
+        {
+          "name": "Soutaro Matsumoto",
+          "handle": "@soutaro",
+          "bio": "Soutaro is a Ruby core committer who leads the development of RBS and develops Steep – a static type checker built on top of RBS. He works at Shopify as a Senior Engineer on the Ruby DX team.",
+          "avatarUrl": "https://www.gravatar.com/avatar/1fab9d01b25e99522f3dfd01e3d4cb51?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/soutaro"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/soutaro"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "date": "2026-04-23",
+      "startTime": "14:10",
+      "endTime": "14:40",
+      "tracks": [
+        "c"
+      ],
+      "primaryTrack": "c",
+      "slug": "ryosk7",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/ryosk7.html",
+      "title": "Extreme MQTT on PicoRuby",
+      "language": "ja",
+      "tags": [
+        "JA"
+      ],
+      "isKeynote": false,
+      "abstract": "PicoRuby aims to bring Ruby into the world of microcontrollers, where severe memory and execution constraints make practical networking difficult. In this talk, I present a real-world implementation of a practical MQTT client on PicoRuby with mruby/c, built on top of picoruby-net.\n\nUnlike CRuby, mruby/c provides no threads and very restricted memory. Implementing MQTT in this environment required careful design of polling-based progress, buffer management,\nconnection lifecycle handling, and the boundary between Ruby and native code, while preserving a Ruby-like programming model.\n\nThis session explores what it actually takes to implement a non-trivial network protocol in Ruby under extreme constraints. It shows how far Ruby can realistically be pushed toward\nbare-metal environments and where it must adapt.",
+      "speakers": [
+        {
+          "name": "Ryosuke Uchida",
+          "handle": "@ryosk7",
+          "bio": "Ryosuke is a software engineer who works as a freelancer.\nHe is personally developing IoT and has great interest in the future brought by IoT.\nHe is also an organizer of Roppongi.rb, a regional .rb for Rubyists.",
+          "avatarUrl": "https://www.gravatar.com/avatar/1ebed78c0c87d05afd71cac15f36e6be?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/ryosk7"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/ryosk7"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "date": "2026-04-23",
+      "startTime": "14:50",
+      "endTime": "15:20",
+      "tracks": [
+        "a"
+      ],
+      "primaryTrack": "a",
+      "slug": "jeremyevans0",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/jeremyevans0.html",
+      "title": "Implementing Core Set",
+      "language": "en",
+      "tags": [
+        "EN"
+      ],
+      "isKeynote": false,
+      "abstract": "Historically, Ruby's Set class was in the standard library.  Starting in Ruby 3.2, the Set standard library was autoloaded by default.  In Ruby 4.0, Set is now implemented as one of the core classes.  In this presentation, I'll go over the history of Set, why and how it was implemented as a core class, interesting implementation issues, and how it led to a decrease in memory usage for some embedded RTypedData objects (and what RTypedData objects are).",
+      "speakers": [
+        {
+          "name": "Jeremy Evans",
+          "handle": "@jeremyevans0",
+          "bio": "Jeremy Evans is a Ruby committer. He the lead developer of the Sequel database library, the Roda web toolkit, the Rodauth authentication framework, and many other Ruby libraries. He is the author of \"Polished Ruby Programming\". He is the maintainer of Ruby ports for the OpenBSD operating system. He is a Principal Software Engineer at Ubicloud.",
+          "avatarUrl": "https://www.gravatar.com/avatar/f183bcc4176b308c9edabe79299e448f?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/jeremyevans"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/jeremyevans0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "date": "2026-04-23",
+      "startTime": "14:50",
+      "endTime": "15:20",
+      "tracks": [
+        "b"
+      ],
+      "primaryTrack": "b",
+      "slug": "khasinski",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/khasinski.html",
+      "title": "From C to Ruby: Porting Doom",
+      "language": "en",
+      "tags": [
+        "EN"
+      ],
+      "isKeynote": false,
+      "abstract": "optcarrot has become a de-facto benchmark for Ruby performance experiments, but it represents a relatively simple rendering workload. To explore a different performance profile, I ported the core of the 1993 game Doom to Ruby, including its BSP-based renderer translated directly from Chocolate Doom.\n\nDespite its reputation, Doom is not a raycaster but a constrained 3D engine operating on 2D maps, with dynamic lighting, sprites, stairs, and variable floor heights. This makes it a surprisingly rich real-time, CPU-bound workload for Ruby.\n\nIn this talk, I will describe strategies for porting a large C codebase to Ruby, validating correctness via frame-by-frame comparison with the original engine, and measuring performance. I will also show how modern Ruby features such as YJIT affect a real-time renderer, where the engine reaches playable frame rates at 320×240 but quickly exposes bottlenecks at higher resolutions.\n\nIncludes a demo ( gem install doom && doom ).",
+      "speakers": [
+        {
+          "name": "Chris Hasiński",
+          "handle": "@khasinski",
+          "bio": "A developer with fifteen years of experience, mostly interested in Ruby applications performance and machine learning.",
+          "avatarUrl": "https://www.gravatar.com/avatar/97c93ef06b6379ed0f6602f4b8385fb9?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/khasinski"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/khasinski"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "date": "2026-04-23",
+      "startTime": "14:50",
+      "endTime": "15:20",
+      "tracks": [
+        "c"
+      ],
+      "primaryTrack": "c",
+      "slug": "ledsun",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/ledsun.html",
+      "title": "ruby.wasm also enables JavaScript to call Ruby libraries.",
+      "language": "ja",
+      "tags": [
+        "JA"
+      ],
+      "isKeynote": false,
+      "abstract": "In 2022, ruby.wasm emerged and has advanced in the realm of Ruby in browser. Examples include loading Ruby scripts from files, automatic conversion of JavaScript native types, and Promise operations. On the other hand, there has been no progress in executing Ruby scripts from JavaScript. Currently, only minimal eval functionality is available. By implementing features equivalent to Ruby in browser—such as loading scripts from files, automatic conversion of native types, and method calls—we can expand Ruby's use cases. For example, it could enable executing Ruby libraries from JavaScript running in browsers or Node.js servers.",
+      "speakers": [
+        {
+          "name": "Shigeru Nakajima",
+          "handle": "@ledsun",
+          "bio": "I am a software engineer at Luxiar Inc. and my hobby is to run Ruby in browser. at Ruby Kaigi 2023, 2024 and 2025, I talked about Ruby in browser using ruby.wasm. Now I am interested in calling Ruby libraries from JavaScript.",
+          "avatarUrl": "https://www.gravatar.com/avatar/4f8c3a1aedaf9aafd6c74ab077d9ad18?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/ledsun"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/ledsun"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "date": "2026-04-23",
+      "startTime": "16:00",
+      "endTime": "16:30",
+      "tracks": [
+        "a"
+      ],
+      "primaryTrack": "a",
+      "slug": "maciejmensfeld",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/maciejmensfeld.html",
+      "title": "Thread-Coordinated Ractors: The Pattern That Delivers",
+      "language": "en",
+      "tags": [
+        "EN"
+      ],
+      "isKeynote": false,
+      "abstract": "Ractors have been \"experimental\" since Ruby 3.0. Four years later, most developers still haven't found a practical use for them.\n\nI did. By moving message deserialization into a Ractor pool, Karafka achieves up to 70% throughput improvement on certain workloads - without requiring users to change a single line of code.\n\nThis talk covers the architecture, the patterns that actually perform, and what I learned about making Ractors useful in production.",
+      "speakers": [
+        {
+          "name": "Maciej Mensfeld",
+          "handle": "@maciejmensfeld",
+          "bio": "I'm Maciej Mensfeld, a Software Architect with 17+ years of Ruby experience. I'm the creator of the Karafka framework, maintainer of Shoryuken, and a member of the RubyGems security team.\n\nI've spent over 10 years building message processing systems in Ruby.\n\nWhen I'm not building processing frameworks or maintaining OSS, I co-organize the Kraków Ruby Users Group.",
+          "avatarUrl": "https://www.gravatar.com/avatar/c571205817eabfe7ae22de3b74ffe900?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/mensfeld"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/maciejmensfeld"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "date": "2026-04-23",
+      "startTime": "16:00",
+      "endTime": "16:30",
+      "tracks": [
+        "b"
+      ],
+      "primaryTrack": "b",
+      "slug": "cfis",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/cfis.html",
+      "title": "Building a Modern Ruby <-> C++ Toolchain",
+      "language": "en",
+      "tags": [
+        "EN"
+      ],
+      "isKeynote": false,
+      "abstract": "It started with pybind11 envy. Back in 2020, I used pybind11 to create a Python extension for my company's C++ pattern discovery engine. It took only a few days but enabled our data scientists to make breakthrough discoveries in cancer research. There is something magical when compiled code comes alive in a REPL like IRB.\n\nI wanted that experience in Ruby, but the tooling was not there. Thus began a 5-year journey to build a modern Ruby ↔ C++ toolchain. The result now powers Ruby bindings for libraries such as PyTorch, faiss and OpenCV.\n\nThis talk will walk through the toolchain:\n\nWe will cover challenges like ownership, garbage collection, templates and method overloading. Attendees will leave knowing how to bridge Ruby and modern C++ for both small utilities and large, complex libraries.",
+      "speakers": [
+        {
+          "name": "Charlie Savage",
+          "handle": "",
+          "bio": "Charlie Savage is a software architect and long-time Ruby developer with over 20 years of experience. He is the primary maintainer of the Rice Ruby C++ binding library and ruby-prof profiler and a contributor to CMake and ffi-clang. He is Chief Architect at Privateer, building large-scale geospatial and computer-vision systems, and previously founded Zerista which was built on Ruby on Rails.",
+          "avatarUrl": "https://www.gravatar.com/avatar/ff880f3622a3ecd57d5e8d8721e4ef35?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/cfis"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "date": "2026-04-23",
+      "startTime": "16:00",
+      "endTime": "16:30",
+      "tracks": [
+        "c"
+      ],
+      "primaryTrack": "c",
+      "slug": "White_Green2525",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/White_Green2525.html",
+      "title": "Chasing Real-Time Observability for CRuby",
+      "language": "ja",
+      "tags": [
+        "JA"
+      ],
+      "isKeynote": false,
+      "abstract": "Understanding how a program behaves is hard. You need to understand what happens inside the methods being executed and in Ruby, which method is actually called is often not obvious from reading the source code. On top of that, CRuby performs runtime work that never appears in your program, such as GVL-driven thread scheduling and garbage collection.\n\nCRuby does provide observability APIs, including TracePoint. In this talk, I will present rrtrace, an attempt at chasing real-time observability for CRuby: a system that captures instrumentation events in a CRuby C-extension, streams them to a dedicated external process, reconstructs thread/stack state, and visualizes execution in near real time as a 3D space: time × thread × call stack. With this view, you can literally see GVL thread switches and GC runs as they happen.\n\nI will also cover the engineering required to make this feasible while disturbing the observed Ruby process as little as possible.",
+      "speakers": [
+        {
+          "name": "Shintaro Otsuka",
+          "handle": "@White_Green2525",
+          "bio": "Software Engineer at STORES, Inc. Programming language implementation enthusiast.",
+          "avatarUrl": "https://www.gravatar.com/avatar/ddecbf99faa27ea6257856734fa6f9b8?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/White-Green"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/White_Green2525"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "date": "2026-04-23",
+      "startTime": "16:40",
+      "endTime": "17:10",
+      "tracks": [
+        "a"
+      ],
+      "primaryTrack": "a",
+      "slug": "mametter",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/mametter.html",
+      "title": "Practical TypeProf: Lessons from Analyzing Optcarrot",
+      "language": "ja",
+      "tags": [
+        "JA"
+      ],
+      "isKeynote": false,
+      "abstract": "TypeProf is a static type analyzer designed to analyze Ruby code with minimal type annotations. While TypeProf has steadily evolved, its verification has been largely limited to self-hosting: analyzing its own source code with TypeProf itself.\n\nTo prove its utility for the wider ecosystem beyond the tool's own codebase, I conducted an experiment on a \"real-world\" application. Specifically, I used Optcarrot, an 8-bit machine simulator written in pure Ruby that I developed.\n\nOptcarrot has historically served as a benchmark to drive Ruby interpreter development. Its optimized, complex logic is an ideal, challenging subject for static analysis. I will report on the specific issues encountered during this experiment and the improvements made to TypeProf to resolve them.\n\nFinally, I will share practical lessons learned and workflows derived from this experience. Attendees will gain a realistic understanding of TypeProf’s current capabilities and how to leverage it in their own projects.",
+      "speakers": [
+        {
+          "name": "Yusuke Endoh",
+          "handle": "@mametter",
+          "bio": "'A full-time MRI committer at STORES, Inc.  He has been interested in testing, analyzing, abusing of Ruby.  He is an advocate of \"transcendental programming\" that creates a useless program like this bio. ( _ )'.yield_self{|s|eval(t=%q(puts\"'#{s.sub(?_,?_+?_)}'.yield_self{|s|eval(t=%q(#{t}))}\"))}",
+          "avatarUrl": "https://www.gravatar.com/avatar/e73159002200b33d51b7a6a312f2440e?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/mame"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/mametter"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "date": "2026-04-23",
+      "startTime": "16:40",
+      "endTime": "17:10",
+      "tracks": [
+        "b"
+      ],
+      "primaryTrack": "b",
+      "slug": "jacob-shops",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/jacob-shops.html",
+      "title": "Whose Memory is it Anyway",
+      "language": "en",
+      "tags": [
+        "EN"
+      ],
+      "isKeynote": false,
+      "abstract": "Ruby’s dynamic nature makes for a great developer experience but causes challenges during compilation. More information gives the compiler more opportunities to generate better code.\n\nIn this talk, I’ll show how statements can be optimized, re-ordered, and removed in ZJIT. We will discuss a new side effect analysis system, show the improvements in code generation due to this design, and discuss the future performance increases that the effect system may lead to.",
+      "speakers": [
+        {
+          "name": "Jacob Denbeaux",
+          "handle": "",
+          "bio": "Jacob joined the Ruby Infrastructure team at Shopify in 2025. They work on ZJIT and anything involving lattices or binaries.\nThey enjoy running, snow sports, and electromagnetic fault injection. Jacob is based in Vermont.",
+          "avatarUrl": "https://www.gravatar.com/avatar/5a5f4ea691554d4252df3f7e5ed17aa9?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/jacob-shops"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "date": "2026-04-23",
+      "startTime": "16:40",
+      "endTime": "17:10",
+      "tracks": [
+        "c"
+      ],
+      "primaryTrack": "c",
+      "slug": "ohbarye",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/ohbarye.html",
+      "title": "From Formal Specification to Property Based Test",
+      "language": "ja",
+      "tags": [
+        "JA"
+      ],
+      "isKeynote": false,
+      "abstract": "Formal methods may not be common in everyday software development, but they are time-tested tools for detecting ambiguities and contradictions in specifications. What if we could identify properties from formal specifications and automatically generate property based tests? This would be valuable from a quality assurance perspective.\n\nI'm exploring this idea by building a Ruby tool that parses formal specifications, detects property patterns, and generates executable property based test code.\n\nIn this talk, I'll demonstrate the concept, discuss the challenges, and share insights from bridging formal methods and Ruby testing.",
+      "speakers": [
+        {
+          "name": "Masato Ohba",
+          "handle": "@ohbarye",
+          "bio": "Rubyist working on a banking system and a card payment system at SmartBank, Inc.",
+          "avatarUrl": "https://www.gravatar.com/avatar/0ed400174f90a4bcee05f3455597932f?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/ohbarye"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/ohbarye"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "date": "2026-04-23",
+      "startTime": "17:20",
+      "endTime": "17:50",
+      "tracks": [
+        "a"
+      ],
+      "primaryTrack": "a",
+      "slug": "_st0012",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/_st0012.html",
+      "title": "The future of Ruby documentation",
+      "language": "en",
+      "tags": [
+        "EN"
+      ],
+      "isKeynote": false,
+      "abstract": "Ruby documentation is getting its biggest update in years. As an RDoc maintainer, I've spent the past year modernizing how we read Ruby docs. But improving the reading experience is just the beginning.\n\nThis year, I'm focusing on three major developments: migrating from RDoc markup to GitHub Flavored Markdown, integrating RBS type signatures directly into documentation, and preparing Ruby docs for the AI era with LLM-ready output formats and agent tooling.\n\nThis talk covers where Ruby documentation has been, where it's going, and the concrete roadmap for RDoc's evolution. Writing and consuming Ruby documentation is about to get a lot better.",
+      "speakers": [
+        {
+          "name": "Stan Lo",
+          "handle": "@_st0012",
+          "bio": "Stan is a Ruby committer and maintains Ruby toolings like IRB, Reline, and RDoc. He is a member of Shopify's Ruby Developer Experience Team.",
+          "avatarUrl": "https://www.gravatar.com/avatar/90eb4343c490d4fe855eec64e1b1eaa3?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/st0012"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/_st0012"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "date": "2026-04-23",
+      "startTime": "17:20",
+      "endTime": "17:50",
+      "tracks": [
+        "b"
+      ],
+      "primaryTrack": "b",
+      "slug": "s_isshiki1969",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/s_isshiki1969.html",
+      "title": "Invariants in my own Ruby: some things must never change",
+      "language": "en",
+      "tags": [
+        "EN"
+      ],
+      "isKeynote": false,
+      "abstract": "We all love Ruby for its flexibility, but it’s a total nightmare for a JIT compiler. Redefining Integer#+ or using eval and Binding creates chaos. To go fast, JIT compilers make \"optimistic bets\" called invariants—assuming things won't change to skip redundant checks. But when these bets fail, we need an emergency exit to the great Mother interpreter : deoptimization .\n\nI’ll share my journey building monoruby (a Ruby implementation written from scratch in Rust) and how I keep it fast and correct. We'll explore:\n\nLet's dive into the black box of JIT internals!",
+      "speakers": [
+        {
+          "name": "monochrome (Soichiro Isshiki)",
+          "handle": "@s_isshiki1969",
+          "bio": "A hobbyist, loves Ruby and Rust.",
+          "avatarUrl": "https://www.gravatar.com/avatar/aea43fe34799c7ae03e9793919e39c65?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/sisshiki1969"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/s_isshiki1969"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "date": "2026-04-23",
+      "startTime": "17:20",
+      "endTime": "17:50",
+      "tracks": [
+        "c"
+      ],
+      "primaryTrack": "c",
+      "slug": "hachiblog",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/hachiblog.html",
+      "title": "Integration of PRK Firmware and R2P2",
+      "language": "ja",
+      "tags": [
+        "JA"
+      ],
+      "isKeynote": false,
+      "abstract": "PicoRuby currently has two major implementations: PRK Firmware and R2P2. PRK Firmware serves as a keyboard firmware, while R2P2 can be used as a general-purpose electronics platform.\nCan these two be integrated? In other words, if R2P2 is a general-purpose electronics platform, wouldn't it be possible to write keyboard firmware using R2P2?\nIn practice, there are several hurdles to achieving this integration. In this session, I will discuss the work I have been doing toward this integration.",
+      "speakers": [
+        {
+          "name": "Hayao Kimura",
+          "handle": "@hachiblog",
+          "bio": "Co-Founder of Kyobashi.rb . Organizer of Kaigi on Rails. A Software engineer at freee K.K.",
+          "avatarUrl": "https://www.gravatar.com/avatar/c9c3a6acd907b66995c09a3f56a7985d?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/hayaokimura"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/hachiblog"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "date": "2026-04-24",
+      "startTime": "09:20",
+      "endTime": "10:30",
+      "tracks": [
+        "a"
+      ],
+      "primaryTrack": "a",
+      "slug": "rubylangorg",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/rubylangorg.html",
+      "title": "Ruby Committers and the World",
+      "language": "en/ja",
+      "tags": [
+        "EN/JA"
+      ],
+      "isKeynote": false,
+      "abstract": "CRuby committers on stage!",
+      "speakers": [
+        {
+          "name": "CRuby Committers",
+          "handle": "@rubylangorg",
+          "bio": "",
+          "avatarUrl": "https://www.gravatar.com/avatar/ce6d997265cefede13ee7e7e2a2cf9b2?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "X.com",
+              "url": "https://x.com/rubylangorg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "date": "2026-04-24",
+      "startTime": "10:50",
+      "endTime": "11:20",
+      "tracks": [
+        "a"
+      ],
+      "primaryTrack": "a",
+      "slug": "coe401_",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/coe401_.html",
+      "title": "The Less-Told Story of Socket Timeouts",
+      "language": "ja",
+      "tags": [
+        "JA"
+      ],
+      "isKeynote": false,
+      "abstract": "TCPSocket.new and Socket.tcp are methods that return a socket connected to a remote host over TCP, and starting with Ruby 4.0, they introduce a new timeout feature called open_timeout . Even before Ruby 3.4, these methods already provided two kinds of timeout features: resolv_timeout , which sets a timeout for hostname resolution, and connect_timeout , which sets a timeout for establishing the connection. Why, then, is a third timeout necessary now? The answer lies in a less-told story of these methods. In this talk, I would like to discuss the history of how these methods came to have the timeout features, the impact of the HEv2 algorithm introduced in Ruby 3.4, the bug that had actually existed for a long time, and the new feature that comprehensively improves these methods for the future, along with concrete implementation details.",
+      "speakers": [
+        {
+          "name": "Misaki Shioi",
+          "handle": "@coe401_",
+          "bio": "Rails application developer. Rubyist, Ruby committer. Member of Asakusa.rb",
+          "avatarUrl": "https://www.gravatar.com/avatar/5b3338b3676d4f7091a575e584f3a4f4?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/shioimm"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/coe401_"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "date": "2026-04-24",
+      "startTime": "10:50",
+      "endTime": "11:20",
+      "tracks": [
+        "b"
+      ],
+      "primaryTrack": "b",
+      "slug": "nateberkopec",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/nateberkopec.html",
+      "title": "Autoresearching Ruby Performance with LLMs",
+      "language": "en",
+      "tags": [
+        "EN"
+      ],
+      "isKeynote": false,
+      "abstract": "AI agents (LLMs) are very good at automating the less-fun parts of programming. They're also very good at working in a loop: try something, verify if it worked, learn and try again. We'll talk about how to harness LLM agents to use \"autoresearch\" to fix performance problems, even in Ruby itself.\n\nWe'll show how to use a combination of LLMs, simple scripts, skills and MCPs to create reproducible benchmarks. These tools will combine to create an \"agent-native\" Ruby performance improving workbench. We'll also explore and discuss the limitations of these tools, including what kinds of problems they tend to be bad at solving.",
+      "speakers": [
+        {
+          "name": "Nate Berkopec",
+          "handle": "@nateberkopec",
+          "bio": "Nate is the owner of Speedshop, a Ruby on Rails performance consultancy, and the author of The Complete Guide to Rails Performance. Nate has taught Ruby and Rails performance skills in workshops all over the world, and is a contributor to several open source projects, such as Ruby on Rails, Puma and Sentry.  His favorite Japanese musical artists are 山下 達郎, 角松 敏生 and カシオペア.",
+          "avatarUrl": "https://www.gravatar.com/avatar/360db81fc4d83de5f6b6a13a398d4cb3?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/nateberkopec"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/nateberkopec"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "date": "2026-04-24",
+      "startTime": "10:50",
+      "endTime": "11:20",
+      "tracks": [
+        "c"
+      ],
+      "primaryTrack": "c",
+      "slug": "kaz0505",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/kaz0505.html",
+      "title": "Native Multi-Core Support in mruby/c: Enhancing Performance",
+      "language": "ja",
+      "tags": [
+        "JA"
+      ],
+      "isKeynote": false,
+      "abstract": "mruby/c is a lightweight Ruby implementation that is optimised for use in embedded systems and environments with limited resources.\nmruby/c now supports native multi-core, enabling it to leverage the capabilities of modern processors.\n\nThis presentation will highlight how mruby/c enables concurrent processing through its native multi-core functionality, particularly within the mruby/c VM, which is designed to efficiently manage multiple threads.\n\nThe presentation covers the following topics:",
+      "speakers": [
+        {
+          "name": "Kazuaki Tanaka",
+          "handle": "",
+          "bio": "Core developer of mruby and mruby/c\nAssociate Professor, Kyushu Institute of Technology\nEmbedded Systems and IoT Researcher\nIn particular, I am actively involved in industrial applications of mruby/c.",
+          "avatarUrl": "https://www.gravatar.com/avatar/b6f5a25bc0ede34d85d3574b65fe70b9?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/kaz0505"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "date": "2026-04-24",
+      "startTime": "11:30",
+      "endTime": "12:00",
+      "tracks": [
+        "a"
+      ],
+      "primaryTrack": "a",
+      "slug": "jhawthorn",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/jhawthorn.html",
+      "title": "A Write Barrier Validating GC for Ruby",
+      "language": "en",
+      "tags": [
+        "EN"
+      ],
+      "isKeynote": false,
+      "abstract": "Missing or incorrect write barriers are a common source of bugs both in C extensions and CRuby itself. They can cause memory corruption that only manifests under specific GC timing, making them difficult to reproduce and to be confident in a fix.\n\nThis talk introduces a new garbage collector specifically for dynamic analysis of write barrier correctness. I'll explain how it works, how to use it, the bugs it has fixed, and the hard rules for when write barriers are required.",
+      "speakers": [
+        {
+          "name": "John Hawthorn",
+          "handle": "@jhawthorn",
+          "bio": "John is a Ruby Commiter, a Rails Core member, and a Senior Staff Software Engineer at Shopify. He’s based in Victoria, Canada.",
+          "avatarUrl": "https://www.gravatar.com/avatar/355cd35cc4e716547c8bf3c6b507a1ca?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/jhawthorn"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/jhawthorn"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "date": "2026-04-24",
+      "startTime": "11:30",
+      "endTime": "12:00",
+      "tracks": [
+        "b"
+      ],
+      "primaryTrack": "b",
+      "slug": "Envek",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/Envek.html",
+      "title": "Writing DSL for DSL: Catch Code as It’s Born with TracePoint",
+      "language": "en",
+      "tags": [
+        "EN"
+      ],
+      "isKeynote": false,
+      "abstract": "Let’s dive into an unconventional use of Ruby’s TracePoint API, not for performance profiling, but for runtime introspection in metaprogramming-heavy Ruby code.\n\nWe’ll focus on real-world use case of writing DSLs for use with existing DSLs, exploring how TracePoint enables us to untangle messy results of metaprogramming techniques and do things like dynamic linking logic to DSL-generated methods.\n\nExpect a blend of advanced Ruby techniques, practical insights, and a fresh perspective on a lesser-known Ruby API.",
+      "speakers": [
+        {
+          "name": "Andrey Nᴏᴠɪᴋᴏᴠ",
+          "handle": "@Envek",
+          "bio": "Backend Engineer at Evil Martians\n\nSoftware developer with a passion for building and deploying solid Ruby applications that, you know, actually work in production.\n\nI love to use and build open source software: have authored multiple Ruby gems, tutorials and examples, a contributor to various libraries and tools, and a speaker and habitue of Ruby conferences.\n\nI currently live in Osaka, Japan with my family and enjoy driving all over Japan.",
+          "avatarUrl": "https://www.gravatar.com/avatar/d0e95abdd0aed671ebd0920c16d393d4?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/Envek"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/Envek"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "date": "2026-04-24",
+      "startTime": "11:30",
+      "endTime": "12:00",
+      "tracks": [
+        "c"
+      ],
+      "primaryTrack": "c",
+      "slug": "ktou",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/ktou.html",
+      "title": "Pure Ruby Apache Arrow reader/writer",
+      "language": "ja",
+      "tags": [
+        "JA"
+      ],
+      "isKeynote": false,
+      "abstract": "Apache Arrow is the de fact standard data format in modern data processing systems. We can use the official Red Arrow gem to process Apache Arrow data. It's suitable for fast large data processing but it's  over-performance for only low cost data exchange needs. Red Arrow is larger and a bit difficult to install than pure Ruby gems because Red Arrow is implemented as bindings.\n\nI'm implementing the official pure Ruby Apache Arrow reader/writer for only low cost data exchange needs. I expect that more Ruby libraries and applications add support for Apache Arrow inputs/outputs by the pure Ruby Apache Arrow reader/writer. Ruby can be used more for data processing by it.\n\nThis talk describes how to implement fast pure Ruby binary data reader/writer and the future of data processing in Ruby.\n\nThis is a 2025 Ruby Association Grant project: https://www.ruby.or.jp/en/news/20251030",
+      "speakers": [
+        {
+          "name": "Sutou Kouhei",
+          "handle": "@ktou",
+          "bio": "He is a free software programmer and the president of ClearCode Inc. He is also the namer of ClearCode Inc. The origin of the company name is \"clear code\". We will be programmers that code clear code as our company name suggests. He is interested in how to tell other programmers about how he codes clear code.",
+          "avatarUrl": "https://www.gravatar.com/avatar/2d9386b1504e581be390af978e05a8b9?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/kou"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/ktou"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "date": "2026-04-24",
+      "startTime": "13:30",
+      "endTime": "14:00",
+      "tracks": [
+        "a"
+      ],
+      "primaryTrack": "a",
+      "slug": "makenowjust",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/makenowjust.html",
+      "title": "(Re)make Regexp in Ruby: Democratizing internals for the JIT",
+      "language": "ja",
+      "tags": [
+        "JA"
+      ],
+      "isKeynote": false,
+      "abstract": "With the rise of JIT implementations like YJIT and ZJIT, rewriting Ruby primitives in Ruby has become a realistic way for optimization. This brings a dream of a pure-Ruby Regexp engine that works with JIT and integrates naturally with Ruby features (e.g., timeouts).\n\nHowever, turning this dream into a production-ready reality faces a massive hurdle: compatibility . To replace Onigmo, we must replicate its exact behaviors, which is notoriously difficult. From my experience, the hardest barriers to a compatible reimplementation are the parsing and character class semantics.\n\nI propose a pragmatic solution: exposing Onigmo's parser and character class logic as Ruby APIs. This democratizes the engine, offloading the complexity of compatibility to C while allowing us to focus on rewriting the matching logic in Ruby. I will demonstrate a PoC and discuss the future of a hackable, JIT-friendly Regexp engine.",
+      "speakers": [
+        {
+          "name": "Hiroya Fujinami",
+          "handle": "",
+          "bio": "Ph.D. student at SOKENDAI (NII, National Institute of Informatics). Researcher for information security and formal language. Ruby committer.\nI am the author of Regexp optimization to prevent ReDoS in Ruby 3.2.0.",
+          "avatarUrl": "https://www.gravatar.com/avatar/db1b7e3c6fe6f6a0e9752b2c19bf5473?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/makenowjust"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "date": "2026-04-24",
+      "startTime": "13:30",
+      "endTime": "14:00",
+      "tracks": [
+        "b"
+      ],
+      "primaryTrack": "b",
+      "slug": "KnuX",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/KnuX.html",
+      "title": "From Ruby 2 to 4: Updating a C extension for a Modern VM",
+      "language": "en",
+      "tags": [
+        "EN"
+      ],
+      "isKeynote": false,
+      "abstract": "The Ruby VM has evolved a lot from Ruby 2 to Ruby 4. While this evolution was reflected in Ruby's C APIs, great care was taken to provide backwards compatibility. Old gems work with little change on Ruby 4, ensuring apps don't get stuck on old versions just because some dependency has not been updated.\n\nHowever, C extensions shouldn't remain stuck on \"old ways\". If not updated, they can silently get in the way of modern VM features such as GC compaction, or force the garbage collector to do extra unnecessary work, on top of missing out on performance and correctness improvements.\n\nIn this talk, I present our ongoing work to modernize the datadog gem for a Ruby 4-era VM, identifying key modern Ruby C APIs, the VM assumptions they encode, and when and why native gems should adopt them.",
+      "speakers": [
+        {
+          "name": "Ivo Anjo",
+          "handle": "@KnuX",
+          "bio": "I love to work on Ruby performance and low-level details and that's how I ended up at Datadog where I'm building the production open-source Ruby profiler inside the datadog gem. This gem extensively uses Ruby C APIs so I get to spend a lot of time staring at them.\n\nI believe in bringing profiling (and observability in general!) to everyone: these kinds of tools should be easy to use and understandable by all Rubyists, and I'm working hard on delivering this vision ;)",
+          "avatarUrl": "https://www.gravatar.com/avatar/5dc208dd24c298889640fb4d1f6e431c?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/ivoanjo"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/KnuX"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "date": "2026-04-24",
+      "startTime": "13:30",
+      "endTime": "14:00",
+      "tracks": [
+        "c"
+      ],
+      "primaryTrack": "c",
+      "slug": "takaokouji",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/takaokouji.html",
+      "title": "Smalruby: Visualizing Ruby with Bidirectional Transpiration",
+      "language": "ja",
+      "tags": [
+        "JA"
+      ],
+      "isKeynote": false,
+      "abstract": "Smalruby 3 ( https://smalruby.app ) is a visual programming environment that seamlessly bridges the gap between Scratch blocks and Ruby code. While Scratch is the de facto standard for K-12 education, transitioning to text-based languages remains a high barrier. Smalruby 3 solves this by providing real-time, bidirectional conversion between blocks and Ruby.\n\nIn this talk, I will explore the technical challenges and implementation details of Smalruby 3. How do we map Scratch's event-driven, actor model to Ruby's object-oriented syntax? How is the AST manipulated to ensure that a move(10) block becomes a method call, and conversely, how arbitrary Ruby code is parsed back into visual blocks?\n\nI will demonstrate how puts \"Hello\" is visualized not as console output but as a speech bubble from a sprite, and how class and def definitions intuitively map to actor properties and behaviors. This session reveals how we can \"visualize\" Ruby's semantics to foster the next generation of Rubyists.",
+      "speakers": [
+        {
+          "name": "Kouji Takao",
+          "handle": "",
+          "bio": "A software engineer at NaCl Ltd., developing enterprise systems with Ruby for over 20 years. I also dedicate my weekends to teaching K-12 students. My project, Smalruby, is widely used in junior high schools and featured in textbooks, bridging the gap between visual blocks and Ruby code.",
+          "avatarUrl": "https://www.gravatar.com/avatar/27d6abf0da4a77876e00fa4a0475526a?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/takaokouji"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "date": "2026-04-24",
+      "startTime": "14:10",
+      "endTime": "14:40",
+      "tracks": [
+        "a"
+      ],
+      "primaryTrack": "a",
+      "slug": "hsbt",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/hsbt.html",
+      "title": "Ruby Releases Ruby",
+      "language": "ja",
+      "tags": [
+        "JA"
+      ],
+      "isKeynote": false,
+      "abstract": "The process of delivering Ruby involves more than just shipping code; it is a defense against supply chain attacks. To build a robust fortress around our ecosystem, we had to eliminate the most significant security vulnerability: the human element.\n\nGone are the days of manual checklists and opaque procedures. Today, they have been replaced by secure, automated pipelines where code verifies code. In essence, Ruby is releasing Ruby.\n\nIn this session, I will take you behind the scenes of this evolution from the perspective of a Ruby Core Release Manager. We will dive deep into how release-gem and Sigstore build attestations create a tamper-proof chain of custody. The highlight of this session is the \"self-hosting\" challenge: releasing Ruby and RubyGems—the root of our dependency tree—autonomously. I will demonstrate our recursive engineering approach, utilizing sigstore-ruby to cryptographically verify the release of RubyGems itself. Join us to see how we ensure that the tools you rely.",
+      "speakers": [
+        {
+          "name": "Hiroshi SHIBATA",
+          "handle": "@hsbt",
+          "bio": "OSS programmer, Ruby committer, maintainer of many OSS such as ruby, rubygems, bundler, rake, rbenv, ruby-build, psych, and administrator of ruby-lang.org. He maintains the infrastructure that supports the development of the Ruby programming language. \nHe is working in public relations of technology for ANDPAD Inc. and full time OSS developer for the Ruby programming language.",
+          "avatarUrl": "https://www.gravatar.com/avatar/eabad423977cfc6873b8f5df62b848a6?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/hsbt"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/hsbt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "date": "2026-04-24",
+      "startTime": "14:10",
+      "endTime": "14:40",
+      "tracks": [
+        "b"
+      ],
+      "primaryTrack": "b",
+      "slug": "marcoroth",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/marcoroth.html",
+      "title": "HTML-Aware ERB: The Path to Reactive Rendering",
+      "language": "en",
+      "tags": [
+        "EN"
+      ],
+      "isKeynote": false,
+      "abstract": "ERB templates in Ruby are traditionally rendered by engines that treat templates as string generators, which makes it difficult to reason about HTML structure, state changes, or incremental updates. These limitations become especially visible in modern HTML-over-the-wire workflows.\n\nIn this talk, we explore what it would take to build a reactive ERB rendering engine. We begin by revisiting how existing ERB engines compile templates into Ruby code and look at how recent advances in HTML-aware parsing and tooling make new approaches possible.\n\nUsing Herb::Engine as a concrete example, we examine how structural understanding enables state-aware rendering, diff-based updates, and a more responsive development experience, including instant updates without full page reloads and rich in-browser developer tools. Such as template outlines, partial and ERB structure views, jump-to-source navigation, and many other innovations.",
+      "speakers": [
+        {
+          "name": "Marco Roth",
+          "handle": "",
+          "bio": "Marco is a passionate full-stack developer and a dedicated open-source contributor. He is the creator of Herb, an HTML-aware ERB parser and tooling foundation, and ReActionView, an experimental initiative exploring structured and reactive view rendering in Ruby. He has open-sourced, maintained, and contributed to numerous libraries in the Ruby ecosystem and was awarded the Rails Luminary Award in 2025.",
+          "avatarUrl": "https://www.gravatar.com/avatar/181f6cd1105b6202785fbdb147fe874a?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/marcoroth"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "date": "2026-04-24",
+      "startTime": "14:10",
+      "endTime": "14:40",
+      "tracks": [
+        "c"
+      ],
+      "primaryTrack": "c",
+      "slug": "yhara",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/yhara.html",
+      "title": "Ruby on NES - how to make the smallest ruby ever",
+      "language": "ja",
+      "tags": [
+        "JA"
+      ],
+      "isKeynote": false,
+      "abstract": "If this is not your first RubyKaigi, you may know that Ruby has been ported to many game consoles. But how about to NES?\nIn this session, I will explain how I built nesruby — a tiny Ruby interpreter that runs on the NES, inspired by mruby/c. I'll cover the strategy of reusing mruby's bytecode format, the VM implementation in C using cc65, and some interesting internals such as the Symbol class implementation.\nNote: this talk focuses on the Ruby interpreter side. NES-specific topics (graphics hardware quirks, PPU, etc.) are out of scope, so no prior NES knowledge is required.",
+      "speakers": [
+        {
+          "name": "Yutaka HARA",
+          "handle": "@yhara",
+          "bio": "Rubyist since 2000 (Ruby 1.4.6). Works for Network Applied Communication Laboratory. Is not a Ruby committer.",
+          "avatarUrl": "https://www.gravatar.com/avatar/26e1ba9a02729b2d6013604135221aae?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/yhara"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/yhara"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "date": "2026-04-24",
+      "startTime": "14:50",
+      "endTime": "15:20",
+      "tracks": [
+        "a"
+      ],
+      "primaryTrack": "a",
+      "slug": "eregontp",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/eregontp.html",
+      "title": "Making Hash Parallel, Thread-Safe and Fast!",
+      "language": "en",
+      "tags": [
+        "EN"
+      ],
+      "isKeynote": false,
+      "abstract": "Can we make Hash support parallel reads and writes, be thread-safe, and still be as fast on a single thread as before? Yes! With extensive state-of-the-art research, including an all-new lock to allow parallel reads and writes, we found a way to achieve all of these goals. Embark on a journey to reimplement Hash so it’s fast and safe no matter if used by one or many threads at once.\n\nWe will also demo running a NES emulator at speeds you have never seen before!",
+      "speakers": [
+        {
+          "name": "Benoit Daloze",
+          "handle": "@eregontp",
+          "bio": "Benoit Daloze is the TruffleRuby lead and wrote a PhD thesis about making Ruby parallel and fast. He has contributed to many Ruby implementations, including CRuby, TruffleRuby, JRuby and Rubinius. He is the maintainer of ruby/setup-ruby and ruby/spec.",
+          "avatarUrl": "https://www.gravatar.com/avatar/0ea7f61aec8fee539be0cf39b7bab77c?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/eregon"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/eregontp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "date": "2026-04-24",
+      "startTime": "14:50",
+      "endTime": "15:20",
+      "tracks": [
+        "b"
+      ],
+      "primaryTrack": "b",
+      "slug": "Morriar",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/Morriar.html",
+      "title": "Blazing-fast Code Indexing for Smarter Ruby Tools",
+      "language": "en",
+      "tags": [
+        "EN"
+      ],
+      "isKeynote": false,
+      "abstract": "Building smart, code-aware developer tools for Ruby should be easier. Today, tools like language servers, documentation generators, and type checkers each implement its own mechanism for understanding Ruby code.\n\nWith Rubydex, we introduce a unified code indexer that simplifies static analysis across the entire Ruby ecosystem. Rubydex delivers fast, memory-efficient access to code insights like constant resolution, inheritance linearization, reference tracking, and is accessible from both Ruby and non-Ruby tools via native bindings. After integrating Rubydex in RubyLSP, Tapioca, and Spoom, we observed up to 10x speed improvements and 2x lower memory usage.\n\nIn this talk, we'll dive into Rubydex’s architecture, implementation, optimizations, and show how you can leverage it to create the next generation of Ruby developer tools.",
+      "speakers": [
+        {
+          "name": "Alexandre Terrasa",
+          "handle": "",
+          "bio": "Alexandre has a PhD in computer science and specializes in typing specifications and implementations. He currently works as a Senior Staff Engineer on the Ruby and Rails Infrastructure team at Shopify. He uses his expertise for the adoption of better Ruby tooling and practices including Sorbet and gradual typing. He previously worked as a core developer on the Nit language for which he implemented parts of the compiler, libraries and tools.",
+          "avatarUrl": "https://www.gravatar.com/avatar/45235bde1575071487435f6b0c4e44d7?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/Morriar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "date": "2026-04-24",
+      "startTime": "14:50",
+      "endTime": "15:20",
+      "tracks": [
+        "c"
+      ],
+      "primaryTrack": "c",
+      "slug": "Y_uuu",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/Y_uuu.html",
+      "title": "PicoRuby for IoT: Connecting to the Cloud with MQTT",
+      "language": "ja",
+      "tags": [
+        "JA"
+      ],
+      "isKeynote": false,
+      "abstract": "PicoRuby is an extremely small implementation of Ruby that can run even on microcontrollers such as the ESP32, developed by Espressif Systems. At RubyKaigi 2025, I talked about porting PicoRuby to the ESP32.\n\nThis talk is a sequel to that session. I will introduce the process of enabling PicoRuby on the ESP32 to connect to the cloud over the internet.\n\nThe ESP32 supports Wi-Fi and TCP/IP networking, making it well suited for IoT applications. For PicoRuby running on the ESP32, I implemented and refined classes such as WiFi, Socket, and an MQTT client. This work also includes secure communication using TLS and device authentication with X.509 client certificates. These implementations are portable and can be adapted to POSIX environments as well as other microcontrollers.\n\nAs a result, PicoRuby can now communicate with cloud services such as AWS IoT Core using the publish/subscribe model, making it ready for real-world IoT systems.",
+      "speakers": [
+        {
+          "name": "Yuhei Okazaki",
+          "handle": "@Y_uuu",
+          "bio": "IoT Engineer at Fusic Co., Ltd. , Fjord Boot Camp Mentor, living in Fukuoka, Japan. RubyKaigi 2019 Local Organizer.\nMy hobby is playing with ESP32.",
+          "avatarUrl": "https://www.gravatar.com/avatar/9ec05c5a1b9b0ce9cd53ec3a63838b9a?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/yuuu"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/Y_uuu"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "date": "2026-04-24",
+      "startTime": "16:00",
+      "endTime": "16:30",
+      "tracks": [
+        "a"
+      ],
+      "primaryTrack": "a",
+      "slug": "k0kubun",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/k0kubun.html",
+      "title": "Lightning-Fast Method Calls with Ruby 4.1 ZJIT",
+      "language": "en",
+      "tags": [
+        "EN"
+      ],
+      "isKeynote": false,
+      "abstract": "One of the largest sources of slowness in Ruby is the overhead associated with method calls. While recent versions of Ruby have seen YJIT enhance method call performance by optimizing machine code for various method call types, a significant bottleneck remains: the process of pushing a Ruby method frame.\n\nIn this talk, we will explore the various elements Ruby needs to handle within method frames and unveil our approach to making this process nearly zero-cost with ZJIT's Lightweight Frames and method inlining. Additionally, we will discuss the compelling reasons to transition from YJIT to ZJIT in Ruby 4.1, highlighting the performance benefits you can expect.",
+      "speakers": [
+        {
+          "name": "Takashi Kokubun",
+          "handle": "@k0kubun",
+          "bio": "Takashi Kokubun is a Ruby committer and a member of Shopify's Ruby Infrastructure team. He's currently working on ZJIT, the next generation of YJIT. He has been working on JIT compilers for Ruby since 2017.",
+          "avatarUrl": "https://www.gravatar.com/avatar/08d5432a5bc31e6d9edec87b94cb1db1?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/k0kubun"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/k0kubun"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "date": "2026-04-24",
+      "startTime": "16:00",
+      "endTime": "16:30",
+      "tracks": [
+        "b"
+      ],
+      "primaryTrack": "b",
+      "slug": "segiddins",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/segiddins.html",
+      "title": "Ruby the Hard Way: Writing Bytecode to Optimize Plain Ruby",
+      "language": "en",
+      "tags": [
+        "EN"
+      ],
+      "isKeynote": false,
+      "abstract": "Ruby is famously dynamic, expressive, and productive—but those same qualities can make performance tuning feel opaque when you hit a true hotspot. When profiling stops pointing to anti-patterns code and starts pointing at our beautiful idiomatic Ruby, what options do you have?\n\nIn this talk, we’ll explore an unconventional but powerful approach: writing Ruby bytecode (or generating it) to optimize critical paths in otherwise ordinary Ruby applications. We’ll look at how Ruby code is compiled into bytecode, what that bytecode actually looks like, and how controlling it can eliminate overhead that’s difficult or impossible to remove at the source level.\n\nThrough concrete examples, we’ll demonstrate replacing hot Ruby methods with bytecode-generated equivalents, discuss the tradeoffs and risks involved, and show when this technique is worth considering. The goal is not to replace Ruby—but to understand it deeply enough to bend it, safely, when performance truly matters.",
+      "speakers": [
+        {
+          "name": "Samuel Giddins",
+          "handle": "",
+          "bio": "Samuel is a Security Engineer at Persona, working on securing people's identities online. By night, he works to optimize Persona's rails monolith. Samuel has been working on Ruby tooling for the past decade, and has shipped hundreds of bugs across RubyGems & Bundler.",
+          "avatarUrl": "https://www.gravatar.com/avatar/4d6be90af74894fd132fb06dacec04d7?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/segiddins"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "date": "2026-04-24",
+      "startTime": "16:00",
+      "endTime": "16:30",
+      "tracks": [
+        "c"
+      ],
+      "primaryTrack": "c",
+      "slug": "riseshia",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/riseshia.html",
+      "title": "Good Enough Types: Heuristic Type Inference for Ruby",
+      "language": "ja",
+      "tags": [
+        "JA"
+      ],
+      "isKeynote": false,
+      "abstract": "What if you could get type information without writing type annotations?\n\ntype-guessr is a Ruby LSP addon with duck typing heuristic. Instead of \"if it responds to these methods, it's OK,\" we reason: \"if these methods were called, it must be this class.\"\n\nFor example, if ingredients and steps are called on a variable, and only the Recipe class has both methods, we infer the type as Recipe.\n\nIn this talk, I'll share how it works in practice, its algorithm design, and the limits of this approach.",
+      "speakers": [
+        {
+          "name": "Sangyong Sim",
+          "handle": "@riseshia",
+          "bio": "Software engineer at STORES Inc.",
+          "avatarUrl": "https://www.gravatar.com/avatar/0f54aa7d6df3dbcbde91a02d0e2f75d5?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/riseshia"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/riseshia"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "date": "2026-04-24",
+      "startTime": "16:40",
+      "endTime": "17:40",
+      "tracks": [
+        "a"
+      ],
+      "primaryTrack": "a",
+      "slug": "yukihiro_matz",
+      "officialUrl": "https://rubykaigi.org/2026/presentations/yukihiro_matz.html",
+      "title": "Matz Keynote",
+      "language": "ja",
+      "tags": [
+        "JA",
+        "Keynote"
+      ],
+      "isKeynote": true,
+      "abstract": "Matz Keynote",
+      "speakers": [
+        {
+          "name": "Yukihiro \"Matz\" Matsumoto",
+          "handle": "@yukihiro_matz",
+          "bio": "The Creator of Ruby",
+          "avatarUrl": "https://www.gravatar.com/avatar/0ec4920185b657a03edf01fff96b4e9b?s=268&d=https%3A%2F%2Frubykaigi.org%2F2020%2Fimages%2Fspeakers%2Fdummy-avatar.png",
+          "links": [
+            {
+              "label": "GitHub.com",
+              "url": "https://github.com/matz"
+            },
+            {
+              "label": "X.com",
+              "url": "https://x.com/yukihiro_matz"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RubyKaigi 2026 스케줄 (한국어)</title>
+<style>
+  :root {
+    --red: #cc342d;
+    --red-dark: #a82820;
+    --bg: #fafafa;
+    --card: #ffffff;
+    --text: #1a1a1a;
+    --muted: #666;
+    --border: #e5e5e5;
+    --track-a: #fde8e6;
+    --track-b: #e6f0fd;
+    --track-c: #e9f7e6;
+    --accent-a: #cc342d;
+    --accent-b: #2d66cc;
+    --accent-c: #2d9a3a;
+    --star: #f5a623;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(135deg, var(--red), var(--red-dark));
+    color: #fff;
+    padding: 36px 20px 32px;
+    text-align: center;
+    position: relative;
+  }
+  header h1 { margin: 0; font-size: 2rem; letter-spacing: -0.5px; }
+  header p { margin: 6px 0 0; opacity: 0.92; font-size: 0.95rem; }
+  main { max-width: 1200px; margin: 0 auto; padding: 20px 20px 60px; }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    margin: 0 0 18px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    padding: 14px 10px;
+    z-index: 50;
+    border-bottom: 1px solid var(--border);
+  }
+  .tab {
+    background: var(--card);
+    color: var(--red);
+    border: 2px solid var(--red);
+    border-radius: 999px;
+    padding: 8px 18px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: all 0.15s;
+  }
+  .tab:hover { background: #fff2f1; }
+  .tab.active { background: var(--red); color: #fff; }
+  .tab .badge {
+    display: inline-block;
+    background: #fff;
+    color: var(--red);
+    border-radius: 999px;
+    padding: 0 7px;
+    font-size: 0.75rem;
+    margin-left: 6px;
+    font-weight: 700;
+    min-width: 18px;
+  }
+  .tab.active .badge { background: #fff; color: var(--red); }
+
+  /* Toolbar */
+  .toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding: 0 4px;
+  }
+  .toolbar .hint {
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+  .toolbar .actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    background: #fff;
+    color: #444;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.15s;
+  }
+  .btn:hover { background: #f5f5f5; }
+  .btn.danger { color: #c00; border-color: #f2b8b8; }
+  .btn.danger:hover { background: #fff0f0; }
+  .btn.primary { background: var(--red); color: #fff; border-color: var(--red); }
+  .btn.primary:hover { background: var(--red-dark); }
+
+  /* Day section */
+  section.day { margin-bottom: 40px; display: none; }
+  section.day.active { display: block; }
+  section.day > h2 {
+    font-size: 1.4rem;
+    border-bottom: 3px solid var(--red);
+    padding-bottom: 8px;
+    margin: 10px 0 18px;
+  }
+  .slot { margin-bottom: 18px; }
+  .slot-time {
+    font-weight: 700;
+    color: var(--red-dark);
+    font-size: 0.98rem;
+    margin-bottom: 8px;
+    padding-left: 2px;
+  }
+  .break {
+    background: #f2f2f2;
+    color: var(--muted);
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-weight: 600;
+    text-align: center;
+    margin: 12px 0;
+    font-size: 0.92rem;
+  }
+  .talks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 12px;
+  }
+  .talk {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid #ccc;
+    border-radius: 8px;
+    padding: 14px 16px;
+    position: relative;
+    transition: box-shadow 0.15s, transform 0.1s;
+  }
+  .talk:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+  .talk.a { border-left-color: var(--accent-a); background: var(--track-a); }
+  .talk.b { border-left-color: var(--accent-b); background: var(--track-b); }
+  .talk.c { border-left-color: var(--accent-c); background: var(--track-c); }
+  .talk.selected {
+    box-shadow: 0 0 0 2px var(--star), 0 4px 12px rgba(245,166,35,0.25);
+  }
+  .talk.time-conflict {
+    box-shadow: 0 0 0 2px #ff6f00, 0 4px 12px rgba(255,111,0,0.3);
+  }
+  .talk.time-conflict::after {
+    content: "⚠️ 시간 겹침";
+    position: absolute;
+    top: -10px;
+    right: 10px;
+    background: #ff6f00;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    letter-spacing: 0.2px;
+    z-index: 1;
+  }
+  .slot.has-conflict > .slot-time {
+    color: #ff6f00;
+  }
+  .slot.has-conflict > .slot-time::after {
+    content: " · ⚠️ 같은 시간대에 중복 선택";
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  .track-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    gap: 8px;
+  }
+  .track-label {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    color: #fff;
+  }
+  .talk.a .track-label { background: var(--accent-a); }
+  .talk.b .track-label { background: var(--accent-b); }
+  .talk.c .track-label { background: var(--accent-c); }
+
+  .star-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 1.35rem;
+    line-height: 1;
+    padding: 2px 6px;
+    color: #c8c8c8;
+    transition: transform 0.12s, color 0.12s;
+  }
+  .star-btn:hover { transform: scale(1.15); color: var(--star); }
+  .talk.selected .star-btn { color: var(--star); }
+
+  .talk-title-ko {
+    font-weight: 700;
+    font-size: 1.03rem;
+    margin: 2px 0 4px;
+    color: #1a1a1a;
+    cursor: pointer;
+  }
+  .talk-title-en {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+    font-style: italic;
+  }
+  .talk-speaker {
+    font-size: 0.88rem;
+    color: #333;
+    margin-bottom: 6px;
+  }
+  .lang-badge {
+    display: inline-block;
+    font-size: 0.68rem;
+    padding: 1px 6px;
+    border-radius: 3px;
+    background: #eee;
+    color: #555;
+    margin-left: 6px;
+    vertical-align: middle;
+    font-weight: 600;
+  }
+  .lang-badge.ja { background: #fff0d0; color: #8a5a00; }
+  .lang-badge.en { background: #d8e8ff; color: #1e4a8a; }
+
+  .details {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(0,0,0,0.12);
+    display: none;
+    font-size: 0.9rem;
+    color: #333;
+  }
+  .talk.expanded .details { display: block; }
+  .details .label {
+    font-weight: 700;
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    margin-top: 6px;
+    margin-bottom: 3px;
+  }
+  .details .abstract {
+    line-height: 1.55;
+    white-space: pre-wrap;
+  }
+  .details .abstract-en {
+    font-size: 0.82rem;
+    color: #666;
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+  .details .bio {
+    font-size: 0.85rem;
+    color: #555;
+  }
+  .toggle-hint {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 4px;
+    user-select: none;
+  }
+  .toggle-hint::before { content: '▾ '; }
+  .talk.expanded .toggle-hint::before { content: '▴ '; }
+
+  /* My Schedule */
+  .my-schedule-empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--muted);
+    background: var(--card);
+    border-radius: 12px;
+    border: 2px dashed var(--border);
+  }
+  .my-schedule-empty h3 { margin: 0 0 8px; color: #333; }
+  .conflict-warning {
+    background: #fff4e5;
+    border: 1px solid #ffcc80;
+    color: #8a4a00;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    font-size: 0.9rem;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.82rem;
+    padding: 20px;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+  footer a { color: var(--red); }
+
+  @media print {
+    .tabs, .toolbar, .star-btn, .toggle-hint, header { display: none !important; }
+    section.day { display: block !important; page-break-inside: avoid; }
+    .talk { break-inside: avoid; }
+    body { background: #fff; }
+    .details { display: block !important; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>RubyKaigi 2026 스케줄</h1>
+  <p>2026년 4월 22일(수) ~ 24일(금) · 한국어 번역본</p>
+</header>
+<main>
+
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-tab="day1">Day 1 (4/22)</button>
+  <button class="tab" data-tab="day2">Day 2 (4/23)</button>
+  <button class="tab" data-tab="day3">Day 3 (4/24)</button>
+  <button class="tab" data-tab="my">⭐ 내 스케줄 <span class="badge" id="my-count">0</span></button>
+</nav>
+
+<div class="toolbar">
+  <div class="hint">카드 제목을 누르면 상세 내용이 펼쳐지고, ⭐ 별 아이콘을 누르면 내 스케줄에 담깁니다.</div>
+  <div class="actions">
+    <button class="btn" id="btn-expand-all">모두 펼치기</button>
+    <button class="btn" id="btn-collapse-all">모두 접기</button>
+    <button class="btn danger" id="btn-clear">내 스케줄 초기화</button>
+    <button class="btn primary" id="btn-print">인쇄 / PDF 저장</button>
+  </div>
+</div>
+
+<div id="schedule-root"></div>
+
+</main>
+<footer>
+  출처:
+  <a href="https://rubykaigi.org/2026/schedule/day1/" target="_blank">day1</a> ·
+  <a href="https://rubykaigi.org/2026/schedule/day2/" target="_blank">day2</a> ·
+  <a href="https://rubykaigi.org/2026/schedule/day3/" target="_blank">day3</a>
+  · 비공식 한국어 번역 · 공식 페이지 정보를 반드시 재확인하세요
+</footer>
+
+<script>
+// ============================================================
+// Session data (RubyKaigi 2026)
+// ============================================================
+const TRACKS = {
+  a: "Large Hall (#rubykaigiA)",
+  b: "Sub Arena (#rubykaigiB)",
+  c: "Small Hall (#rubykaigiC)"
+};
+
+const sessions = [
+  // ---------------- DAY 1 ----------------
+  { id: "d1-tagomoris", day: 1, time: "09:30–10:30", track: "a", lang: "ja", keynote: true, officialUrl: "https://rubykaigi.org/2026/presentations/tagomoris.html", titleKo: "Box 구축의 여정", titleEn: "The Journey of Box Building", speaker: "Satoshi Tagomori (@tagomoris)", abstractEn: "\"Ruby Box\" is a new experimental feature, introduced at Ruby 4.0.\nI'll introduce the very basic of Ruby Box, and then will explain the problems, hard things, and technically interesting points around finding/determining boxes while running Ruby programs.", abstractKo: "\"Ruby Box\"는 Ruby 4.0에 도입된 새로운 실험적 기능입니다.\n\n이번 발표에서는 Ruby Box의 기본 개념을 소개하고, Ruby 프로그램 실행 중에 Box를 찾고 결정하는 과정에서 마주친 문제들과 어려웠던 점들, 그리고 기술적으로 흥미로운 지점들을 설명합니다.", bio: "Ruby 커미터, OSS 개발자. 사쿠라 인터넷의 PdM." },
+  { id: "d1-hasumikin", day: 1, time: "10:50–11:20", track: "a", lang: "ja", officialUrl: "https://rubykaigi.org/2026/presentations/hasumikin.html", titleKo: "Funicular: PicoRuby.WASM 기반 브라우저 앱 프레임워크", titleEn: "Funicular: A Browser App Framework Powered by PicoRuby.WASM", speaker: "Hitoshi HASUMI (@hasumikin)", abstractEn: "PicoRuby's compact design and built-in multitasking capabilities unlock the potential for developing entirely Ruby-based applications that run directly in the browser.\nIn this talk, we'll discuss the technical details of Funicular, a new web frontend framework, providing a lightweight and Ruby-centric alternative to existing solutions.\nDiscover how Full-Stack Ruby can make your Ruby life fun!", abstractKo: "PicoRuby의 컴팩트한 설계와 내장 멀티태스킹 기능은 브라우저에서 직접 동작하는 완전한 Ruby 기반 애플리케이션 개발의 가능성을 열어 줍니다.\n\n이번 발표에서는 기존 솔루션에 대한 가볍고 Ruby 중심적인 대안을 제공하는 새로운 웹 프런트엔드 프레임워크 Funicular의 기술적 디테일을 다룹니다.\n\n풀스택 Ruby가 여러분의 Ruby 라이프를 얼마나 즐겁게 만들 수 있는지 확인해 보세요!", bio: "PicoRuby와 PicoRuby.wasm의 창시자.\n\nmruby 및 mruby/c 커미터." },
+  { id: "d1-anmarchenko", day: 1, time: "10:50–11:20", track: "b", lang: "en", officialUrl: "https://rubykaigi.org/2026/presentations/anmarchenko.html", titleKo: "언제 테스트를 건너뛸 수 있을까? 테스트 영향도 추적하기", titleEn: "When Can You Skip a Test? Tracking Test Impact", speaker: "Andrey Marchenko", abstractEn: "Running a full test suite for a Ruby app on every change works at a small scale, but eventually becomes slow and expensive. Many existing tools that try to run only the tests affected by a change either skip too much and then miss test failures or add so much overhead that they are unusable in CI. To solve this I built a test impact analysis engine for the open-source Datadog test optimization gem. This tool now runs in production and saves engineering teams 150 000+ hours of CI time per year.\n\nIn this talk I’ll show how that work became a deep dive into the Ruby internals with some surprising findings about what coverage means in Ruby: turns out it is far from being only about the lines of code. In this talk I will tell you about a journey of building a high-performance library that tracks what is really covered by your tests and share the tricks I learned along the way.", abstractKo: "모든 변경마다 Ruby 앱의 전체 테스트 스위트를 돌리는 방식은 작은 규모에선 통하지만, 결국 느리고 비싸집니다. 변경의 영향을 받는 테스트만 선별해 실행하려는 기존 도구 대부분은 너무 많이 건너뛰어 실패를 놓치거나, 오버헤드가 커져 CI에서 쓰기 어려워집니다. 이를 해결하기 위해 저는 오픈소스 Datadog 테스트 최적화 gem을 위한 테스트 영향도 분석 엔진을 만들었습니다. 이 도구는 현재 프로덕션에서 동작하며, 엔지니어링 팀에 연간 15만 시간 이상의 CI 시간을 절약해 주고 있습니다.\n\n이번 발표에서는 이 작업이 어떻게 Ruby 내부로의 깊은 탐구가 되었는지, 그리고 Ruby에서 coverage가 의미하는 바에 대한 놀라운 발견들—코드 라인 수만의 이야기가 결코 아니라는 점—을 공유합니다. 여러분의 테스트가 실제로 무엇을 커버하는지를 추적하는 고성능 라이브러리를 만들며 거쳐 온 여정과 그 과정에서 배운 트릭들을 전해 드리겠습니다.", bio: "Datadog의 시니어 개발자로, 대규모 Ruby 애플리케이션을 위한 개발자 도구를 만들고 있습니다. 지난 몇 년간 수백 개의 실제 Ruby 애플리케이션의 CI를 더 빠르고 안정적으로 만드는 테스트 최적화 도구를 개발해 왔습니다. 가장 성능이 뛰어나고 널리 사용되는 선택적 테스트 실행용 Test Impact Analysis 엔진을 포함한 오픈소스 datadog-ci gem의 저자입니다." },
+  { id: "d1-jimlock", day: 1, time: "10:50–11:20", track: "c", lang: "ja", officialUrl: "https://rubykaigi.org/2026/presentations/jimlock.html", titleKo: "date의 뿌리로 돌아가기", titleEn: "Back to the roots of date", speaker: "ODA Hirohito (@jimlock)", abstractEn: "The date library was originally implemented in Ruby, but during the transition from version 1.8.7 to the 1.9 series, it was rewritten in C to improve performance. Currently, the date library lacks a dedicated maintainer, which has become a burden for Ruby committers. Therefore, I am taking on the challenge of replacing the date library with a pure Ruby implementation.", abstractKo: "date 라이브러리는 원래 Ruby로 구현되어 있었지만, 1.8.7에서 1.9 시리즈로 넘어오는 과정에서 성능 향상을 위해 C로 다시 작성되었습니다. 현재 date 라이브러리에는 전담 메인테이너가 없어 Ruby 커미터들에게 부담이 되고 있는 상황입니다. 그래서 저는 date 라이브러리를 순수 Ruby 구현으로 대체하는 도전에 나서고 있습니다.", bio: "프로그래머, 지망 Ruby 해커." },
+  { id: "d1-ydah_", day: 1, time: "11:30–12:00", track: "a", lang: "en", officialUrl: "https://rubykaigi.org/2026/presentations/ydah_.html", titleKo: "Ruby 파서를 렉서 해킹에서 해방시키기", titleEn: "Liberating Ruby's Parser from Lexer Hacks", speaker: "Yudai Takada (@ydah_)", abstractEn: "In traditional LR parsing, the lexer must decide what token to return before the parser sees it. But for context-sensitive syntax, the correct tokenization depends on context that only the parser knows. The lexer can't see it—so Ruby's lexer resorts to manual lex state management, guessing context through hand-written code. This scatters language rules across implementation details, makes bugs hard to reproduce, and complicates every syntax change. PSLR(1): Pseudo-Scannerless Minimal LR(1), which I've implemented in Lrama , inverts this relationship: the parser tells the lexer which tokens are valid at each point. In this talk, I'll show how PSLR(1) bridges the information gap between parser and lexer, and explore how it could liberate Ruby's parser from the Lexer Hack curse.", abstractKo: "전통적인 LR 파싱에서는 렉서가 파서보다 먼저 어떤 토큰을 반환할지 결정해야 합니다. 그러나 문맥 의존적인 구문에서는 올바른 토큰화가 파서만이 알 수 있는 문맥에 따라 달라집니다. 렉서는 그걸 볼 수 없으니 Ruby의 렉서는 수동 lex 상태 관리에 의존해, 직접 작성한 코드로 문맥을 추측합니다. 이 때문에 언어 규칙이 구현 디테일 전반에 흩어지고, 버그 재현이 어려워지며, 모든 구문 변경이 복잡해집니다. 제가 Lrama에 구현한 PSLR(1)—Pseudo-Scannerless Minimal LR(1)—은 이 관계를 뒤집습니다. 파서가 렉서에게 각 지점에서 어떤 토큰이 유효한지 알려주는 방식이죠. 이 발표에서는 PSLR(1)이 파서와 렉서 사이의 정보 격차를 어떻게 메우는지, 그리고 이것이 Ruby 파서를 Lexer Hack의 저주로부터 어떻게 해방시킬 수 있을지 살펴봅니다.", bio: "Ruby 커미터. Lrama LALR 파서 제너레이터의 커미터. Kyobashi.rb 공동 창립자." },
+  { id: "d1-TonsOfFun", day: 1, time: "11:30–12:00", track: "b", lang: "en", officialUrl: "https://rubykaigi.org/2026/presentations/TonsOfFun.html", titleKo: "Million-Agent Ruby: AI 시대의 Ractor-Local GC", titleEn: "Million-Agent Ruby: Ractor-Local GC in the Age of AI", speaker: "Justin Bowen", abstractEn: "Ractors promised true parallelism, but \"Stop-the-World\" Garbage Collection remained the final bottleneck—until now. Ruby 4.x introduces Ractor-Local GC, a monumental shift in memory management that decouples object heaps and allows for disjoint collection.\nThis talk explores the technical breakthroughs of the MaNy Project (M:N threading) and how they enable \"Hyper-Generational\" on device workloads in Ruby. Using ragents—a Ractor-native AI agent framework—we demonstrate how to bridge the conceptual gap between Memory Management and LLM Context Management. We will visualize the synergy between heap compaction and token window summarization, proving how Ruby 4.x enables near-linear scaling for autonomous agent swarms. Attendees will leave with a deep understanding of Ruby 4.x internals and a blueprint for high-concurrency AI orchestration.", abstractKo: "Ractor는 진정한 병렬성을 약속했지만, \"Stop-the-World\" 가비지 컬렉션이 마지막 병목으로 남아 있었습니다—지금까지는요. Ruby 4.x는 Ractor-Local GC를 도입하여, 객체 힙을 분리하고 독립적인 컬렉션을 허용하는 메모리 관리의 거대한 전환을 가져왔습니다.\n\n이 발표에서는 MaNy Project(M:N 스레딩)의 기술적 돌파구와, 이것이 Ruby의 디바이스 상 워크로드에서 \"Hyper-Generational\"을 어떻게 가능하게 하는지 살펴봅니다. Ractor-native AI 에이전트 프레임워크인 ragents를 사용해, 메모리 관리와 LLM 컨텍스트 관리 사이의 개념적 간극을 어떻게 메우는지를 시연합니다. 힙 컴팩션과 토큰 윈도우 요약 사이의 시너지를 시각화하여 Ruby 4.x가 자율 에이전트 스웜에서 거의 선형적인 확장을 어떻게 가능케 하는지 증명합니다. 참가자는 Ruby 4.x 내부에 대한 깊은 이해와 고동시성 AI 오케스트레이션을 위한 청사진을 얻어 갈 것입니다.", bio: "10년 이상 Ruby에서 고동시성 시스템과 GPU 가속 컴퓨팅에 집중해 온 Rubyist이자 AI 연구자. Ruby의 AI 도구가 Python과 경쟁할 수 있도록 밀어붙이고 있습니다. Active Agent, Solid Agent, 그리고 최근의 ragents(자율 AI 에이전트를 위한 Ractor-native 프레임워크) 제작자. Ruby VM 내부와 현대 AI 추론·오케스트레이션의 실무적 요구 사이의 격차를 메우는 데 집중하며, 특히 메모리 지역성과 병렬 실행에 관심이 많습니다." },
+  { id: "d1-tikkss", day: 1, time: "11:30–12:00", track: "c", lang: "ja", officialUrl: "https://rubykaigi.org/2026/presentations/tikkss.html", titleKo: "Portable and Fast - 병렬 테스트 러너를 구현하는 법", titleEn: "Portable and Fast - How to implement a parallel test runner", speaker: "Tsutomu Katsube", abstractEn: "When a library grows, its test suites become slow. This makes programmers unhappy. Parallel testing based on the multiprocess is a common practice to solve this. However, most testing frameworks and tools are not \"portable\" enough to support various environments. Because they depend on Unix specific features like fork or external libraries including other bundled gems like drb.\n\nTo address this, test-unit (as a bundled gem) now natively supports portable and fast parallel test running based on the multiprocess. It is designed to work in various environments (e.g. Windows) out of the box.\n\nThis talk describes the journey of implementing parallel running to a historical testing framework without breaking backward compatibility. If you are interested in speeding up your test suites, implementing portable parallel libraries or maintaining historical codebases, this talk will help you.", abstractKo: "라이브러리가 커지면 테스트 스위트가 느려지고, 프로그래머를 불행하게 만듭니다. 이를 해결하기 위한 일반적인 방법이 멀티프로세스 기반 병렬 테스트입니다. 하지만 대부분의 테스팅 프레임워크와 도구는 다양한 환경을 지원할 만큼 \"portable\"하지 않습니다. fork 같은 Unix 특정 기능이나 drb 같은 외부 번들 gem에 의존하기 때문이죠.\n\n이를 해결하기 위해 test-unit(bundled gem)은 이제 멀티프로세스 기반의 portable하고 빠른 병렬 테스트 실행을 네이티브로 지원합니다. Windows 등 다양한 환경에서 기본으로 동작하도록 설계되었습니다.\n\n이 발표는 역사 깊은 테스팅 프레임워크에 하위 호환성을 깨지 않고 병렬 실행을 구현한 여정을 다룹니다. 테스트 스위트 속도 개선, portable한 병렬 라이브러리 구현, 역사적인 코드베이스 유지보수에 관심이 있다면 도움이 될 것입니다.", bio: "test-unit 팀과 Red Data Tools—Data processing with Ruby!의 멤버." },
+  { id: "d1-koic", day: 1, time: "13:30–14:00", track: "a", lang: "ja", officialUrl: "https://rubykaigi.org/2026/presentations/koic.html", titleKo: "MCP로 RuboCop 탐험하기", titleEn: "Exploring RuboCop with MCP", speaker: "Koichi ITO (@koic)", abstractEn: "This talk explores the potential of tools in the Ruby ecosystem in the AI era, with a particular focus on linters and formatters.\n\nTraditionally, RuboCop has been triggered by humans or by other programs. In the AI era, AI agents have emerged as a new kind of trigger. This talk discusses practical ways to combine generative AI with linters and formatters, such as running these tools alongside AI agents, by integrating an MCP (Model Context Protocol) server implemented in Ruby.\n\nWhile the AI landscape is evolving rapidly and technologies are changing at a fast pace, this talk aims to provide an opportunity for Ruby ecosystem developers to consider how existing Ruby tools like RuboCop can evolve in the AI era through MCP.", abstractKo: "이 발표는 AI 시대에서 Ruby 생태계 도구, 특히 린터와 포매터의 가능성을 탐구합니다.\n\n전통적으로 RuboCop은 사람이나 다른 프로그램에 의해 트리거되어 왔습니다. AI 시대에는 AI 에이전트가 새로운 종류의 트리거로 등장했죠. 이 발표에서는 Ruby로 구현한 MCP(Model Context Protocol) 서버를 통합하여, 린터·포매터를 AI 에이전트와 함께 실행하는 등 생성형 AI와의 실용적인 결합 방식을 논의합니다.\n\nAI 환경이 빠르게 진화하고 기술이 급변하는 가운데, RuboCop 같은 기존 Ruby 도구가 MCP를 통해 AI 시대에 어떻게 진화할 수 있는지 Ruby 생태계 개발자들에게 고민할 기회를 제공하는 것이 이 발표의 목표입니다.", bio: "Koichi Ito는 RuboCop 코어 팀, MCP(Model Context Protocol) 스티어링 그룹 멤버이자 오픈소스 메인테이너입니다. 오랜 기간 eXtreme Programming으로 Ruby와 Rails 애플리케이션 개발을 실천해 왔습니다. ESM, Inc.의 엔지니어링 매니저이자 Distinguished Engineer." },
+  { id: "d1-osyoyu", day: 1, time: "13:30–14:00", track: "b", lang: "en", officialUrl: "https://rubykaigi.org/2026/presentations/osyoyu.html", titleKo: "ext/profile, 즉 프로파일러가 진실을 말하게 하는 법", titleEn: "ext/profile, or How to Make Profilers Tell the Truth", speaker: "Daisuke Aritomo (@osyoyu)", abstractEn: "When our code runs in slow motion, we reach for profilers. They promise to tell us what’s making it slow.\n\nOr do they? Profilers do not always “tell the truth”. Their non-deterministic nature comes with pitfalls: sampling bias, hidden methods optimized away, misattributed work between threads. Existing profilers rely on a surprising number of tricks to observe Ruby execution internals.\n\nAs Ruby evolves with features such as Ractors, M:N threading and JIT, the limits of this external approach are becoming increasingly apparent. The more complex the runtime becomes, the harder it is for profilers outside of the VM.\n\nLet us explore the capabilities and limits of today's Ruby profilers, and show how embedding a profiler, say 'ext/profile', directly into CRuby lets us break fundamental limits of external profiling. What should be called “true”? We will find out by the end.", abstractKo: "코드가 느리게 돌 때 우리는 프로파일러를 꺼냅니다. 프로파일러는 무엇이 느린지 알려주겠다고 약속하죠.\n\n정말 그럴까요? 프로파일러는 항상 \"진실\"을 말하지는 않습니다. 그들의 비결정적 특성에는 함정이 도사립니다—샘플링 편향, 최적화로 사라진 숨겨진 메서드, 스레드 간 작업 오귀인. 기존 프로파일러들은 Ruby 실행 내부를 관측하기 위해 놀라울 정도로 많은 트릭에 의존합니다.\n\nRactor, M:N 스레딩, JIT 같은 기능으로 Ruby가 진화하면서, 외부적 접근의 한계가 점점 뚜렷해지고 있습니다. 런타임이 복잡해질수록 VM 밖의 프로파일러는 더 어려워집니다.\n\n오늘날 Ruby 프로파일러의 능력과 한계를 살펴보고, 'ext/profile' 같은 프로파일러를 CRuby에 직접 임베드했을 때 외부 프로파일링의 근본적 한계를 어떻게 돌파할 수 있는지 보여드립니다. 무엇을 \"진실\"이라 불러야 할까요? 발표가 끝날 무렵 함께 답을 찾아봅시다.", bio: "성능 향상에 관심 있는 프로그래머. Pf2 프로파일러의 저자." },
+  { id: "d1-hadashiA", day: 1, time: "13:30–14:00", track: "c", lang: "ja", officialUrl: "https://rubykaigi.org/2026/presentations/hadashiA.html", titleKo: "mruby on C#: VM 구현에서 게임 스크립팅까지", titleEn: "mruby on C#: From VM Implementation to Game Scripting", speaker: "hadashiA (@hadashiA)", abstractEn: "What if mruby could run anywhere—without any C compilation? \nI built MRubyCS , a complete mruby VM implementation in pure C#. This makes embedding mruby in cross-platform applications far easier.  Cross-platform distribution means juggling build targets, static/dynamic linking, and diverse host machines—a constant hassle (iOS, Web, Win, Mac, consoles, etc.). And on closed platforms like game consoles (Ps, Switch, Xbox..), it's often impractical without SDK access—now it just works. Unity and .NET already handle platform abstraction for you.\nThis also opens new doors for the Ruby community. Game development has long been a space where Ruby has limited presence. With mruby running in Unity, Ruby developers can bring their language into one of the world's most popular game engines—for scripting game logic, building tools, and more.\nBeyond the VM implementation story, I'll show practical game scripting with VitalRouter.MRuby and Fiber-based coroutines!", abstractKo: "mruby가 C 컴파일 없이 어디서나 실행될 수 있다면 어떨까요?\n저는 순수 C#으로 완전한 mruby VM을 구현한 MRubyCS를 만들었습니다. 이로써 크로스플랫폼 애플리케이션에 mruby를 임베드하기가 훨씬 쉬워집니다. 크로스플랫폼 배포는 빌드 타깃, 정/동적 링크, 다양한 호스트 머신 등 iOS, 웹, Windows, Mac, 콘솔 등에 대한 끊임없는 골칫거리입니다. 특히 PS, Switch, Xbox 같은 폐쇄형 플랫폼에선 SDK 없이는 사실상 불가능하죠—이제는 그냥 돌아갑니다. Unity와 .NET이 이미 플랫폼 추상화를 알아서 처리해 줍니다.\n\n이는 Ruby 커뮤니티에도 새로운 문을 엽니다. 게임 개발은 오랫동안 Ruby의 존재감이 적은 영역이었는데, mruby가 Unity에서 동작하면 Ruby 개발자들이 세계에서 가장 인기 있는 게임 엔진에 Ruby를 들여와 게임 로직 스크립팅, 도구 제작 등에 활용할 수 있습니다.\n\nVM 구현 이야기를 넘어, VitalRouter.MRuby와 Fiber 기반 코루틴을 이용한 실전 게임 스크립팅도 시연합니다!", bio: "웹과 게임 업계에서 대규모·고성능 애플리케이션 개발 경험이 있는 게임 개발자 겸 소프트웨어 엔지니어. 최근에는 C#과 Unity를 위한 오픈소스 라이브러리를 적극적으로 개발하고 있습니다." },
+  { id: "d1-luke-gruber", day: 1, time: "14:10–14:40", track: "a", lang: "en", officialUrl: "https://rubykaigi.org/2026/presentations/luke-gruber.html", titleKo: "Ruby의 스케줄러: I/O 개선하기", titleEn: "Ruby’s Scheduler: Improving I/O", speaker: "Luke Gruber", abstractEn: "Ruby’s thread scheduler is a round-robin scheduler, which makes it simple and completely fair. However, this hurts the responsiveness of I/O-bound threads for mixed I/O and CPU workloads because I/O-bound threads have to wait for CPU-bound threads to finish their timeslice. Many Ruby applications have this type of workload, so would benefit from a priority scheduler. In this talk, we will examine how a priority scheduler works and the benefits it can give to a Ruby application.", abstractKo: "Ruby의 스레드 스케줄러는 단순하고 완전히 공정한 라운드 로빈 방식입니다. 하지만 I/O와 CPU 작업이 섞인 워크로드에서는 I/O 바운드 스레드가 CPU 바운드 스레드의 타임슬라이스가 끝날 때까지 기다려야 해서 응답성이 떨어집니다. 많은 Ruby 애플리케이션이 이런 유형의 워크로드를 가지므로 우선순위 스케줄러의 이점을 누릴 수 있습니다. 이번 발표에서는 우선순위 스케줄러가 어떻게 동작하며 Ruby 애플리케이션에 어떤 이점을 줄 수 있는지 살펴봅니다.", bio: "Luke는 Ruby VM의 동시성·병렬성에 관심 있는 Ruby 코어 커미터입니다. Ractor 개선뿐 아니라 Ractor를 쓰지 않는 워크로드를 위한 VM 개선에도 관심이 많습니다. Shopify에서 일합니다." },
+  { id: "d1-yujiyokoo", day: 1, time: "14:10–14:40", track: "b", lang: "en", officialUrl: "https://rubykaigi.org/2026/presentations/yujiyokoo.html", titleKo: "8비트 세계의 mruby: Zilog Z80을 위한 mruby VM", titleEn: "mruby in the 8-bit world: mruby VM for Zilog Z80", speaker: "Yuji Yokoo (@yujiyokoo)", abstractEn: "Zilog Z80 was a popular 8-bit processor back in its day, and still remains popular in many use cases today. It was widely used for personal computers and game consoles including Sega Master System and Game Gear. However, there is currently no Ruby implementation that runs on Z80.\n\nI am working on mrubyz, which is an mruby VM implementation that aims to run the mruby bytecode on the Z80 processor, with caveats and limitations.\n\nIt is very limited in terms of supported features and instructions. Also, Z80 is a rather old, and slow processor with many limitations. However, I am making it usable for some purposes.\n\nThis presentation will share with you what it takes to run (a subset of) Ruby on an old 8-bit processor, and some insights gained from developing one.", abstractKo: "Zilog Z80은 당대에 인기 있던 8비트 프로세서였고, 지금도 다양한 용도에서 여전히 인기 있습니다. Sega Master System과 Game Gear를 포함한 개인용 컴퓨터와 게임기에 널리 쓰였죠. 그러나 현재 Z80에서 돌아가는 Ruby 구현은 없습니다.\n\n저는 제약과 한계가 있지만 Z80 프로세서에서 mruby 바이트코드를 실행하는 것을 목표로 하는 mruby VM 구현 mrubyz를 개발 중입니다.\n\n지원 기능과 명령어가 매우 제한적이고, Z80 자체도 꽤 오래되고 느린 프로세서이지만, 일부 목적으로는 쓸 만하게 만들고 있습니다.\n\n이 발표에서는 오래된 8비트 프로세서에서 (일부) Ruby를 돌리기까지 무엇이 필요한지, 그리고 개발 과정에서 얻은 통찰을 공유합니다.", bio: "일본 도쿄를 거점으로 활동하는 소프트웨어 개발자. 도쿄에서 태어나 자랐고, 호주 애들레이드에서 20년 이상 지낸 뒤 최근 일본으로 돌아왔습니다. Ruby를 발견하기 전까지는 Windows 데스크톱 애플리케이션 개발자였습니다." },
+  { id: "d1-kazuho", day: 1, time: "14:10–14:40", track: "c", lang: "ja", officialUrl: "https://rubykaigi.org/2026/presentations/kazuho.html", titleKo: "Rapid Start: Ruby의 도움으로 더 빠른 인터넷 연결", titleEn: "Rapid Start: Faster Internet Connections, with Ruby's Help", speaker: "Kazuho Oku (@kazuho)", abstractEn: "Making communication faster has long meant removing bottlenecks, one by one. In the past, bandwidth was the primary bottleneck. As bandwidth became more abundant, latency emerged as the next major constraint. Early efforts to reduce it included HTTP/2 multiplexing, TLS 1.3, and QUIC's shorter handshakes.\n\nNow that QUIC has been standardized and is gaining adoption, attention is shifting to the next bottleneck: the startup phase—the time it takes to discover and fully utilize available bandwidth after a connection is established.\n\nThis session introduces \"Rapid Start,\" a new approach currently being evaluated by Fastly. It reviews Slow Start, the conventional method for bandwidth probing, explaining why startup can be slow, what assumptions it relies on, and where its limitations appear. It then shows how Rapid Start changes the initial behavior of bandwidth estimation to shorten startup time, highlighting its design points, trade-offs, and how Ruby was used to analyze its behavior.", abstractKo: "통신을 빠르게 한다는 것은 오랫동안 병목을 하나씩 제거하는 일이었습니다. 과거엔 대역폭이 주요 병목이었고, 대역폭이 풍부해지자 지연 시간이 다음 큰 제약이 되었습니다. 이를 줄이기 위한 초기 노력에는 HTTP/2 멀티플렉싱, TLS 1.3, QUIC의 짧은 핸드셰이크 등이 있었습니다.\n\nQUIC가 표준화되고 채택이 확대되면서, 이제 관심은 다음 병목으로 이동하고 있습니다—바로 연결이 수립된 뒤 사용 가능한 대역폭을 발견하고 완전히 활용하기까지 걸리는 시작 단계입니다.\n\n이 세션은 현재 Fastly가 평가 중인 새로운 접근인 \"Rapid Start\"를 소개합니다. 대역폭 프로빙의 전통적인 방법인 Slow Start를 되짚으며 시작이 왜 느릴 수 있는지, 어떤 가정에 의존하는지, 한계는 어디서 나타나는지를 설명합니다. 이어서 Rapid Start가 대역폭 추정 초기 동작을 어떻게 바꿔 시작 시간을 단축하는지, 설계 포인트와 트레이드오프, 그리고 그 동작 분석에 Ruby가 어떻게 쓰였는지를 보여줍니다.", bio: "Fastly의 Senior Principal OSS Developer로서 Fastly가 사용하는 오픈소스 HTTP 서버 H2O의 리드 개발자. HTTP/1.1, HTTP/2, HTTP/3, QUIC, TLS 등 관련 기술 전반을 다룹니다. 인터넷 표준화에도 활발히 참여하며, HTTP 103 Early Hints, Extensible Priorities, TLS Encrypted Client Hello 등 RFC 공동 저자." },
+  { id: "d1-spikeolaf", day: 1, time: "14:50–15:20", track: "a", lang: "ja", officialUrl: "https://rubykaigi.org/2026/presentations/spikeolaf.html", titleKo: "기계의 왕국: 연산자와 명령의 이야기", titleEn: "Kingdom of the Machine: The Tale of Operators and Commands", speaker: "Yuichiro Kaneko (@spikeolaf)", abstractEn: "Leaving aside the trivialities of specific implementation details 1 , what are the fundamental problems a parser must confront and solve 2 ?\n\nLet’s consider the input: 1 + 2 * 3 . Suppose a grammar dictates that this input should be structured as 1 + (2 * 3) . As a parser reads the input from left to right, it reaches 1 + 2 and recognizes that the next token is * . At this point, it must decide whether to group the preceding part into a single unit or continue. This challenge is independent of how the parser is implemented; it's a universal problem inherent to parsing itself.\n\nIn this session, I will highlight several such problems within the parsing domain and explore how different parser implementations try to solve them.\n\nIn truth, the \"how\" is where the real struggle lies… ↩\n\nI will limit my scope to one-way, non-backtracking parsers that read input from left to right. ↩", abstractKo: "특정 구현 세부사항의 사소함은 잠시 제쳐두고, 파서가 반드시 마주하고 풀어야 할 근본적인 문제는 무엇일까요?\n\n입력 `1 + 2 * 3`을 생각해 봅시다. 어떤 문법이 이 입력을 `1 + (2 * 3)`으로 구조화해야 한다고 규정한다고 가정해 보죠. 파서가 왼쪽에서 오른쪽으로 입력을 읽다가 `1 + 2`에 도달하고 다음 토큰이 `*`임을 인식합니다. 이 지점에서 파서는 앞부분을 하나의 단위로 묶을지 계속할지 결정해야 합니다. 이 도전은 파서가 어떻게 구현되었는지와 무관한, 파싱 자체에 내재한 보편적인 문제입니다.\n\n이 세션에서는 파싱 영역의 이런 여러 문제들을 짚어보고, 다양한 파서 구현이 이를 어떻게 풀려 하는지 살펴봅니다.\n\n사실 \"어떻게\" 푸는가에서 진짜 고난이 시작됩니다…\n\n범위는 입력을 왼쪽에서 오른쪽으로 읽는 단방향, 비-백트래킹 파서로 한정합니다.", bio: "Lrama LALR 파서 제너레이터의 저자. Ruby 커미터." },
+  { id: "d1-asonas", day: 1, time: "14:50–15:20", track: "b", lang: "en", officialUrl: "https://rubykaigi.org/2026/presentations/asonas.html", titleKo: "Live Code에서 사운드로: Ruby Live Coding 엔진 만들기", titleEn: "From Live Code to Sound: Building a Ruby Live Coding Engine", speaker: "Yuya Fujiwara (@asonas)", abstractEn: "What if we could create sounds incrementally, shaping music as we type Ruby in a live coding session?\n\nI built strudel-rb, a Ruby implementation inspired by Strudel (a browser-based live coding environment for algorithmic music at https://strudel.cc ),  so we can live-code in Ruby while generating rhythmic patterns and melodies from Ruby syntax.\n\nIn this presentation, I will talk about parsing a sequence of sounds defined in Mini-Notation, how to calculate the timing of sound playback, syntax that Ruby cannot handle when adapting Strudel-style syntax, and techniques for preventing sound from stopping when a syntax error occurs during live-coding.", abstractKo: "라이브 코딩 세션 중에 Ruby를 타이핑하면서 소리를 점진적으로 만들고 음악을 빚어낼 수 있다면 어떨까요?\n\n저는 Strudel(https://strudel.cc의 브라우저 기반 알고리드믹 음악용 라이브 코딩 환경)에서 영감을 받아, Ruby 문법으로부터 리드믹 패턴과 멜로디를 생성하며 Ruby로 라이브 코딩할 수 있는 strudel-rb를 만들었습니다.\n\n이 발표에서는 Mini-Notation으로 정의된 사운드 시퀀스를 파싱하는 방법, 사운드 재생 타이밍 계산 방법, Strudel 스타일 문법을 Ruby로 가져올 때 Ruby가 다루지 못하는 문법, 라이브 코딩 중 구문 오류가 나도 소리가 끊기지 않게 하는 기법을 이야기합니다.", bio: "소프트웨어 엔지니어입니다." },
+  { id: "d1-kishima", day: 1, time: "14:50–15:20", track: "c", lang: "ja", officialUrl: "https://rubykaigi.org/2026/presentations/kishima.html", titleKo: "멀티 VM 운영체제로서의 PicoRuby", titleEn: "PicoRuby as a Multi-VM Operating System", speaker: "Katsuhiko Kageyama (@kishima)", abstractEn: "With the emergence of PicoRuby, mruby-centered technologies have increasingly been used as lightweight operating environments for microcontrollers.\n\nIn this talk, I present a more self-contained approach: an operating system for microcontrollers built around PicoRuby , where the mruby VM serves as the system core. I call this framework Family mruby OS .\n\nThe system enables developers to write and run Ruby applications directly on a microcontroller with a GUI, using a USB keyboard, mouse, and display—without relying on a PC.\n\nBy leveraging FreeRTOS, multiple PicoRuby VMs, as well as VMs of other languages, can run concurrently at the machine-code level, enabling true multi-VM execution while keeping Ruby responsible for application lifecycle management.\n\nI will explain the design and implementation of this framework, discuss the key technical challenges involved, and demonstrate the system running on real hardware.", abstractKo: "PicoRuby의 등장으로 mruby 중심 기술이 마이크로컨트롤러의 가벼운 운영 환경으로 점점 더 많이 쓰이고 있습니다.\n\n이 발표에서는 더 자족적인 접근을 제안합니다. mruby VM을 시스템 코어로 두고 PicoRuby를 중심으로 구축한 마이크로컨트롤러 운영체제이죠. 저는 이 프레임워크를 Family mruby OS라 부릅니다.\n\n이 시스템은 PC 없이 USB 키보드·마우스·디스플레이로 마이크로컨트롤러 위에서 GUI와 함께 Ruby 애플리케이션을 직접 작성·실행할 수 있게 해줍니다.\n\nFreeRTOS를 활용해 여러 PicoRuby VM과 다른 언어의 VM을 머신 코드 레벨에서 동시에 실행하여 진정한 멀티 VM 실행을 가능하게 하고, Ruby가 애플리케이션 수명 주기 관리를 맡게 합니다.\n\n이 프레임워크의 설계와 구현을 설명하고, 핵심 기술적 도전과 실제 하드웨어에서의 동작 시연을 보여 드립니다.", bio: "aptpod, Inc.의 임베디드 소프트웨어 엔지니어이자 엔지니어링 매니저.\n\n본업 외에도 수년간 개인적으로 mruby 관련 프로젝트를 진행해 왔습니다.\n\n최근에는 PicoRuby와 그 실용적 응용에 집중하고 있습니다." },
+  { id: "d1-tekknolagi", day: 1, time: "16:00–16:30", track: "a", lang: "en", officialUrl: "https://rubykaigi.org/2026/presentations/tekknolagi.html", titleKo: "ZJIT의 설계와 구현, 그리고 앞으로의 5년", titleEn: "The design and implementation of ZJIT & the next five years", speaker: "Max Bernstein", abstractEn: "The ZJIT team talked about ZJIT briefly last year right before it was merged. Now I will talk about what has changed, where the optimization ideas come from, and what the future holds, including constant-folding, value numbering, escape analysis, scalar replacement, register allocation, and more. I will walk through the rich history of dynamic language compiler research and how it can be applied to a language as dynamic as Ruby. Last, we will see if Ruby 4 holds up to the performance expectations from RubyKaigi 2022.", abstractKo: "작년 ZJIT 팀은 병합 직전의 ZJIT에 대해 짧게 이야기했습니다. 이제 그 사이에 무엇이 바뀌었는지, 최적화 아이디어는 어디서 왔는지, 그리고 상수 폴딩, value numbering, escape analysis, scalar replacement, 레지스터 할당 등 앞으로의 방향을 이야기합니다. 동적 언어 컴파일러 연구의 풍부한 역사를 훑으면서 Ruby처럼 동적인 언어에 어떻게 적용할 수 있는지 살펴봅니다. 마지막으로 Ruby 4가 RubyKaigi 2022에서 기대했던 성능 목표에 부합하는지도 함께 확인해 봅니다.", bio: "Max는 Ruby 1.9 시절에 처음 Ruby를 배웠고 지금은 두 번째로 Ruby 코드를 작성하는 시기를 보내고 있습니다. Shopify의 ZJIT 팀을 이끌고 있으며, 컴파일러에 대한 글을 읽고 쓰는 걸 좋아합니다. 그렇지 않을 땐 가르치고, 빵을 굽고, 요리하고, 자전거를 타고, 클라이밍을 합니다." },
+  { id: "d1-Bakaface", day: 1, time: "16:00–16:30", track: "b", lang: "en", officialUrl: "https://rubykaigi.org/2026/presentations/Bakaface.html", titleKo: "TutorialKit.rb: Wasm으로 구동되는 인터랙티브 Ruby gem 문서", titleEn: "TutorialKit.rb: interactive Ruby gem docs powered by Wasm", speaker: "Albert Pazderin", abstractEn: "What if trying a Ruby gem was as easy as opening a web page – no local setup, no \"bundle install,\" no version headaches? TutorialKit.rb enables interactive, runnable tutorials for Ruby gems directly in the browser by combining Ruby on WebAssembly with an in-browser development runtime.\n\nThis talk presents the grant-funded evolution of the project: TutorialKit.rb was awarded a Ruby Association Grant in 2025, and the work from that grant is the core of what I'll share at RubyKaigi 2026.\n\nFirst of all I'll showcase building an example tutorial using the framework.\n. RubyKaigi is a technical conference, so then we'll go beyond the demo and focus on the engineering: the architecture that wires Browser → WebContainer → Ruby WASM, the Ruby ⇄ WebContainer bridge, and the build/distribution pipeline that makes a full-featured development workflow possible inside the browser.", abstractKo: "Ruby gem을 써보는 일이 웹 페이지 하나 여는 것처럼 쉽다면 어떨까요—로컬 세팅도, \"bundle install\"도, 버전 두통도 없이요? TutorialKit.rb는 Ruby on WebAssembly와 브라우저 내 개발 런타임을 결합해 Ruby gem용 인터랙티브·실행 가능한 튜토리얼을 브라우저에서 바로 제공합니다.\n\n이 발표는 그 프로젝트의 지원금 기반 진화를 보여줍니다. TutorialKit.rb는 2025년 Ruby Association Grant를 받았고, 그 지원금으로 수행한 작업이 제가 RubyKaigi 2026에서 공유할 내용의 핵심입니다.\n\n먼저 프레임워크로 예제 튜토리얼을 만드는 과정을 시연합니다.\n\nRubyKaigi는 기술 컨퍼런스이므로 데모를 넘어 엔지니어링에 집중합니다. Browser → WebContainer → Ruby WASM을 잇는 아키텍처, Ruby ⇄ WebContainer 브릿지, 그리고 풀피처 개발 워크플로를 브라우저 안에서 가능케 하는 빌드·배포 파이프라인을 다룹니다.", bio: "2015년부터 Ruby로 무언가를 열정적으로 만들고 있습니다." },
+  { id: "d1-youchan", day: 1, time: "16:00–16:30", track: "c", lang: "ja", officialUrl: "https://rubykaigi.org/2026/presentations/youchan.html", titleKo: "CRuby 소스 코드 읽기 입문 가이드", titleEn: "Guide to getting started walking source codes of CRuby", speaker: "Yoh Osaki (@youchan)", abstractEn: "Have you ever wanted to read CRuby's source code?\nDo you want to understand how Ruby works?\nI wrote a self-published book called “CRuby Adventures Log (CRubyのぼうけんのしょ)”. In this book, you'll read CRuby's source code alongside the author, exploring its inner workings as if on an adventure.\nIn this talk, I'll share the essence of the book and techniques for deciphering source code that I gained through writing it.", abstractKo: "CRuby 소스 코드를 읽어보고 싶었던 적 있으신가요?\nRuby가 어떻게 동작하는지 이해하고 싶으신가요?\n저는 \"CRubyのぼうけんのしょ(CRuby Adventures Log)\"라는 자비 출판 책을 썼습니다. 이 책에서는 저자와 함께 CRuby 소스 코드를 읽어가며 마치 모험하듯 내부 동작을 탐험합니다.\n이번 발표에서는 책의 핵심과 집필하며 얻은 소스 코드 해석 기법들을 공유합니다.", bio: "Ruby로 작성된 프레젠테이션 도구 Gibier의 저자.\n\nAsakusa.rb, Chidoriashi.rb 멤버." },
+  { id: "d1-tompng", day: 1, time: "16:40–17:10", track: "a", lang: "ja", officialUrl: "https://rubykaigi.org/2026/presentations/tompng.html", titleKo: "Digits, Digits, and Digits", titleEn: "Digits, Digits, and Digits", speaker: "tomoya ishida (@tompng)", abstractEn: "Do you know BigDecimal's BigMath module?\nIt can calculate mathematical functions in arbitrary precision.\nBut it takes few seconds calculating sin(1) for just 10000 digits in bigdecimal-3.1.9. It's not \"Big\" at all. We need more and more digits.\nIn this talk, I'll show how BigMath calculation is maintained, improved, and the fun part of designing digit calculation.", abstractKo: "BigDecimal의 BigMath 모듈을 아시나요?\n임의 정밀도로 수학 함수를 계산할 수 있습니다.\n하지만 bigdecimal-3.1.9에서 sin(1)을 단 10000자리 계산하는 데 몇 초씩 걸립니다. 전혀 \"Big\"하지 않죠. 더 많은 자리가 필요합니다.\n이 발표에서는 BigMath 계산이 어떻게 유지·개선되고 있는지, 자릿수 계산 설계의 재미있는 지점들을 보여드립니다.", bio: "TRICK 2022 금메달리스트.\n\nRuby 커미터.\n\nIRB, Reline, ReplTypeCompletor, RDoc, BigDecimal 메인테이너.\n\ncodeTakt Inc. CTO." },
+  { id: "d1-Edouard-chin", day: 1, time: "16:40–17:10", track: "b", lang: "en", officialUrl: "https://rubykaigi.org/2026/presentations/Edouard-chin.html", titleKo: "더 빠른 Bundler, 더 행복한 개발자", titleEn: "Faster Bundler, Happier Developers", speaker: "Edouard Chin", abstractEn: "Bundler has reliably helped the Ruby community install and manage dependencies for close to two decades, but with the announcement of Python's uv we found ourselves asking \"Could Bundler be faster?\".\nWe took this opportunity to investigate and fix a multitude of performance issues now released in Bundler 4.\n\nIn this talk, we’ll dive into why Bundler is slow, what we are doing about it, and how the Ruby community can help.\nOur goals are to evolve Rubygems and Bundler in order to offer Ruby developers an exceptionally fast experience when running bundle install .", abstractKo: "Bundler는 Ruby 커뮤니티의 의존성 설치·관리를 거의 20년 가까이 든든히 도와왔지만, Python의 uv 발표 이후 우리는 \"Bundler도 더 빨라질 수 있을까?\"라고 자문하게 되었습니다. 이 기회를 빌어 여러 성능 이슈를 조사하고 고쳐서 Bundler 4에 반영했습니다.\n\n이 발표에서는 Bundler가 느린 이유, 우리가 하는 일, 그리고 Ruby 커뮤니티가 어떻게 도울 수 있는지를 다룹니다.\n목표는 Rubygems와 Bundler를 발전시켜 `bundle install` 실행 시 Ruby 개발자에게 탁월히 빠른 경험을 제공하는 것입니다.", bio: "Shopify의 Ruby & Rails 인프라 팀 Staff Production Engineer. 열정적인 오픈소스 컨트리뷰터이며, 개발자 도구와 개발자 생산성에 관심이 많습니다." },
+  { id: "d1-harukasan", day: 1, time: "16:40–17:10", track: "c", lang: "ja", officialUrl: "https://rubykaigi.org/2026/presentations/harukasan.html", titleKo: "독립형 Ruby 프로그래밍 환경 만들기", titleEn: "Building a Standalone Ruby Programming Environment", speaker: "Shunsuke Michii (@harukasan)", abstractEn: "Modern computing is too complex for young learners to get a feel for programming. Even to write Ruby, beginners must first learn, such as managing an OS, setting up an editor, and installing Ruby runtimes. This noise makes it hard to reach the essence of programming.\n\nIn this talk, I will demonstrate how a standalone Ruby computer was built with mruby. This $20 handmade single board computer provides a complete programming environment with display output and keyboard input, all without a host PC.\n\nI will dive into the implementation of its graphics engine featuring real-time 640x480 output and text/shape rendering, as well as a Ruby shell with USB keyboard input and serial communication with external R2P2 devices. By showing how every component runs on the mruby VM, I will demonstrate that it is powerful enough to build a complete computing experience from scratch on a tiny microcontroller.", abstractKo: "현대 컴퓨팅은 어린 학습자가 프로그래밍을 체감하기에 너무 복잡합니다. Ruby 한 줄을 쓰기 위해서도 초심자는 OS 관리, 에디터 설정, Ruby 런타임 설치 같은 걸 먼저 배워야 합니다. 이런 잡음이 프로그래밍의 본질에 닿는 걸 방해합니다.\n\n이 발표에서는 mruby로 독립형 Ruby 컴퓨터를 어떻게 만들었는지 시연합니다. 20달러짜리 수제 싱글보드 컴퓨터는 디스플레이 출력과 키보드 입력을 갖춘 완전한 프로그래밍 환경을 호스트 PC 없이 제공합니다.\n\n실시간 640×480 출력과 텍스트·도형 렌더링을 갖춘 그래픽 엔진 구현, USB 키보드 입력과 외부 R2P2 장치와의 시리얼 통신을 갖춘 Ruby 셸 등, 모든 컴포넌트가 mruby VM 위에서 동작하는 모습을 보여주며, 작은 마이크로컨트롤러에서 처음부터 완전한 컴퓨팅 경험을 쌓을 수 있을 만큼 강력하다는 점을 증명합니다.", bio: "전자 프로젝트 제작을 즐기는 Rubyist이자 메이커. pixiv Inc. CTO." },
+  { id: "d1-lt", day: 1, time: "17:20–18:20", track: "a", lang: "en", officialUrl: "https://rubykaigi.org/2026/presentations/lt/", titleKo: "Lightning Talks", titleEn: "Lightning Talks", speaker: "", abstractEn: "", abstractKo: "", bio: "" },
+  // ---------------- DAY 2 ----------------
+  { id: "d2-headius", day: 2, time: "09:30–10:30", track: "a", lang: "en", keynote: true, officialUrl: "https://rubykaigi.org/2026/presentations/headius.html", titleKo: "JRuby의 20년", titleEn: "Twenty Years of JRuby", speaker: "Charles Nutter (@headius)", abstractEn: "For the past twenty years, I have poured my heart and soul into JRuby to bring new opportunities to the Ruby world. We built the first JIT compiler for Ruby, helped the community embrace parallel threads, and became the only alternative Ruby deployed at scale.\n\nToday, JRuby continues to expand Ruby's horizons, offering unique features:\n\nAnd with JRuby 10.1, we're adding new and amazing features and optimizations every day. You've never seen Ruby like this!\n\nThis talk will explore the history of JRuby and show how you can take Ruby to new places and open up a whole new world of Ruby applications.", abstractKo: "지난 20년 동안 저는 JRuby에 마음과 영혼을 쏟아 Ruby 세계에 새로운 기회를 가져왔습니다. Ruby 최초의 JIT 컴파일러를 만들었고, 커뮤니티가 병렬 스레드를 수용하도록 도왔으며, 대규모로 배포된 유일한 대안 Ruby가 되었습니다.\n\n오늘날 JRuby는 Ruby의 지평을 계속 확장하며 독특한 기능들을 제공합니다.\n\n그리고 JRuby 10.1과 함께 매일 새롭고 놀라운 기능과 최적화를 추가하고 있습니다. 이런 Ruby는 본 적 없을 겁니다!\n\n이 발표는 JRuby의 역사를 되짚고, 여러분이 Ruby를 새로운 곳으로 데려가 완전히 새로운 Ruby 애플리케이션 세계를 여는 방법을 보여줍니다.", bio: "Charles Oliver Nutter는 20년간 JRuby 개발자로 활동해 왔으며, 현재는 자신의 스타트업 Headius Enterprises를 통해 스스로 JRuby 개발을 지원하고 있습니다. 그는 다른 언어들이 성공한 모든 곳에서 Ruby도 성공하길 바라며, 모바일 기기·데스크톱·엔터프라이즈를 위한 최적의 Ruby 배포 방법이 JRuby라고 믿습니다." },
+  { id: "d2-ko1", day: 2, time: "10:50–11:20", track: "a", lang: "en", officialUrl: "https://rubykaigi.org/2026/presentations/ko1.html", titleKo: "AST 은하에서 가상 머신 블루스로", titleEn: "The AST Galaxy to the Virtual Machine Blues", speaker: "Koichi Sasada", abstractEn: "Ruby has long relied on virtual machines for performance, but their growing complexity can sometimes feel like the \"virtual machine blues.\" In this talk, I introduce ASTro, an AST-based reusable optimization framework, and share an experiment in reimplementing Ruby using this new approach.\n\nBefore Ruby 1.9, Ruby programs were executed by directly traversing their AST. While modern Ruby implementations have moved to bytecode VMs and JIT compilers, this talk revisits AST-based execution with today’s techniques by rebuilding parts of Ruby on top of ASTro.\n\nUsing ASTro, Ruby programs are optimized and compiled at the AST level, generating C source code and producing efficient native code. This is a research-stage experiment rather than a production proposal, and the talk focuses on what worked, what did not, and what we learned from the attempt.", abstractKo: "Ruby는 오랫동안 성능을 위해 가상 머신에 의존해 왔지만, 커지는 복잡도는 때로 \"가상 머신 블루스\"처럼 느껴집니다. 이번 발표에서는 AST 기반의 재사용 가능한 최적화 프레임워크 ASTro를 소개하고, 이 새로운 접근으로 Ruby의 일부를 재구현한 실험을 공유합니다.\n\nRuby 1.9 이전에는 AST를 직접 순회하면서 Ruby 프로그램이 실행되었습니다. 현대의 Ruby 구현은 바이트코드 VM과 JIT 컴파일러로 옮겨갔지만, 이 발표는 오늘날의 기법들로 AST 기반 실행을 재조명하며 ASTro 위에서 Ruby의 일부를 다시 만들어 봅니다.\n\nASTro를 사용하면 Ruby 프로그램이 AST 수준에서 최적화·컴파일되어 C 소스 코드를 생성하고 효율적인 네이티브 코드를 만들어 냅니다. 이는 프로덕션을 위한 제안이 아니라 연구 단계의 실험이며, 발표는 무엇이 잘 됐고 무엇이 안 됐는지, 그리고 그 시도에서 배운 것에 집중합니다.", bio: "Ruby 인터프리터(CRuby/MRI)를 주로 개발하는 프로그래머. 2007년 도쿄 대학교에서 정보이공학 박사 학위를 취득. 현재 STORES, Inc.에서 Ruby 인터프리터를 개발 중(2023~). Ruby Association 이사." },
+  { id: "d2-_dak2_", day: 2, time: "10:50–11:20", track: "b", lang: "en", officialUrl: "https://rubykaigi.org/2026/presentations/_dak2_.html", titleKo: "타입은 필요 없어, Callable Method 확인만 있으면 돼", titleEn: "No Types Needed, Just Callable Method Check", speaker: "Daichi Kamiyama (@_dak2_)", abstractEn: "In recent years, Ruby's type ecosystem has been growing steadily. More and more production applications are benefiting from type checking. However, as AI-generated Ruby code continues to improve in quality, I find myself questioning more often: do we really need types?\n\nIn this session, I'll share my realization that most of the benefits of typing really boil down to preventing NoMethodError . Based on this, I'll introduce Method-Ray , a gem I'm developing that provides this benefit without requiring any type annotations. I will cover its usage, development background, current architecture (implemented in Rust), and how it differs from existing type checkers.", abstractKo: "최근 몇 년간 Ruby의 타입 생태계는 꾸준히 성장해 왔고, 점점 더 많은 프로덕션 애플리케이션이 타입 체크의 혜택을 받고 있습니다. 하지만 AI가 생성하는 Ruby 코드의 품질이 계속 좋아지면서, 저는 점점 더 자주 되묻게 됩니다. 정말 타입이 필요한가?\n\n이 세션에서는 타이핑의 이득 대부분이 결국 NoMethodError를 막는 데 있다는 제 깨달음을 공유합니다. 이를 바탕으로, 타입 주석 없이 그 이득을 제공하는 제가 개발 중인 gem Method-Ray를 소개합니다. 사용법, 개발 배경, 현재 아키텍처(Rust로 구현), 기존 타입 체커와의 차이를 다룹니다.", bio: "일본 Timee Inc.에서 Ruby를 사용하는 프로덕트 엔지니어로 일하고 있습니다.\n\n타입, 아키텍처, 파서에 관심이 많습니다." },
+  { id: "d2-fd0", day: 2, time: "10:50–11:20", track: "c", lang: "ja", officialUrl: "https://rubykaigi.org/2026/presentations/fd0.html", titleKo: "Cygwin에서 Ruby를 계속 굴리기", titleEn: "Keeping Ruby Running on Cygwin", speaker: "Daisuke Fujimura (@fd0)", abstractEn: "Ruby runs on a wide variety of platforms, but behind that portability lies continuous and often invisible package maintenance for each environment.\n\nThis talk presents a case study of maintaining Ruby binary packages on the Cygwin environment, from the perspective of a downstream package maintainer rather than a Ruby core committer.\nIt focuses on how Ruby packages on Cygwin, which had fallen far behind upstream releases due to a lack of active maintenance, were restored and kept up to date, and on the technical challenges encountered along the way.\nThese include platform-specific build and test issues, packaging decisions, and the effects of Cygwin’s POSIX compatibility layer, toolchain, and library differences on Ruby.\nSome of these issues resulted in feedback and patches to Ruby upstream.\n\nThrough this experience, I will share practical lessons on keeping Ruby running on a non-mainstream platform, and the role of downstream maintenance in supporting Ruby’s multi-platform support.", abstractKo: "Ruby는 매우 다양한 플랫폼에서 동작합니다. 그 이동성 뒤에는 각 환경마다 지속적이고 종종 눈에 띄지 않는 패키지 유지보수가 있습니다.\n\n이 발표는 Ruby 코어 커미터가 아닌 다운스트림 패키지 메인테이너의 관점에서 Cygwin 환경에서 Ruby 바이너리 패키지를 유지해 온 사례를 다룹니다.\n활발한 유지보수 부족으로 업스트림 릴리스에 크게 뒤처져 있던 Cygwin의 Ruby 패키지를 어떻게 복원하고 최신화했는지, 그 과정에서 마주친 기술적 도전들에 초점을 맞춥니다.\n플랫폼 고유의 빌드·테스트 이슈, 패키징 결정, 그리고 Cygwin의 POSIX 호환 계층·툴체인·라이브러리 차이가 Ruby에 미친 영향 등이 포함됩니다.\n이 중 일부는 Ruby 업스트림에 대한 피드백과 패치로 이어졌습니다.\n\n이 경험을 통해, 비주류 플랫폼에서 Ruby를 계속 굴리는 실천적 교훈과 Ruby의 다중 플랫폼 지원을 떠받치는 다운스트림 유지보수의 역할을 공유합니다.", bio: "Cygwin용 Ruby 바이너리 패키지 메인테이너. 여가 시간에 작업하고 있습니다.\n\n소프트웨어 패키징, 빌드 시스템, 플랫폼 엔지니어링에 관심이 있습니다." },
+  { id: "d2-peterzhu2118", day: 2, time: "11:30–12:00", track: "a", lang: "en", officialUrl: "https://rubykaigi.org/2026/presentations/peterzhu2118.html", titleKo: "Ruby에서 차세대 가비지 컬렉터 만들기", titleEn: "Building the Next-Generation Garbage Collector in Ruby", speaker: "Peter Zhu (@peterzhu2118)", abstractEn: "Last year at RubyKaigi 2025 , the Modular Garbage Collector feature in Ruby was introduced. With this feature, we shipped an alternative garbage collector using the Memory Management Toolkit (MMTk) framework. At the time, however, MMTk was significantly slower than the default garbage collector in Ruby.\n\nOver the past year, the MMTk Ruby integration has been significantly improved and the performance is now on par with the default garbage collector. It now supports the Moving Immix garbage collection strategy, improved parallelism, and numerous optimizations.\n\nIn this talk, we will go over the Modular Garbage Collector feature and its differences with the default garbage collector, examine the techniques used to speed up the Ruby MMTk integration, and discuss how it can be improved further in the future.", abstractKo: "작년 RubyKaigi 2025에서 Ruby의 모듈형 가비지 컬렉터 기능이 소개되었고, 우리는 Memory Management Toolkit(MMTk) 프레임워크를 사용하는 대안 GC를 함께 출시했습니다. 당시 MMTk는 기본 GC보다 상당히 느렸습니다.\n\n지난 한 해 동안 MMTk의 Ruby 연동은 크게 개선되어 이제 기본 GC와 동등한 성능을 냅니다. Moving Immix GC 전략, 병렬성 개선, 다수의 최적화가 더해졌습니다.\n\n이 발표에서는 모듈형 GC 기능과 기본 GC와의 차이점을 살펴보고, Ruby MMTk 통합을 빠르게 만든 기법들을 짚은 뒤, 앞으로 어떻게 더 개선할 수 있을지 논의합니다.", bio: "Ruby 코어 커미터이자 Figma의 Staff Engineer. Ruby 성능 향상을 위해 일하며, 현재 모듈형 GC와 MMTk 통합에 집중하고 있습니다. Ruby의 메모리 레이아웃을 최적화해 성능을 높이는 Variable Width Allocation 기능의 공동 저자이며, Nokogiri, protobuf, gRPC, liquid-c 같은 인기 gem에서 메모리 누수를 찾아낸 ruby_memcheck gem의 저자이기도 합니다." },
+  { id: "d2-udzura", day: 2, time: "11:30–12:00", track: "b", lang: "en", officialUrl: "https://rubykaigi.org/2026/presentations/udzura.html", titleKo: "Uzumibi: 엣지를 위한 mruby 재창조", titleEn: "Uzumibi: Reinventing mruby for the Edges", speaker: "Uchio KONDO (@udzura)", abstractEn: "Can Ruby be practically deployed in edge computing environments like Cloudflare Workers, Fastly Compute, or Spin? In this talk, I will introduce \"mruby/edge\" and \"Uzumibi,\" a framework built upon it to bring the power of Ruby to the edge.\n\nmruby/edge is an mruby-compatible VM built from scratch in Pure Rust. It generates highly portable Wasm binaries, enabling minimal builds under 400KiB.\n\nSince RubyKaigi 2024, mruby/edge has evolved significantly. It now supports basic OOP features, exception handling, closures, control structures, keyword args, and feature flags.\n\nUzumibi is a lightweight web framework leveraging mruby/edge. Uzumibi can run the same Ruby code across multiple edge platforms, providing a simple web API.\n\nmruby/edge and Uzumibi are opening new possibilities for Ruby in edge computing, where Ruby has traditionally been difficult to utilize.\nI'll discuss why I built a VM from scratch for Wasm and edges, share the challenges and solutions, and present the future roadmap.", abstractKo: "Cloudflare Workers, Fastly Compute, Spin 같은 엣지 컴퓨팅 환경에서 Ruby를 실질적으로 배포할 수 있을까요? 이 발표에서는 Ruby의 힘을 엣지로 가져오기 위해 만든 \"mruby/edge\"와 그 위에 구축한 프레임워크 \"Uzumibi\"를 소개합니다.\n\nmruby/edge는 순수 Rust로 처음부터 만든 mruby 호환 VM입니다. 매우 이식성 높은 Wasm 바이너리를 생성하며, 400KiB 미만의 최소 빌드도 가능합니다.\n\nRubyKaigi 2024 이후 mruby/edge는 크게 발전했습니다. 기본 OOP 기능, 예외 처리, 클로저, 제어 구조, 키워드 인자, 피처 플래그 등을 이제 지원합니다.\n\nUzumibi는 mruby/edge를 활용한 가벼운 웹 프레임워크로, 동일한 Ruby 코드를 여러 엣지 플랫폼에서 실행하며 간단한 웹 API를 제공합니다.\n\nmruby/edge와 Uzumibi는 Ruby가 전통적으로 활용하기 어려웠던 엣지 컴퓨팅에 새로운 가능성을 열고 있습니다.\nWasm과 엣지를 위해 VM을 처음부터 다시 만든 이유, 도전과 해결책, 그리고 향후 로드맵을 이야기합니다.", bio: "일본 후쿠오카 기반의 Rubyist, Rustacean 지망생, 시스템 프로그래밍 초심자. SmartHR, Inc. 프로덕트 엔지니어. \"mruby system programming\" 저자, \"Learning eBPF\" 일본어판 공동 번역자, Fukuoka.rb 주최자, 2016년부터 RubyKaigi 스피커, 2019년 후쿠오카 RubyKaigi 로컬 오거나이저." },
+  { id: "d2-m_seki", day: 2, time: "11:30–12:00", track: "c", lang: "ja", officialUrl: "https://rubykaigi.org/2026/presentations/m_seki.html", titleKo: "DJ 컨트롤러로 프로그래밍하기—바이브 코딩 아님", titleEn: "Programming with a DJ Controller - not vibe coding", speaker: "Masatoshi SEKI (@m_seki)", abstractEn: "The current DJ scene is dominated by PCDJ controllers, which communicate with a PC via MIDI for performance. This eliminates the need to carry around equipment or vinyl records, making it easy to get started. However, many people who start easily quickly lose interest or realize the limits of their own talent. I am certainly one of them.\n\nDJ controllers are equipped with multiple switches such as jog wheels, volume controls, and buttons, and can be purchased for just a few tens of thousands of yen. It's difficult to assemble a similar device yourself by gathering the necessary parts. This presentation will introduce examples of effectively utilizing DJ controllers as Human Interface Devices (HIDs).\n\nI want to share the know-how of implementing each area in Ruby, from communication with the DJ controller to control of desktop applications and editors, and programming support.", abstractKo: "요즘 DJ 씬은 PCDJ 컨트롤러가 지배하고 있습니다. MIDI로 PC와 통신하며 퍼포먼스를 해서, 장비나 LP 레코드를 들고 다닐 필요가 없어 입문이 쉽습니다. 하지만 쉽게 시작한 많은 이들이 금방 흥미를 잃거나 자기 재능의 한계를 느끼게 되죠. 저 역시 그중 한 사람입니다.\n\nDJ 컨트롤러에는 조그 휠, 볼륨, 버튼 등 여러 스위치가 달려 있고 몇만 엔이면 살 수 있습니다. 비슷한 장치를 부품을 모아 직접 조립하기는 어렵죠. 이 발표에서는 DJ 컨트롤러를 HID(Human Interface Device)로 효과적으로 활용한 사례를 소개합니다.\n\nDJ 컨트롤러와의 통신, 데스크톱 애플리케이션과 에디터 제어, 프로그래밍 지원에 이르기까지 각 영역을 Ruby로 구현한 노하우를 공유하고자 합니다.", bio: "Ruby 커미터이자 dRuby, ERB, Rinda 등 여러 Ruby 표준 라이브러리의 저자. 객체지향 프로그래밍, 분산 시스템, eXtreme Programming의 전문가. 2006년 첫 RubyKaigi 이후 매년 발표자로 참여했으며, 2006년부터 2024년까지 매년 RubyKaigi에서 이야기했습니다. ninja-testing.com 설립자." },
+  { id: "d2-palkan_tula", day: 2, time: "13:30–14:00", track: "a", lang: "en", officialUrl: "https://rubykaigi.org/2026/presentations/palkan_tula.html", titleKo: "Require Hooks: Ruby 확장성의 빈틈 메우기", titleEn: "Require Hooks: Filling the Gap in Ruby's Extensibility", speaker: "Vladimir Dementyev (@palkan_tula)", abstractEn: "Ruby is famously extensible: open classes, included , inherited and such, TracePoint, and more. Yet when it comes to intercepting the process of loading (or requiring) source code, we're left without a standard mechanism to do so.\n\nTranspilers, load flow analyzers, runtime type checkers—all of these could benefit from having a standard API for hijacking require calls. What if we had one? Actually, we do.\n\nLet me introduce the require-hooks gem, which brings a universal interface for intercepting require (and load ) calls in Ruby, allowing you to perform source transformations and more.", abstractKo: "Ruby는 확장성으로 유명합니다—open class, `included`, `inherited`, TracePoint 등등. 그런데 소스 코드 로딩(즉 `require`) 과정을 가로채는 일에는 표준 메커니즘이 없습니다.\n\n트랜스파일러, 로드 흐름 분석기, 런타임 타입 체커 등 모두가 `require` 호출을 가로채는 표준 API가 있다면 이득을 볼 수 있습니다. 그게 있다면 좋겠죠? 사실, 있습니다.\n\nRuby에서 `require`(그리고 `load`) 호출을 가로채 소스 변환 등을 수행할 수 있는 보편 인터페이스를 제공하는 require-hooks gem을 소개합니다.", bio: "수학자였던 Vladimir는 Ruby와 Erlang 프로그래밍에서 행복을 찾았고, 오픈소스에 기여하며 Evil Martian의 일원입니다. AnyCable, TestProf와 아직 세상에 알려지지 않은 수많은 우쿨렐레 멜로디의 저자." },
+  { id: "d2-ioquatix", day: 2, time: "13:30–14:00", track: "b", lang: "en", officialUrl: "https://rubykaigi.org/2026/presentations/ioquatix.html", titleKo: "블랙 프라이데이에서 살아남기: Falcon으로 1000억 요청!", titleEn: "Surviving Black Friday: 100 billion requests with Falcon!", speaker: "Samuel Williams (@ioquatix), Marc-André Cournoyer, Josh Teeter", abstractEn: "On Black Friday 2025, Shopify's Storefront served billions of requests on Falcon—23 million RPM at peak, zero dropped requests. One year earlier, we ran three different web servers and had no idea which parts of our 15-year-old Rails codebase were thread-safe.\n\nThis talk brings together three perspectives on migrating a massive Rails application to async Ruby in production:\n\nSamuel Williams discusses production reliability: worker health monitoring, proactive memory management, and fiber profiling to detect code blocking the event loop.\n\nMarc-André Cournoyer dives into \"long tasks\": an approach that lets CPU-bound Rails apps handle concurrent I/O without performance degradation. GraphQL @defer went from blocking workers for 30+ seconds to nearly free.\n\nJosh Teeter shares the infrastructure wins: the Outbox system (hundreds of Kafka connections → one per pod), debugging issues that only surfaced at BFCM scale, and orchestrating a zero-downtime rollout.", abstractKo: "2025년 블랙 프라이데이, Shopify의 Storefront는 Falcon 위에서 수십억 개의 요청을 처리했습니다—피크 시 분당 2300만 RPM, 드롭된 요청은 0건. 1년 전만 해도 서로 다른 웹 서버 3개를 운영했고, 15년 된 Rails 코드베이스 어느 부분이 스레드 안전한지조차 알지 못했습니다.\n\n이 발표는 대규모 Rails 애플리케이션을 프로덕션에서 async Ruby로 마이그레이션한 세 가지 관점을 엮어서 보여줍니다.\n\nSamuel Williams는 프로덕션 안정성—워커 헬스 모니터링, 능동적 메모리 관리, 이벤트 루프를 막는 코드를 잡아내는 파이버 프로파일링—을 이야기합니다.\n\nMarc-André Cournoyer는 \"long tasks\"를 다룹니다. CPU 바운드 Rails 앱이 성능 저하 없이 동시 I/O를 처리할 수 있게 하는 접근으로, GraphQL `@defer`가 워커를 30초 넘게 붙잡던 것에서 거의 비용이 들지 않는 수준으로 바뀌었습니다.\n\nJosh Teeter는 인프라 측면—Outbox 시스템(수백 개의 Kafka 커넥션 → 파드당 하나), BFCM 규모에서만 드러나는 문제 디버깅, 무중단 롤아웃 오케스트레이션—을 공유합니다.", bio: "[Samuel Williams] Falcon과 Async의 저자이며 Ruby 동시성 생태계의 핵심 기여자. Ruby를 프로덕션에서 빠르고 확장성 있게 만드는 일을 하며 여러 오픈소스 라이브러리를 유지보수합니다." },
+  { id: "d2-nagachika", day: 2, time: "13:30–14:00", track: "c", lang: "ja", officialUrl: "https://rubykaigi.org/2026/presentations/nagachika.html", titleKo: "브라우저에서의 순정률: Ruby로 시퀀서 만들기", titleEn: "Pure Intonation on Browser: Building a Sequencer with Ruby", speaker: "nagachika (@nagachika)", abstractEn: "Ruby/WASM empowers Rubyists to build flexible applications directly on the browser. I developed \"purified-synth,\" a browser-based synthesizer and sequencer combining Ruby/WASM with the Web Audio API.\nThe core distinction of this project is its focus on \"Pure Intonation\" rather than the standard 12-tone equal temperament. While microtonal music often relies on approximations like 53-TET, this sequencer uses Ruby to calculate precise frequency ratios, enabling chords in their purest mathematical form.\nIn this session, I will demonstrate the implementation of this musical theory in Ruby and share practical techniques for building functional applications using Ruby/WASM. I will discuss the nuances of JavaScript interoperability (JS interop) and the architectural patterns required to bridge the gap between Ruby and Web APIs, providing insights for those looking to move beyond \"Hello World\" examples in Ruby/WASM.", abstractKo: "Ruby/WASM은 Rubyist가 브라우저에서 직접 유연한 애플리케이션을 만들 수 있게 해줍니다. 저는 Ruby/WASM과 Web Audio API를 결합한 브라우저 기반 신디사이저 겸 시퀀서 \"purified-synth\"를 만들었습니다.\n이 프로젝트의 핵심 차별점은 표준 12음 평균율이 아니라 \"순정률(Pure Intonation)\"에 초점을 둔다는 것입니다. 미세음 음악은 53-TET 같은 근사에 의존하는 경우가 많은데, 이 시퀀서는 Ruby로 정확한 주파수 비율을 계산해 가장 순수한 수학적 형태의 화음을 가능하게 합니다.\n이 세션에서는 이 음악 이론을 Ruby로 구현한 방식을 시연하고, Ruby/WASM으로 기능적 애플리케이션을 만드는 실전 기법을 공유합니다. JavaScript 상호운용(JS interop)의 뉘앙스와 Ruby와 Web API 사이의 간극을 메우기 위한 아키텍처 패턴을 다루며, Ruby/WASM의 \"Hello World\"를 넘어서고 싶은 이들에게 인사이트를 제공합니다.", bio: "CRuby 커미터. CRuby stable 브랜치 메인테이너.\n\n사운드 프로그래머 지망." },
+  { id: "d2-tenderlove", day: 2, time: "14:10–14:40", track: "a", lang: "ja", officialUrl: "https://rubykaigi.org/2026/presentations/tenderlove.html", titleKo: "더 빠른 FFI", titleEn: "A Faster FFI", speaker: "Aaron Patterson (@tenderlove)", abstractEn: "We all love programming in Ruby, but sometimes it is necessary to call native code.  Unfortunately, C extensions usually have better performance than using FFI.  In this presentation, I want to show how we can have an FFI implementation that matches, or even beats, the performance of using a C extension.  We’ll look at what makes FFI slow and how we can address performance.  Lets make FFI fast so that we can stop using C extensions!", abstractKo: "우리는 모두 Ruby로 프로그래밍하는 걸 사랑하지만, 때로는 네이티브 코드를 호출해야 할 때가 있습니다. 아쉽게도 C 확장은 FFI보다 대체로 성능이 좋습니다. 이번 발표에서는 C 확장 성능에 필적하거나 오히려 능가하는 FFI 구현이 어떻게 가능한지를 보여드립니다. FFI가 왜 느린지, 어떻게 성능을 개선할 수 있는지 살펴봅니다. FFI를 빠르게 만들어서 C 확장을 그만 쓰도록 합시다!", bio: "Ruby 코어 팀, Rails 코어 팀, 그리고 고양이 Gorby puff를 돌보는 팀의 일원. 언젠간 익스트림 프로그래밍을 할 때 입을 완벽한 안전 장비를 찾아낼 겁니다." },
+  { id: "d2-soutaro", day: 2, time: "14:10–14:40", track: "b", lang: "en", officialUrl: "https://rubykaigi.org/2026/presentations/soutaro.html", titleKo: "RBS 파서를 더 빠르게 만들기", titleEn: "Making the RBS Parser Faster", speaker: "Soutaro Matsumoto (@soutaro)", abstractEn: "At the last RubyKaigi, a talk introduced a major overhaul of the RBS parser, making it more portable so that it could be reused by other tools such as Sorbet. After the new parser was merged into the main branch, an issue was reported indicating roughly a 10% performance regression compared to the RBS 3.9 parser.\n\nHowever, this was not the worst case. We soon noticed that, for smaller files, the new parser could be up to five times slower than the previous implementation.\n\nIn this talk, I will walk you through a short journey of making the RBS parser faster by profiling the implementation, clarifying undocumented assumptions, and improving the parser implementation in C.", abstractKo: "지난 RubyKaigi에서 RBS 파서의 대대적 개편과, Sorbet 같은 다른 도구에서 재사용 가능하도록 이식성을 높인 내용이 소개되었습니다. 새 파서가 main 브랜치에 병합된 뒤, RBS 3.9 파서 대비 약 10% 성능 저하가 있다는 이슈가 보고되었습니다.\n\n하지만 그게 최악이 아니었습니다. 더 작은 파일에선 새 파서가 이전 구현보다 최대 5배까지 느려질 수 있다는 걸 곧 알게 되었죠.\n\n이 발표에서는 구현을 프로파일링하고, 문서화되지 않은 가정을 명확히 하고, C로 된 파서 구현을 개선하여 RBS 파서를 더 빠르게 만든 여정을 함께 따라가 봅니다.", bio: "RBS 개발을 이끌고 있으며 그 위에 만든 정적 타입 체커 Steep을 개발하는 Ruby 코어 커미터. Shopify의 Ruby DX 팀에서 Senior Engineer로 일합니다." },
+  { id: "d2-ryosk7", day: 2, time: "14:10–14:40", track: "c", lang: "ja", officialUrl: "https://rubykaigi.org/2026/presentations/ryosk7.html", titleKo: "PicoRuby에서 극한의 MQTT", titleEn: "Extreme MQTT on PicoRuby", speaker: "Ryosuke Uchida (@ryosk7)", abstractEn: "PicoRuby aims to bring Ruby into the world of microcontrollers, where severe memory and execution constraints make practical networking difficult. In this talk, I present a real-world implementation of a practical MQTT client on PicoRuby with mruby/c, built on top of picoruby-net.\n\nUnlike CRuby, mruby/c provides no threads and very restricted memory. Implementing MQTT in this environment required careful design of polling-based progress, buffer management,\nconnection lifecycle handling, and the boundary between Ruby and native code, while preserving a Ruby-like programming model.\n\nThis session explores what it actually takes to implement a non-trivial network protocol in Ruby under extreme constraints. It shows how far Ruby can realistically be pushed toward\nbare-metal environments and where it must adapt.", abstractKo: "PicoRuby는 Ruby를 마이크로컨트롤러 세계로 가져오는 것을 목표로 하며, 이곳에서는 심각한 메모리·실행 제약 때문에 실질적인 네트워킹이 어렵습니다. 이 발표에서는 picoruby-net 위에 구축한 mruby/c 기반 PicoRuby에서 실전 MQTT 클라이언트를 구현한 사례를 소개합니다.\n\nCRuby와 달리 mruby/c는 스레드가 없고 메모리가 매우 제한적입니다. 이런 환경에서 MQTT를 구현하려면 폴링 기반 진행, 버퍼 관리, 커넥션 라이프사이클 처리, Ruby와 네이티브 코드의 경계를 세심하게 설계해야 했고, 그러면서도 Ruby다운 프로그래밍 모델을 유지해야 했습니다.\n\n이 세션은 극한 제약 아래에서 Ruby로 trivial하지 않은 네트워크 프로토콜을 구현하는 데 실제로 무엇이 필요한지 탐구합니다. Ruby를 베어메탈 환경으로 얼마나 밀어붙일 수 있는지, 그리고 어디서 타협이 필요한지를 보여드립니다.", bio: "프리랜서로 일하는 소프트웨어 엔지니어.\n\n개인적으로 IoT를 개발하며 IoT가 가져올 미래에 큰 관심을 갖고 있습니다.\n\nRubyist를 위한 지역 .rb 모임 Roppongi.rb의 오거나이저이기도 합니다." },
+  { id: "d2-jeremyevans0", day: 2, time: "14:50–15:20", track: "a", lang: "en", officialUrl: "https://rubykaigi.org/2026/presentations/jeremyevans0.html", titleKo: "Core Set 구현하기", titleEn: "Implementing Core Set", speaker: "Jeremy Evans (@jeremyevans0)", abstractEn: "Historically, Ruby's Set class was in the standard library.  Starting in Ruby 3.2, the Set standard library was autoloaded by default.  In Ruby 4.0, Set is now implemented as one of the core classes.  In this presentation, I'll go over the history of Set, why and how it was implemented as a core class, interesting implementation issues, and how it led to a decrease in memory usage for some embedded RTypedData objects (and what RTypedData objects are).", abstractKo: "역사적으로 Ruby의 Set 클래스는 표준 라이브러리에 있었습니다. Ruby 3.2부터 Set 표준 라이브러리가 기본으로 autoload되었고, Ruby 4.0에서는 Set이 코어 클래스 중 하나로 구현되었습니다. 이 발표에서는 Set의 역사, 왜 그리고 어떻게 코어 클래스로 구현되었는지, 흥미로운 구현 이슈들, 그리고 일부 임베디드 RTypedData 객체의 메모리 사용량 감소로 이어진 과정(그리고 RTypedData 객체가 무엇인지)을 살펴봅니다.", bio: "Ruby 커미터. Sequel 데이터베이스 라이브러리, Roda 웹 툴킷, Rodauth 인증 프레임워크 등 다수의 Ruby 라이브러리 리드 개발자. \"Polished Ruby Programming\" 저자. OpenBSD용 Ruby 포트 메인테이너. Ubicloud의 Principal Software Engineer." },
+  { id: "d2-khasinski", day: 2, time: "14:50–15:20", track: "b", lang: "en", officialUrl: "https://rubykaigi.org/2026/presentations/khasinski.html", titleKo: "C에서 Ruby로: Doom 이식하기", titleEn: "From C to Ruby: Porting Doom", speaker: "Chris Hasiński (@khasinski)", abstractEn: "optcarrot has become a de-facto benchmark for Ruby performance experiments, but it represents a relatively simple rendering workload. To explore a different performance profile, I ported the core of the 1993 game Doom to Ruby, including its BSP-based renderer translated directly from Chocolate Doom.\n\nDespite its reputation, Doom is not a raycaster but a constrained 3D engine operating on 2D maps, with dynamic lighting, sprites, stairs, and variable floor heights. This makes it a surprisingly rich real-time, CPU-bound workload for Ruby.\n\nIn this talk, I will describe strategies for porting a large C codebase to Ruby, validating correctness via frame-by-frame comparison with the original engine, and measuring performance. I will also show how modern Ruby features such as YJIT affect a real-time renderer, where the engine reaches playable frame rates at 320×240 but quickly exposes bottlenecks at higher resolutions.\n\nIncludes a demo ( gem install doom && doom ).", abstractKo: "optcarrot은 Ruby 성능 실험의 사실상 표준 벤치마크가 되었지만, 상대적으로 단순한 렌더링 워크로드를 대표합니다. 다른 성능 프로파일을 탐구하기 위해 저는 1993년작 게임 Doom의 코어를 Ruby로 이식했습니다. Chocolate Doom에서 직접 옮긴 BSP 기반 렌더러도 포함합니다.\n\n명성과 달리 Doom은 레이캐스터가 아니라 2D 맵 위에서 동작하는 제한된 3D 엔진입니다. 동적 조명, 스프라이트, 계단, 변동 가능한 바닥 높이가 있어 Ruby에게는 놀라울 만큼 풍부한 실시간·CPU 바운드 워크로드입니다.\n\n이번 발표에서는 대규모 C 코드베이스를 Ruby로 이식하는 전략, 원본 엔진과의 프레임 단위 비교로 정확성을 검증하는 방법, 그리고 성능 측정법을 설명합니다. 또한 YJIT 같은 현대 Ruby 기능이 실시간 렌더러에 어떤 영향을 주는지도 보여드립니다—엔진은 320×240에서는 플레이 가능한 프레임 레이트에 도달하지만 해상도가 높아지면 병목이 빠르게 드러납니다.\n\n데모 포함 (`gem install doom && doom`).", bio: "15년 경력의 개발자로 주로 Ruby 애플리케이션 성능과 머신러닝에 관심이 많습니다." },
+  { id: "d2-ledsun", day: 2, time: "14:50–15:20", track: "c", lang: "ja", officialUrl: "https://rubykaigi.org/2026/presentations/ledsun.html", titleKo: "ruby.wasm은 JavaScript에서 Ruby 라이브러리도 호출 가능하게 합니다.", titleEn: "ruby.wasm also enables JavaScript to call Ruby libraries.", speaker: "Shigeru Nakajima (@ledsun)", abstractEn: "In 2022, ruby.wasm emerged and has advanced in the realm of Ruby in browser. Examples include loading Ruby scripts from files, automatic conversion of JavaScript native types, and Promise operations. On the other hand, there has been no progress in executing Ruby scripts from JavaScript. Currently, only minimal eval functionality is available. By implementing features equivalent to Ruby in browser—such as loading scripts from files, automatic conversion of native types, and method calls—we can expand Ruby's use cases. For example, it could enable executing Ruby libraries from JavaScript running in browsers or Node.js servers.", abstractKo: "2022년 ruby.wasm이 등장한 이후 브라우저에서의 Ruby 영역이 꾸준히 발전했습니다. 파일에서 Ruby 스크립트 로드, JavaScript 네이티브 타입 자동 변환, Promise 연산 등이 그 예입니다. 반면 JavaScript에서 Ruby 스크립트를 실행하는 쪽은 진전이 없었습니다. 현재는 최소한의 eval 기능만 사용할 수 있죠. 브라우저에서의 Ruby와 동등한 기능—파일로부터 스크립트 로드, 네이티브 타입 자동 변환, 메서드 호출—을 구현하면 Ruby의 활용 범위를 넓힐 수 있습니다. 예를 들어 브라우저에서 동작하는 JavaScript나 Node.js 서버에서 Ruby 라이브러리를 실행할 수 있게 되는 식이죠.", bio: "Luxiar Inc.의 소프트웨어 엔지니어이며, 취미는 브라우저에서 Ruby를 돌리는 것입니다. RubyKaigi 2023, 2024, 2025에서 ruby.wasm을 이용해 브라우저에서 Ruby를 돌리는 주제로 발표했습니다. 현재는 JavaScript에서 Ruby 라이브러리를 호출하는 데 관심이 있습니다." },
+  { id: "d2-maciejmensfeld", day: 2, time: "16:00–16:30", track: "a", lang: "en", officialUrl: "https://rubykaigi.org/2026/presentations/maciejmensfeld.html", titleKo: "Thread-Coordinated Ractors: 실제로 효과를 내는 패턴", titleEn: "Thread-Coordinated Ractors: The Pattern That Delivers", speaker: "Maciej Mensfeld (@maciejmensfeld)", abstractEn: "Ractors have been \"experimental\" since Ruby 3.0. Four years later, most developers still haven't found a practical use for them.\n\nI did. By moving message deserialization into a Ractor pool, Karafka achieves up to 70% throughput improvement on certain workloads - without requiring users to change a single line of code.\n\nThis talk covers the architecture, the patterns that actually perform, and what I learned about making Ractors useful in production.", abstractKo: "Ractor는 Ruby 3.0부터 \"실험적\"이었습니다. 4년이 지난 지금도 대부분의 개발자는 실전 용도를 찾지 못했습니다.\n\n저는 찾았습니다. 메시지 역직렬화를 Ractor 풀로 옮기는 것만으로도 Karafka는 특정 워크로드에서 최대 70%의 처리량 향상을 달성합니다—사용자가 단 한 줄의 코드도 바꿀 필요 없이.\n\n이 발표는 아키텍처, 실제로 성능을 내는 패턴들, 그리고 Ractor를 프로덕션에서 유용하게 만들기 위해 배운 것들을 다룹니다.", bio: "17년 이상의 Ruby 경험을 가진 소프트웨어 아키텍트. Karafka 프레임워크 창시자, Shoryuken 메인테이너, RubyGems 보안 팀 멤버.\n\nRuby로 메시지 처리 시스템을 만드는 일에 10년 이상을 쏟았습니다.\n\n처리 프레임워크를 만들거나 OSS를 유지보수하지 않을 때는 Kraków Ruby Users Group의 공동 주최자로 활동합니다." },
+  { id: "d2-cfis", day: 2, time: "16:00–16:30", track: "b", lang: "en", officialUrl: "https://rubykaigi.org/2026/presentations/cfis.html", titleKo: "현대적인 Ruby ↔ C++ 툴체인 만들기", titleEn: "Building a Modern Ruby <-> C++ Toolchain", speaker: "Charlie Savage", abstractEn: "It started with pybind11 envy. Back in 2020, I used pybind11 to create a Python extension for my company's C++ pattern discovery engine. It took only a few days but enabled our data scientists to make breakthrough discoveries in cancer research. There is something magical when compiled code comes alive in a REPL like IRB.\n\nI wanted that experience in Ruby, but the tooling was not there. Thus began a 5-year journey to build a modern Ruby ↔ C++ toolchain. The result now powers Ruby bindings for libraries such as PyTorch, faiss and OpenCV.\n\nThis talk will walk through the toolchain:\n\nWe will cover challenges like ownership, garbage collection, templates and method overloading. Attendees will leave knowing how to bridge Ruby and modern C++ for both small utilities and large, complex libraries.", abstractKo: "pybind11 부러움에서 시작되었습니다. 2020년, 저는 회사의 C++ 패턴 탐색 엔진을 위한 Python 확장을 pybind11로 만들었습니다. 며칠 만에 만들었지만, 덕분에 데이터 사이언티스트들이 암 연구에서 획기적인 발견을 할 수 있었습니다. 컴파일된 코드가 IRB 같은 REPL에서 살아 움직이는 경험은 마법 같습니다.\n\n저는 그런 경험을 Ruby에서도 원했지만 툴링이 부족했습니다. 그렇게 현대적인 Ruby↔C++ 툴체인을 만드는 5년의 여정이 시작되었습니다. 그 결과물이 이제 PyTorch, faiss, OpenCV 같은 라이브러리를 위한 Ruby 바인딩을 구동합니다.\n\n이 발표에서는 그 툴체인을 따라갑니다.\n\n소유권, 가비지 컬렉션, 템플릿, 메서드 오버로딩 같은 도전들을 다룹니다. 참가자는 작은 유틸리티에서 크고 복잡한 라이브러리까지 Ruby와 현대 C++를 이어 붙이는 방법을 배우고 돌아가게 될 것입니다.", bio: "20년 이상의 경력을 가진 소프트웨어 아키텍트이자 오랜 Ruby 개발자. Rice Ruby C++ 바인딩 라이브러리와 ruby-prof 프로파일러의 주 메인테이너이며, CMake와 ffi-clang 컨트리뷰터. Privateer의 Chief Architect로 대규모 지리공간·컴퓨터 비전 시스템을 구축 중이며, 이전에는 Ruby on Rails 기반의 Zerista를 창립했습니다." },
+  { id: "d2-White_Green2525", day: 2, time: "16:00–16:30", track: "c", lang: "ja", officialUrl: "https://rubykaigi.org/2026/presentations/White_Green2525.html", titleKo: "CRuby를 위한 실시간 관측성 추구", titleEn: "Chasing Real-Time Observability for CRuby", speaker: "Shintaro Otsuka (@White_Green2525)", abstractEn: "Understanding how a program behaves is hard. You need to understand what happens inside the methods being executed and in Ruby, which method is actually called is often not obvious from reading the source code. On top of that, CRuby performs runtime work that never appears in your program, such as GVL-driven thread scheduling and garbage collection.\n\nCRuby does provide observability APIs, including TracePoint. In this talk, I will present rrtrace, an attempt at chasing real-time observability for CRuby: a system that captures instrumentation events in a CRuby C-extension, streams them to a dedicated external process, reconstructs thread/stack state, and visualizes execution in near real time as a 3D space: time × thread × call stack. With this view, you can literally see GVL thread switches and GC runs as they happen.\n\nI will also cover the engineering required to make this feasible while disturbing the observed Ruby process as little as possible.", abstractKo: "프로그램의 동작을 이해하기는 어렵습니다. 실행 중인 메서드 내부에서 무슨 일이 일어나는지 알아야 하는데, Ruby에서는 어떤 메서드가 실제로 호출되는지 소스 코드만 봐서는 명확하지 않은 경우가 많습니다. 게다가 CRuby는 프로그램에 드러나지 않는 런타임 작업들—GVL 기반 스레드 스케줄링, 가비지 컬렉션—을 수행합니다.\n\nCRuby는 TracePoint를 포함한 관측 API를 제공하긴 합니다. 이 발표에서는 CRuby의 실시간 관측성을 추구한 시도인 rrtrace를 소개합니다. CRuby C 확장에서 계측 이벤트를 포착하고, 외부 전용 프로세스로 스트림하고, 스레드·스택 상태를 재구성해 실행을 거의 실시간으로 3D 공간(시간 × 스레드 × 콜 스택)으로 시각화하는 시스템입니다. 이 뷰에서는 GVL 스레드 스위치와 GC 실행을 말 그대로 눈으로 볼 수 있습니다.\n\n관측되는 Ruby 프로세스를 최대한 방해하지 않기 위해 필요한 엔지니어링도 함께 다룹니다.", bio: "STORES, Inc. 소프트웨어 엔지니어. 프로그래밍 언어 구현 애호가." },
+  { id: "d2-mametter", day: 2, time: "16:40–17:10", track: "a", lang: "ja", officialUrl: "https://rubykaigi.org/2026/presentations/mametter.html", titleKo: "실전 TypeProf: Optcarrot 분석에서 얻은 교훈", titleEn: "Practical TypeProf: Lessons from Analyzing Optcarrot", speaker: "Yusuke Endoh (@mametter)", abstractEn: "TypeProf is a static type analyzer designed to analyze Ruby code with minimal type annotations. While TypeProf has steadily evolved, its verification has been largely limited to self-hosting: analyzing its own source code with TypeProf itself.\n\nTo prove its utility for the wider ecosystem beyond the tool's own codebase, I conducted an experiment on a \"real-world\" application. Specifically, I used Optcarrot, an 8-bit machine simulator written in pure Ruby that I developed.\n\nOptcarrot has historically served as a benchmark to drive Ruby interpreter development. Its optimized, complex logic is an ideal, challenging subject for static analysis. I will report on the specific issues encountered during this experiment and the improvements made to TypeProf to resolve them.\n\nFinally, I will share practical lessons learned and workflows derived from this experience. Attendees will gain a realistic understanding of TypeProf’s current capabilities and how to leverage it in their own projects.", abstractKo: "TypeProf는 최소한의 타입 주석만으로 Ruby 코드를 분석하도록 설계된 정적 타입 분석기입니다. TypeProf는 꾸준히 발전해 왔지만, 주로 자기 자신을 분석하는 셀프 호스팅으로만 검증이 이뤄져 왔습니다.\n\n도구의 자체 코드베이스를 넘어 더 넓은 생태계에서의 유용성을 증명하기 위해, 저는 \"실제 세계\" 애플리케이션을 대상으로 실험을 진행했습니다. 구체적으로는 제가 개발한, 순수 Ruby로 작성된 8비트 머신 시뮬레이터 Optcarrot을 사용했습니다.\n\nOptcarrot은 Ruby 인터프리터 개발을 이끄는 벤치마크로 오랫동안 기능해 왔습니다. 최적화된 복잡한 로직은 정적 분석의 이상적이고 도전적인 대상입니다. 이 실험 중에 마주친 구체적인 이슈들과 이를 해결하기 위해 TypeProf에 적용한 개선들을 보고합니다.\n\n마지막으로 이 경험에서 얻은 실전 교훈과 워크플로를 공유합니다. 참석자는 TypeProf의 현재 역량과 자신의 프로젝트에서 활용하는 법에 대한 현실적인 이해를 갖게 될 것입니다.", bio: "STORES, Inc.의 풀타임 MRI 커미터. Ruby를 테스트하고 분석하고 오용하는 데 관심이 많습니다. 이 bio처럼 쓸모없는 프로그램을 만드는 \"초월 프로그래밍\"의 주창자." },
+  { id: "d2-jacob-shops", day: 2, time: "16:40–17:10", track: "b", lang: "en", officialUrl: "https://rubykaigi.org/2026/presentations/jacob-shops.html", titleKo: "이 메모리, 누구 거야?", titleEn: "Whose Memory is it Anyway", speaker: "Jacob Denbeaux", abstractEn: "Ruby’s dynamic nature makes for a great developer experience but causes challenges during compilation. More information gives the compiler more opportunities to generate better code.\n\nIn this talk, I’ll show how statements can be optimized, re-ordered, and removed in ZJIT. We will discuss a new side effect analysis system, show the improvements in code generation due to this design, and discuss the future performance increases that the effect system may lead to.", abstractKo: "Ruby의 동적인 특성은 개발자 경험을 훌륭하게 만들지만 컴파일에는 도전이 됩니다. 더 많은 정보가 주어질수록 컴파일러는 더 좋은 코드를 만들 기회를 얻습니다.\n\n이 발표에서는 ZJIT에서 문장이 어떻게 최적화·재정렬·제거되는지 보여드립니다. 새로운 부작용 분석 시스템을 소개하고, 이 설계로 얻은 코드 생성의 개선과 효과 시스템이 향후 가져올 성능 향상 가능성을 논의합니다.", bio: "2025년 Shopify의 Ruby Infrastructure 팀에 합류. ZJIT 및 격자(lattice)나 바이너리와 관련된 것이면 무엇이든 작업합니다.\n달리기, 스노 스포츠, 전자기 오류 주입을 즐깁니다. Jacob은 버몬트를 거점으로 합니다." },
+  { id: "d2-ohbarye", day: 2, time: "16:40–17:10", track: "c", lang: "ja", officialUrl: "https://rubykaigi.org/2026/presentations/ohbarye.html", titleKo: "정형 명세에서 프로퍼티 기반 테스트로", titleEn: "From Formal Specification to Property Based Test", speaker: "Masato Ohba (@ohbarye)", abstractEn: "Formal methods may not be common in everyday software development, but they are time-tested tools for detecting ambiguities and contradictions in specifications. What if we could identify properties from formal specifications and automatically generate property based tests? This would be valuable from a quality assurance perspective.\n\nI'm exploring this idea by building a Ruby tool that parses formal specifications, detects property patterns, and generates executable property based test code.\n\nIn this talk, I'll demonstrate the concept, discuss the challenges, and share insights from bridging formal methods and Ruby testing.", abstractKo: "정형 기법(formal methods)은 일상적인 소프트웨어 개발에선 흔치 않지만, 명세의 모호함과 모순을 감지하는 데 오래 검증된 도구입니다. 정형 명세에서 프로퍼티를 식별해 프로퍼티 기반 테스트를 자동 생성할 수 있다면 어떨까요? 품질 보증 관점에서 가치 있는 일일 겁니다.\n\n저는 정형 명세를 파싱하고 프로퍼티 패턴을 감지해 실행 가능한 프로퍼티 기반 테스트 코드를 생성하는 Ruby 도구를 만들며 이 아이디어를 탐색 중입니다.\n\n이 발표에서는 컨셉을 시연하고, 도전들을 논의하고, 정형 기법과 Ruby 테스팅을 잇는 과정에서 얻은 인사이트를 공유합니다.", bio: "SmartBank, Inc.에서 뱅킹 시스템과 카드 결제 시스템을 다루는 Rubyist." },
+  { id: "d2-_st0012", day: 2, time: "17:20–17:50", track: "a", lang: "en", officialUrl: "https://rubykaigi.org/2026/presentations/_st0012.html", titleKo: "Ruby 문서의 미래", titleEn: "The future of Ruby documentation", speaker: "Stan Lo (@_st0012)", abstractEn: "Ruby documentation is getting its biggest update in years. As an RDoc maintainer, I've spent the past year modernizing how we read Ruby docs. But improving the reading experience is just the beginning.\n\nThis year, I'm focusing on three major developments: migrating from RDoc markup to GitHub Flavored Markdown, integrating RBS type signatures directly into documentation, and preparing Ruby docs for the AI era with LLM-ready output formats and agent tooling.\n\nThis talk covers where Ruby documentation has been, where it's going, and the concrete roadmap for RDoc's evolution. Writing and consuming Ruby documentation is about to get a lot better.", abstractKo: "Ruby 문서는 수년 만에 가장 큰 업데이트를 맞이하고 있습니다. RDoc 메인테이너로서 저는 지난 한 해 동안 Ruby 문서를 읽는 방식을 현대화하는 데 시간을 쏟아왔습니다. 하지만 읽기 경험 개선은 시작일 뿐입니다.\n\n올해 저는 세 가지 큰 줄기에 집중하고 있습니다. RDoc 마크업에서 GitHub Flavored Markdown으로의 이전, RBS 타입 시그니처를 문서에 직접 통합, 그리고 LLM 친화 출력 형식과 에이전트 툴링으로 Ruby 문서를 AI 시대에 맞게 준비하는 것입니다.\n\n이 발표는 Ruby 문서가 어디서 왔고 어디로 가는지, RDoc 진화를 위한 구체적인 로드맵을 다룹니다. Ruby 문서를 쓰고 읽는 경험이 곧 훨씬 좋아질 것입니다.", bio: "Ruby 커미터이자 IRB, Reline, RDoc 같은 Ruby 도구를 유지보수합니다. Shopify의 Ruby Developer Experience Team 멤버." },
+  { id: "d2-s_isshiki1969", day: 2, time: "17:20–17:50", track: "b", lang: "en", officialUrl: "https://rubykaigi.org/2026/presentations/s_isshiki1969.html", titleKo: "내 Ruby의 불변식: 어떤 것은 결코 바뀌어선 안 된다", titleEn: "Invariants in my own Ruby: some things must never change", speaker: "monochrome (Soichiro Isshiki) (@s_isshiki1969)", abstractEn: "We all love Ruby for its flexibility, but it’s a total nightmare for a JIT compiler. Redefining Integer#+ or using eval and Binding creates chaos. To go fast, JIT compilers make \"optimistic bets\" called invariants—assuming things won't change to skip redundant checks. But when these bets fail, we need an emergency exit to the great Mother interpreter : deoptimization .\n\nI’ll share my journey building monoruby (a Ruby implementation written from scratch in Rust) and how I keep it fast and correct. We'll explore:\n\nLet's dive into the black box of JIT internals!", abstractKo: "우리 모두 Ruby의 유연함을 사랑하지만, 그건 JIT 컴파일러에겐 완전히 악몽입니다. `Integer#+`를 재정의하거나 eval과 Binding을 쓰면 혼돈이 펼쳐집니다. 빠르게 달리기 위해 JIT 컴파일러는 \"낙관적 베팅\"—즉 불변식(invariants)을 세웁니다. 상태가 바뀌지 않는다고 가정하고 중복 검사를 건너뛰는 거죠. 그 베팅이 실패하면 위대한 어머니 인터프리터로의 비상 탈출이 필요합니다—바로 deoptimization입니다.\n\n저는 Rust로 처음부터 작성한 Ruby 구현 monoruby를 만들며 이를 어떻게 빠르고 올바르게 유지하는지의 여정을 공유합니다. 다음을 살펴봅니다.\n\nJIT 내부의 블랙박스로 함께 뛰어들어 봅시다!", bio: "취미 프로그래머. Ruby와 Rust를 사랑합니다." },
+  { id: "d2-hachiblog", day: 2, time: "17:20–17:50", track: "c", lang: "ja", officialUrl: "https://rubykaigi.org/2026/presentations/hachiblog.html", titleKo: "PRK Firmware와 R2P2의 통합", titleEn: "Integration of PRK Firmware and R2P2", speaker: "Hayao Kimura (@hachiblog)", abstractEn: "PicoRuby currently has two major implementations: PRK Firmware and R2P2. PRK Firmware serves as a keyboard firmware, while R2P2 can be used as a general-purpose electronics platform.\nCan these two be integrated? In other words, if R2P2 is a general-purpose electronics platform, wouldn't it be possible to write keyboard firmware using R2P2?\nIn practice, there are several hurdles to achieving this integration. In this session, I will discuss the work I have been doing toward this integration.", abstractKo: "PicoRuby에는 현재 두 개의 주요 구현이 있습니다. PRK Firmware와 R2P2. PRK Firmware는 키보드 펌웨어 역할을 하고, R2P2는 범용 전자공작 플랫폼으로 쓰일 수 있습니다.\n이 둘을 통합할 수 있을까요? 다시 말해 R2P2가 범용 전자공작 플랫폼이라면, R2P2로 키보드 펌웨어를 쓸 수 있지 않을까요?\n실제로는 이 통합을 이루기 위한 여러 허들이 있습니다. 이 세션에서는 그 통합을 향해 진행해 온 작업들을 다룹니다.", bio: "Kyobashi.rb 공동 창립자. Kaigi on Rails 오거나이저. freee K.K. 소프트웨어 엔지니어." },
+  // ---------------- DAY 3 ----------------
+  { id: "d3-rubylangorg", day: 3, time: "09:20–10:30", track: "a", lang: "enja", officialUrl: "https://rubykaigi.org/2026/presentations/rubylangorg.html", titleKo: "Ruby 커미터와 세상", titleEn: "Ruby Committers and the World", speaker: "CRuby Committers (@rubylangorg)", abstractEn: "CRuby committers on stage!", abstractKo: "CRuby 커미터들이 무대에 오릅니다!", bio: "" },
+  { id: "d3-coe401_", day: 3, time: "10:50–11:20", track: "a", lang: "ja", officialUrl: "https://rubykaigi.org/2026/presentations/coe401_.html", titleKo: "덜 알려진 Socket Timeout 이야기", titleEn: "The Less-Told Story of Socket Timeouts", speaker: "Misaki Shioi (@coe401_)", abstractEn: "TCPSocket.new and Socket.tcp are methods that return a socket connected to a remote host over TCP, and starting with Ruby 4.0, they introduce a new timeout feature called open_timeout . Even before Ruby 3.4, these methods already provided two kinds of timeout features: resolv_timeout , which sets a timeout for hostname resolution, and connect_timeout , which sets a timeout for establishing the connection. Why, then, is a third timeout necessary now? The answer lies in a less-told story of these methods. In this talk, I would like to discuss the history of how these methods came to have the timeout features, the impact of the HEv2 algorithm introduced in Ruby 3.4, the bug that had actually existed for a long time, and the new feature that comprehensively improves these methods for the future, along with concrete implementation details.", abstractKo: "`TCPSocket.new`와 `Socket.tcp`는 TCP로 원격 호스트에 연결된 소켓을 반환하는 메서드이며, Ruby 4.0부터 `open_timeout`이라는 새 타임아웃 기능이 도입되었습니다. Ruby 3.4 이전에도 이 메서드들에는 이미 두 가지 타임아웃이 있었습니다. 호스트 이름 해석 타임아웃인 `resolv_timeout`과 연결 수립 타임아웃인 `connect_timeout`이죠. 그런데 왜 이제 세 번째 타임아웃이 필요한 걸까요? 답은 이 메서드들에 얽힌 덜 알려진 이야기 속에 있습니다. 이 발표에서는 이 메서드들에 타임아웃 기능이 생기게 된 역사, Ruby 3.4에서 도입된 HEv2 알고리즘의 영향, 오랫동안 존재해 온 실제 버그, 그리고 앞으로를 위해 이 메서드들을 종합적으로 개선하는 새 기능을 구체적인 구현 디테일과 함께 이야기하고자 합니다.", bio: "Rails 애플리케이션 개발자. Rubyist, Ruby 커미터. Asakusa.rb 멤버." },
+  { id: "d3-nateberkopec", day: 3, time: "10:50–11:20", track: "b", lang: "en", officialUrl: "https://rubykaigi.org/2026/presentations/nateberkopec.html", titleKo: "LLM과 함께 Ruby 성능을 자동 연구하기", titleEn: "Autoresearching Ruby Performance with LLMs", speaker: "Nate Berkopec (@nateberkopec)", abstractEn: "AI agents (LLMs) are very good at automating the less-fun parts of programming. They're also very good at working in a loop: try something, verify if it worked, learn and try again. We'll talk about how to harness LLM agents to use \"autoresearch\" to fix performance problems, even in Ruby itself.\n\nWe'll show how to use a combination of LLMs, simple scripts, skills and MCPs to create reproducible benchmarks. These tools will combine to create an \"agent-native\" Ruby performance improving workbench. We'll also explore and discuss the limitations of these tools, including what kinds of problems they tend to be bad at solving.", abstractKo: "AI 에이전트(LLM)는 프로그래밍에서 재미없는 부분을 자동화하는 데 매우 능합니다. 그리고 루프로 작업하는 것에도 아주 능하죠—뭔가 시도하고, 성공했는지 검증하고, 배우고 다시 시도하는 식으로요. 이번 발표에서는 LLM 에이전트를 활용해 Ruby 성능 문제—심지어 Ruby 자체의 문제까지—를 고치는 \"autoresearch\"에 어떻게 활용할 수 있는지 이야기합니다.\n\nLLM, 간단한 스크립트, 스킬, MCP를 결합해 재현 가능한 벤치마크를 만드는 방법을 보여 드립니다. 이 도구들이 합쳐져 \"에이전트 네이티브\" Ruby 성능 개선 워크벤치를 이룹니다. 이 도구들의 한계—어떤 문제 유형을 잘 풀지 못하는지—도 함께 살펴봅니다.", bio: "Ruby on Rails 성능 컨설팅사 Speedshop의 오너이자 The Complete Guide to Rails Performance 저자. 전 세계에서 Ruby·Rails 성능 워크숍을 진행해 왔으며, Ruby on Rails, Puma, Sentry 등 여러 오픈소스 프로젝트의 컨트리뷰터. 좋아하는 일본 뮤지션은 야마시타 타츠로, 츠노마츠 토시키, 카시오페아." },
+  { id: "d3-kaz0505", day: 3, time: "10:50–11:20", track: "c", lang: "ja", officialUrl: "https://rubykaigi.org/2026/presentations/kaz0505.html", titleKo: "mruby/c의 네이티브 멀티코어 지원: 성능 향상", titleEn: "Native Multi-Core Support in mruby/c: Enhancing Performance", speaker: "Kazuaki Tanaka", abstractEn: "mruby/c is a lightweight Ruby implementation that is optimised for use in embedded systems and environments with limited resources.\nmruby/c now supports native multi-core, enabling it to leverage the capabilities of modern processors.\n\nThis presentation will highlight how mruby/c enables concurrent processing through its native multi-core functionality, particularly within the mruby/c VM, which is designed to efficiently manage multiple threads.\n\nThe presentation covers the following topics:", abstractKo: "mruby/c는 임베디드 시스템과 자원이 제한된 환경에서의 사용에 최적화된 가벼운 Ruby 구현입니다.\nmruby/c는 이제 네이티브 멀티코어를 지원하여 현대 프로세서의 성능을 활용할 수 있게 되었습니다.\n\n이 발표에서는 mruby/c가 네이티브 멀티코어 기능을 통해 동시 처리를 가능하게 하는 방식을, 특히 여러 스레드를 효율적으로 관리하도록 설계된 mruby/c VM 내부에 초점을 맞춰 소개합니다.\n\n발표는 다음 주제를 다룹니다.", bio: "mruby와 mruby/c 코어 개발자\n규슈 공과대학 부교수\n임베디드 시스템과 IoT 연구자\n특히 mruby/c의 산업적 응용에 적극 관여하고 있습니다." },
+  { id: "d3-jhawthorn", day: 3, time: "11:30–12:00", track: "a", lang: "en", officialUrl: "https://rubykaigi.org/2026/presentations/jhawthorn.html", titleKo: "Ruby용 쓰기 배리어 검증 GC", titleEn: "A Write Barrier Validating GC for Ruby", speaker: "John Hawthorn (@jhawthorn)", abstractEn: "Missing or incorrect write barriers are a common source of bugs both in C extensions and CRuby itself. They can cause memory corruption that only manifests under specific GC timing, making them difficult to reproduce and to be confident in a fix.\n\nThis talk introduces a new garbage collector specifically for dynamic analysis of write barrier correctness. I'll explain how it works, how to use it, the bugs it has fixed, and the hard rules for when write barriers are required.", abstractKo: "누락되거나 잘못된 쓰기 배리어는 C 확장과 CRuby 자체의 흔한 버그 원인입니다. 특정 GC 타이밍에서만 나타나는 메모리 손상을 유발해 재현이 어렵고 수정한 내용에 확신을 가지기도 어렵습니다.\n\n이 발표에서는 쓰기 배리어의 정확성을 동적으로 분석하기 위해 만든 새 가비지 컬렉터를 소개합니다. 어떻게 동작하는지, 어떻게 사용하는지, 어떤 버그들을 고쳤는지, 그리고 쓰기 배리어가 필요한 경우의 확고한 규칙들을 설명합니다.", bio: "Ruby 커미터, Rails Core 멤버, Shopify의 Senior Staff Software Engineer. 캐나다 빅토리아 거주." },
+  { id: "d3-Envek", day: 3, time: "11:30–12:00", track: "b", lang: "en", officialUrl: "https://rubykaigi.org/2026/presentations/Envek.html", titleKo: "DSL을 위한 DSL 쓰기: TracePoint로 태어나는 코드를 포착하기", titleEn: "Writing DSL for DSL: Catch Code as It’s Born with TracePoint", speaker: "Andrey Nᴏᴠɪᴋᴏᴠ (@Envek)", abstractEn: "Let’s dive into an unconventional use of Ruby’s TracePoint API, not for performance profiling, but for runtime introspection in metaprogramming-heavy Ruby code.\n\nWe’ll focus on real-world use case of writing DSLs for use with existing DSLs, exploring how TracePoint enables us to untangle messy results of metaprogramming techniques and do things like dynamic linking logic to DSL-generated methods.\n\nExpect a blend of advanced Ruby techniques, practical insights, and a fresh perspective on a lesser-known Ruby API.", abstractKo: "Ruby TracePoint API의 비정통적인 사용—성능 프로파일링이 아니라 메타프로그래밍이 많은 Ruby 코드의 런타임 인트로스펙션—에 빠져봅시다.\n\n기존 DSL과 함께 쓰기 위한 DSL을 작성하는 실제 사례에 초점을 맞추고, TracePoint가 메타프로그래밍 기법이 남긴 혼잡한 결과물을 어떻게 풀어낼 수 있는지, 그리고 DSL이 생성한 메서드에 동적 링크 로직을 부여하는 등 어떤 일이 가능한지 살펴봅니다.\n\n고급 Ruby 기법, 실전 인사이트, 그리고 덜 알려진 Ruby API에 대한 새로운 시각이 혼합된 이야기가 펼쳐질 것입니다.", bio: "Evil Martians의 백엔드 엔지니어.\n\n프로덕션에서 실제로 동작하는 단단한 Ruby 애플리케이션을 만들고 배포하는 데 열정이 있는 소프트웨어 개발자.\n\n오픈소스를 사랑하여 여러 Ruby gem, 튜토리얼, 예제를 만들어 왔고 다양한 라이브러리와 도구에 기여하며, Ruby 컨퍼런스의 단골 스피커이자 참가자.\n\n현재 가족과 함께 일본 오사카에 살며 일본 전역을 드라이브하는 걸 즐깁니다." },
+  { id: "d3-ktou", day: 3, time: "11:30–12:00", track: "c", lang: "ja", officialUrl: "https://rubykaigi.org/2026/presentations/ktou.html", titleKo: "순수 Ruby Apache Arrow 리더/라이터", titleEn: "Pure Ruby Apache Arrow reader/writer", speaker: "Sutou Kouhei (@ktou)", abstractEn: "Apache Arrow is the de fact standard data format in modern data processing systems. We can use the official Red Arrow gem to process Apache Arrow data. It's suitable for fast large data processing but it's  over-performance for only low cost data exchange needs. Red Arrow is larger and a bit difficult to install than pure Ruby gems because Red Arrow is implemented as bindings.\n\nI'm implementing the official pure Ruby Apache Arrow reader/writer for only low cost data exchange needs. I expect that more Ruby libraries and applications add support for Apache Arrow inputs/outputs by the pure Ruby Apache Arrow reader/writer. Ruby can be used more for data processing by it.\n\nThis talk describes how to implement fast pure Ruby binary data reader/writer and the future of data processing in Ruby.\n\nThis is a 2025 Ruby Association Grant project: https://www.ruby.or.jp/en/news/20251030", abstractKo: "Apache Arrow는 현대 데이터 처리 시스템의 사실상 표준 데이터 포맷입니다. 공식 Red Arrow gem으로 Apache Arrow 데이터를 처리할 수 있죠. 대용량·고속 처리에는 적합하지만, 단지 저비용 데이터 교환이 필요한 경우엔 오버스펙입니다. Red Arrow는 바인딩으로 구현되어 있어 순수 Ruby gem보다 크고 설치가 다소 까다롭습니다.\n\n저는 저비용 데이터 교환만을 위한 공식 순수 Ruby Apache Arrow 리더/라이터를 구현하고 있습니다. 이 순수 Ruby Apache Arrow 리더/라이터를 통해 더 많은 Ruby 라이브러리·애플리케이션이 Apache Arrow 입출력 지원을 추가하기를 기대합니다. 덕분에 Ruby를 데이터 처리에 더 활발히 쓸 수 있게 될 것입니다.\n\n이 발표에서는 빠른 순수 Ruby 바이너리 데이터 리더/라이터를 구현하는 방법과 Ruby 데이터 처리의 미래를 설명합니다.\n\n2025 Ruby Association Grant 프로젝트입니다: https://www.ruby.or.jp/en/news/20251030", bio: "프리 소프트웨어 프로그래머이자 ClearCode Inc. 대표. ClearCode Inc.의 이름을 지은 사람이기도 합니다. 회사 이름의 유래는 \"clear code\". 회사 이름처럼 clear code를 작성하는 프로그래머가 되자는 뜻입니다. 자신이 clear code를 어떻게 작성하는지를 다른 프로그래머들에게 어떻게 전할지에 관심이 많습니다." },
+  { id: "d3-makenowjust", day: 3, time: "13:30–14:00", track: "a", lang: "ja", officialUrl: "https://rubykaigi.org/2026/presentations/makenowjust.html", titleKo: "Ruby에서 Regexp (다시) 만들기: JIT을 위한 내부 민주화", titleEn: "(Re)make Regexp in Ruby: Democratizing internals for the JIT", speaker: "Hiroya Fujinami", abstractEn: "With the rise of JIT implementations like YJIT and ZJIT, rewriting Ruby primitives in Ruby has become a realistic way for optimization. This brings a dream of a pure-Ruby Regexp engine that works with JIT and integrates naturally with Ruby features (e.g., timeouts).\n\nHowever, turning this dream into a production-ready reality faces a massive hurdle: compatibility . To replace Onigmo, we must replicate its exact behaviors, which is notoriously difficult. From my experience, the hardest barriers to a compatible reimplementation are the parsing and character class semantics.\n\nI propose a pragmatic solution: exposing Onigmo's parser and character class logic as Ruby APIs. This democratizes the engine, offloading the complexity of compatibility to C while allowing us to focus on rewriting the matching logic in Ruby. I will demonstrate a PoC and discuss the future of a hackable, JIT-friendly Regexp engine.", abstractKo: "YJIT, ZJIT 같은 JIT 구현의 등장으로 Ruby 프리미티브를 Ruby로 재작성하는 것이 현실적인 최적화 방법이 되었습니다. 이는 JIT와 어울리고 Ruby 기능(예: 타임아웃)과 자연스럽게 통합되는 순수 Ruby Regexp 엔진이라는 꿈을 떠올리게 합니다.\n\n그러나 이 꿈을 프로덕션 수준의 현실로 만들기 위해서는 거대한 허들이 있습니다. 바로 호환성입니다. Onigmo를 대체하려면 정확히 똑같은 동작을 재현해야 하는데 이는 악명 높게 어렵습니다. 제 경험상 호환 재구현의 가장 큰 벽은 파싱과 문자 클래스 시맨틱입니다.\n\n저는 실용적인 해결책을 제안합니다. Onigmo의 파서와 문자 클래스 로직을 Ruby API로 노출하는 것입니다. 이렇게 하면 엔진이 민주화되어, 호환성의 복잡함은 C에 맡기고 우리는 매칭 로직을 Ruby로 다시 쓰는 데 집중할 수 있습니다. PoC를 시연하고 해킹 가능하고 JIT 친화적인 Regexp 엔진의 미래를 논의합니다.", bio: "SOKENDAI(NII, 국립정보학연구소) 박사과정. 정보 보안과 형식 언어 연구자. Ruby 커미터.\nRuby 3.2.0에서 ReDoS를 막기 위한 Regexp 최적화 저자." },
+  { id: "d3-KnuX", day: 3, time: "13:30–14:00", track: "b", lang: "en", officialUrl: "https://rubykaigi.org/2026/presentations/KnuX.html", titleKo: "Ruby 2에서 4로: 현대 VM용 C 확장 업데이트", titleEn: "From Ruby 2 to 4: Updating a C extension for a Modern VM", speaker: "Ivo Anjo (@KnuX)", abstractEn: "The Ruby VM has evolved a lot from Ruby 2 to Ruby 4. While this evolution was reflected in Ruby's C APIs, great care was taken to provide backwards compatibility. Old gems work with little change on Ruby 4, ensuring apps don't get stuck on old versions just because some dependency has not been updated.\n\nHowever, C extensions shouldn't remain stuck on \"old ways\". If not updated, they can silently get in the way of modern VM features such as GC compaction, or force the garbage collector to do extra unnecessary work, on top of missing out on performance and correctness improvements.\n\nIn this talk, I present our ongoing work to modernize the datadog gem for a Ruby 4-era VM, identifying key modern Ruby C APIs, the VM assumptions they encode, and when and why native gems should adopt them.", abstractKo: "Ruby VM은 Ruby 2에서 Ruby 4로 오며 크게 진화했습니다. 이 변화는 Ruby의 C API에 반영되었지만, 하위 호환성 확보에 많은 주의가 기울여졌습니다. 오래된 gem도 거의 수정 없이 Ruby 4에서 동작해, 어떤 의존성이 업데이트되지 않았다는 이유만으로 앱이 옛 버전에 갇히는 일이 없도록 했습니다.\n\n하지만 C 확장이 \"옛날 방식\"에 머물러 있어선 안 됩니다. 업데이트되지 않으면 GC 컴팩션 같은 현대 VM 기능에 소리 없이 방해가 되거나, GC가 불필요한 일을 더 하게 만들고, 성능·정확성 개선을 놓치게 됩니다.\n\n이 발표에서는 datadog gem을 Ruby 4 시대의 VM에 맞춰 현대화해 온 작업을 소개하며, 핵심적인 현대 Ruby C API들과 그것들이 인코딩하는 VM 가정, 그리고 네이티브 gem이 언제·왜 이를 채택해야 하는지를 짚어 드립니다.", bio: "Ruby 성능과 저수준 디테일에 파고드는 걸 좋아해서 결국 Datadog에 자리를 잡았고, datadog gem 내부의 프로덕션 오픈소스 Ruby 프로파일러를 만들고 있습니다. 이 gem은 Ruby C API를 광범위하게 쓰기 때문에 그 API를 들여다보는 데 많은 시간을 보냅니다.\n\n프로파일링(그리고 관측성 전반)을 모두에게 가져다주고 싶다고 믿습니다. 이런 도구는 누구나 쉽게 쓰고 이해할 수 있어야 하며, 저는 이 비전을 현실로 만들기 위해 열심히 일하고 있습니다." },
+  { id: "d3-takaokouji", day: 3, time: "13:30–14:00", track: "c", lang: "ja", officialUrl: "https://rubykaigi.org/2026/presentations/takaokouji.html", titleKo: "Smalruby: 양방향 트랜스파일로 Ruby 시각화하기", titleEn: "Smalruby: Visualizing Ruby with Bidirectional Transpiration", speaker: "Kouji Takao", abstractEn: "Smalruby 3 ( https://smalruby.app ) is a visual programming environment that seamlessly bridges the gap between Scratch blocks and Ruby code. While Scratch is the de facto standard for K-12 education, transitioning to text-based languages remains a high barrier. Smalruby 3 solves this by providing real-time, bidirectional conversion between blocks and Ruby.\n\nIn this talk, I will explore the technical challenges and implementation details of Smalruby 3. How do we map Scratch's event-driven, actor model to Ruby's object-oriented syntax? How is the AST manipulated to ensure that a move(10) block becomes a method call, and conversely, how arbitrary Ruby code is parsed back into visual blocks?\n\nI will demonstrate how puts \"Hello\" is visualized not as console output but as a speech bubble from a sprite, and how class and def definitions intuitively map to actor properties and behaviors. This session reveals how we can \"visualize\" Ruby's semantics to foster the next generation of Rubyists.", abstractKo: "Smalruby 3(https://smalruby.app)은 Scratch 블록과 Ruby 코드 사이의 간극을 매끄럽게 잇는 비주얼 프로그래밍 환경입니다. Scratch는 K-12 교육의 사실상 표준이지만 텍스트 기반 언어로의 전환은 여전히 큰 장벽입니다. Smalruby 3은 블록과 Ruby 사이의 실시간 양방향 변환을 제공해 이를 해결합니다.\n\n이번 발표에서는 Smalruby 3의 기술적 도전과 구현 디테일을 탐구합니다. Scratch의 이벤트 기반·액터 모델을 Ruby의 객체 지향 문법으로 어떻게 매핑하는가? `move(10)` 블록이 메서드 호출이 되도록 AST를 어떻게 조작하고, 반대로 임의의 Ruby 코드를 어떻게 비주얼 블록으로 다시 파싱하는가?\n\n`puts \"Hello\"`가 콘솔 출력이 아니라 스프라이트의 말풍선으로 시각화되는 방법, class와 def 정의가 액터의 속성과 행동으로 직관적으로 매핑되는 방식을 시연합니다. 이 세션은 Ruby의 의미론을 \"시각화\"해 차세대 Rubyist를 키우는 방법을 보여 드립니다.", bio: "NaCl Ltd.의 소프트웨어 엔지니어로 20년 이상 Ruby로 엔터프라이즈 시스템을 개발해 왔습니다. 주말에는 K-12 학생들을 가르치는 데 시간을 쏟습니다. 제 프로젝트 Smalruby는 일본 중학교에서 널리 쓰이고 교과서에도 수록되어, 비주얼 블록과 Ruby 코드 사이의 간극을 잇고 있습니다." },
+  { id: "d3-hsbt", day: 3, time: "14:10–14:40", track: "a", lang: "ja", officialUrl: "https://rubykaigi.org/2026/presentations/hsbt.html", titleKo: "Ruby가 Ruby를 릴리스한다", titleEn: "Ruby Releases Ruby", speaker: "Hiroshi SHIBATA (@hsbt)", abstractEn: "The process of delivering Ruby involves more than just shipping code; it is a defense against supply chain attacks. To build a robust fortress around our ecosystem, we had to eliminate the most significant security vulnerability: the human element.\n\nGone are the days of manual checklists and opaque procedures. Today, they have been replaced by secure, automated pipelines where code verifies code. In essence, Ruby is releasing Ruby.\n\nIn this session, I will take you behind the scenes of this evolution from the perspective of a Ruby Core Release Manager. We will dive deep into how release-gem and Sigstore build attestations create a tamper-proof chain of custody. The highlight of this session is the \"self-hosting\" challenge: releasing Ruby and RubyGems—the root of our dependency tree—autonomously. I will demonstrate our recursive engineering approach, utilizing sigstore-ruby to cryptographically verify the release of RubyGems itself. Join us to see how we ensure that the tools you rely.", abstractKo: "Ruby를 전달하는 과정은 단순히 코드를 배포하는 것 이상입니다—공급망 공격으로부터의 방어이죠. 우리 생태계 주변에 단단한 요새를 쌓기 위해, 가장 큰 보안 취약점이었던 \"사람\"이라는 요소를 제거해야 했습니다.\n\n수작업 체크리스트와 불투명한 절차의 시대는 지났습니다. 오늘날 그 자리에는 코드가 코드를 검증하는 안전하고 자동화된 파이프라인이 들어서 있습니다. 본질적으로 Ruby가 Ruby를 릴리스하고 있는 것이죠.\n\n이 세션에서는 Ruby Core Release Manager의 관점에서 이 진화의 비하인드를 공개합니다. release-gem과 Sigstore 빌드 증명이 어떻게 변조 불가능한 보관 체인을 만드는지 깊이 파고듭니다. 하이라이트는 \"셀프 호스팅\" 도전입니다—우리 의존성 트리의 뿌리인 Ruby와 RubyGems를 자율적으로 릴리스하는 것. RubyGems 자체의 릴리스를 sigstore-ruby로 암호학적으로 검증하는 재귀적 엔지니어링 접근을 시연합니다. 여러분이 의존하는 도구들의 안전을 우리가 어떻게 보장하는지 함께 확인해 보세요.", bio: "OSS 프로그래머, Ruby 커미터, ruby·rubygems·bundler·rake·rbenv·ruby-build·psych 등 다수 OSS의 메인테이너이자 ruby-lang.org 관리자. Ruby 프로그래밍 언어 개발을 지탱하는 인프라를 유지보수합니다.\nANDPAD Inc.에서 기술 홍보를 맡고 있으며, Ruby 프로그래밍 언어를 위한 풀타임 OSS 개발자입니다." },
+  { id: "d3-marcoroth", day: 3, time: "14:10–14:40", track: "b", lang: "en", officialUrl: "https://rubykaigi.org/2026/presentations/marcoroth.html", titleKo: "HTML 인식 ERB: 리액티브 렌더링으로 가는 길", titleEn: "HTML-Aware ERB: The Path to Reactive Rendering", speaker: "Marco Roth", abstractEn: "ERB templates in Ruby are traditionally rendered by engines that treat templates as string generators, which makes it difficult to reason about HTML structure, state changes, or incremental updates. These limitations become especially visible in modern HTML-over-the-wire workflows.\n\nIn this talk, we explore what it would take to build a reactive ERB rendering engine. We begin by revisiting how existing ERB engines compile templates into Ruby code and look at how recent advances in HTML-aware parsing and tooling make new approaches possible.\n\nUsing Herb::Engine as a concrete example, we examine how structural understanding enables state-aware rendering, diff-based updates, and a more responsive development experience, including instant updates without full page reloads and rich in-browser developer tools. Such as template outlines, partial and ERB structure views, jump-to-source navigation, and many other innovations.", abstractKo: "Ruby의 ERB 템플릿은 전통적으로 템플릿을 문자열 생성기로 다루는 엔진에 의해 렌더링됩니다. 그래서 HTML 구조, 상태 변화, 증분 업데이트를 논하기가 어렵습니다. 이런 한계는 현대의 HTML-over-the-wire 워크플로에서 특히 두드러집니다.\n\n이 발표에서는 리액티브 ERB 렌더링 엔진을 만들려면 무엇이 필요할지를 탐구합니다. 기존 ERB 엔진이 템플릿을 어떻게 Ruby 코드로 컴파일하는지 되짚고, 최근의 HTML 인식 파싱과 툴링 발전이 새로운 접근을 어떻게 가능하게 하는지 살펴봅니다.\n\nHerb::Engine을 구체적인 예로 삼아, 구조적 이해가 상태 인식 렌더링, diff 기반 업데이트, 그리고 전체 페이지 리로드 없는 즉각 업데이트와 브라우저 내 풍부한 개발자 도구(템플릿 아웃라인, 부분·ERB 구조 뷰, 소스로 점프 내비게이션 등 다양한 혁신)를 포함한 더 반응적인 개발 경험을 어떻게 가능하게 하는지 살펴봅니다.", bio: "열정적인 풀스택 개발자이자 헌신적인 오픈소스 기여자. HTML 인식 ERB 파서이자 툴링 기반인 Herb의 창시자, 그리고 Ruby에서 구조적·리액티브 뷰 렌더링을 탐구하는 실험 프로젝트 ReActionView의 창시자. Ruby 생태계의 수많은 라이브러리를 오픈소스화·유지보수·기여해 왔고 2025년 Rails Luminary Award를 수상했습니다." },
+  { id: "d3-yhara", day: 3, time: "14:10–14:40", track: "c", lang: "ja", officialUrl: "https://rubykaigi.org/2026/presentations/yhara.html", titleKo: "Ruby on NES — 역대 가장 작은 Ruby 만들기", titleEn: "Ruby on NES - how to make the smallest ruby ever", speaker: "Yutaka HARA (@yhara)", abstractEn: "If this is not your first RubyKaigi, you may know that Ruby has been ported to many game consoles. But how about to NES?\nIn this session, I will explain how I built nesruby — a tiny Ruby interpreter that runs on the NES, inspired by mruby/c. I'll cover the strategy of reusing mruby's bytecode format, the VM implementation in C using cc65, and some interesting internals such as the Symbol class implementation.\nNote: this talk focuses on the Ruby interpreter side. NES-specific topics (graphics hardware quirks, PPU, etc.) are out of scope, so no prior NES knowledge is required.", abstractKo: "이번이 RubyKaigi 첫 참석이 아니라면, Ruby가 수많은 게임기에 이식되어 왔다는 사실을 알고 계실 겁니다. 그런데 NES에는 어떨까요?\n이 세션에서는 mruby/c에서 영감을 얻어 NES에서 동작하는 작은 Ruby 인터프리터 nesruby를 어떻게 만들었는지 설명합니다. mruby의 바이트코드 포맷을 재사용하는 전략, cc65를 이용한 C 기반 VM 구현, Symbol 클래스 구현 같은 흥미로운 내부 구조를 다룹니다.\n참고: 이 발표는 Ruby 인터프리터 쪽에 초점을 맞춥니다. NES 고유 주제(그래픽 하드웨어 특성, PPU 등)는 범위 밖이며, NES에 대한 사전 지식은 필요하지 않습니다.", bio: "2000년(Ruby 1.4.6)부터의 Rubyist. Network Applied Communication Laboratory에서 근무. Ruby 커미터는 아닙니다." },
+  { id: "d3-eregontp", day: 3, time: "14:50–15:20", track: "a", lang: "en", officialUrl: "https://rubykaigi.org/2026/presentations/eregontp.html", titleKo: "Hash를 병렬·스레드 안전·빠르게 만들기!", titleEn: "Making Hash Parallel, Thread-Safe and Fast!", speaker: "Benoit Daloze (@eregontp)", abstractEn: "Can we make Hash support parallel reads and writes, be thread-safe, and still be as fast on a single thread as before? Yes! With extensive state-of-the-art research, including an all-new lock to allow parallel reads and writes, we found a way to achieve all of these goals. Embark on a journey to reimplement Hash so it’s fast and safe no matter if used by one or many threads at once.\n\nWe will also demo running a NES emulator at speeds you have never seen before!", abstractKo: "Hash가 병렬 읽기·쓰기를 지원하면서 스레드 안전하고, 단일 스레드에서도 예전처럼 빠를 수 있을까요? 네! 병렬 읽기·쓰기를 허용하는 완전히 새로운 락을 포함한 광범위한 최첨단 연구를 거쳐, 이 모든 목표를 달성할 방법을 찾았습니다. 한 스레드든 여러 스레드든 빠르고 안전한 Hash를 재구현하는 여정에 올라타 보세요.\n\n여태껏 보지 못한 속도로 돌아가는 NES 에뮬레이터 데모도 준비되어 있습니다!", bio: "TruffleRuby 리드이자 Ruby를 병렬·빠르게 만드는 주제로 박사 논문을 썼습니다. CRuby, TruffleRuby, JRuby, Rubinius 등 여러 Ruby 구현에 기여했으며, ruby/setup-ruby와 ruby/spec의 메인테이너입니다." },
+  { id: "d3-Morriar", day: 3, time: "14:50–15:20", track: "b", lang: "en", officialUrl: "https://rubykaigi.org/2026/presentations/Morriar.html", titleKo: "더 똑똑한 Ruby 도구를 위한 초고속 코드 인덱싱", titleEn: "Blazing-fast Code Indexing for Smarter Ruby Tools", speaker: "Alexandre Terrasa", abstractEn: "Building smart, code-aware developer tools for Ruby should be easier. Today, tools like language servers, documentation generators, and type checkers each implement its own mechanism for understanding Ruby code.\n\nWith Rubydex, we introduce a unified code indexer that simplifies static analysis across the entire Ruby ecosystem. Rubydex delivers fast, memory-efficient access to code insights like constant resolution, inheritance linearization, reference tracking, and is accessible from both Ruby and non-Ruby tools via native bindings. After integrating Rubydex in RubyLSP, Tapioca, and Spoom, we observed up to 10x speed improvements and 2x lower memory usage.\n\nIn this talk, we'll dive into Rubydex’s architecture, implementation, optimizations, and show how you can leverage it to create the next generation of Ruby developer tools.", abstractKo: "Ruby용 스마트한 코드 인식 개발자 도구를 만드는 일은 더 쉬워야 합니다. 오늘날 언어 서버, 문서 생성기, 타입 체커 등은 각자 Ruby 코드를 이해하는 메커니즘을 따로 구현하고 있습니다.\n\nRubydex는 Ruby 생태계 전반의 정적 분석을 단순화하는 통합 코드 인덱서를 도입합니다. 상수 해결, 상속 선형화, 참조 추적 같은 코드 인사이트에 빠르고 메모리 효율적으로 접근할 수 있게 하며, 네이티브 바인딩을 통해 Ruby·비-Ruby 도구 모두에서 사용할 수 있습니다. RubyLSP, Tapioca, Spoom에 Rubydex를 통합한 결과 최대 10배의 속도 향상과 2배 낮은 메모리 사용량을 관측했습니다.\n\n이번 발표에서는 Rubydex의 아키텍처, 구현, 최적화를 살펴보고, 이를 활용해 차세대 Ruby 개발자 도구를 어떻게 만들 수 있는지 보여 드립니다.", bio: "컴퓨터 과학 박사로 타이핑 명세·구현에 특화. 현재 Shopify의 Ruby & Rails Infrastructure 팀에서 Senior Staff Engineer로 일하며, Sorbet와 점진적 타이핑을 포함한 더 나은 Ruby 툴링·관행의 도입에 전문성을 쓰고 있습니다. 이전에는 Nit 언어의 코어 개발자로 컴파일러, 라이브러리, 도구의 일부를 구현했습니다." },
+  { id: "d3-Y_uuu", day: 3, time: "14:50–15:20", track: "c", lang: "ja", officialUrl: "https://rubykaigi.org/2026/presentations/Y_uuu.html", titleKo: "IoT를 위한 PicoRuby: MQTT로 클라우드에 연결하기", titleEn: "PicoRuby for IoT: Connecting to the Cloud with MQTT", speaker: "Yuhei Okazaki (@Y_uuu)", abstractEn: "PicoRuby is an extremely small implementation of Ruby that can run even on microcontrollers such as the ESP32, developed by Espressif Systems. At RubyKaigi 2025, I talked about porting PicoRuby to the ESP32.\n\nThis talk is a sequel to that session. I will introduce the process of enabling PicoRuby on the ESP32 to connect to the cloud over the internet.\n\nThe ESP32 supports Wi-Fi and TCP/IP networking, making it well suited for IoT applications. For PicoRuby running on the ESP32, I implemented and refined classes such as WiFi, Socket, and an MQTT client. This work also includes secure communication using TLS and device authentication with X.509 client certificates. These implementations are portable and can be adapted to POSIX environments as well as other microcontrollers.\n\nAs a result, PicoRuby can now communicate with cloud services such as AWS IoT Core using the publish/subscribe model, making it ready for real-world IoT systems.", abstractKo: "PicoRuby는 Espressif Systems의 ESP32 같은 마이크로컨트롤러에서도 동작하는 극도로 작은 Ruby 구현입니다. RubyKaigi 2025에서 저는 PicoRuby를 ESP32에 이식한 이야기를 했습니다.\n\n이번 발표는 그 후속편입니다. ESP32 상의 PicoRuby가 인터넷을 통해 클라우드에 연결할 수 있게 하는 과정을 소개합니다.\n\nESP32는 Wi-Fi와 TCP/IP 네트워킹을 지원해 IoT 애플리케이션에 잘 맞습니다. ESP32에서 돌아가는 PicoRuby를 위해 WiFi, Socket, MQTT 클라이언트 같은 클래스를 구현하고 다듬었습니다. TLS 기반의 안전한 통신과 X.509 클라이언트 인증서에 의한 장치 인증도 포함됩니다. 이 구현들은 이식성이 있어 POSIX 환경과 다른 마이크로컨트롤러에도 적용할 수 있습니다.\n\n그 결과 PicoRuby는 이제 publish/subscribe 모델을 사용해 AWS IoT Core 같은 클라우드 서비스와 통신할 수 있어 실제 IoT 시스템에 투입할 준비가 되었습니다.", bio: "Fusic Co., Ltd. IoT 엔지니어, Fjord Boot Camp 멘토. 일본 후쿠오카 거주. RubyKaigi 2019 로컬 오거나이저.\n취미는 ESP32 가지고 놀기." },
+  { id: "d3-k0kubun", day: 3, time: "16:00–16:30", track: "a", lang: "en", officialUrl: "https://rubykaigi.org/2026/presentations/k0kubun.html", titleKo: "Ruby 4.1 ZJIT로 번개처럼 빠른 메서드 호출", titleEn: "Lightning-Fast Method Calls with Ruby 4.1 ZJIT", speaker: "Takashi Kokubun (@k0kubun)", abstractEn: "One of the largest sources of slowness in Ruby is the overhead associated with method calls. While recent versions of Ruby have seen YJIT enhance method call performance by optimizing machine code for various method call types, a significant bottleneck remains: the process of pushing a Ruby method frame.\n\nIn this talk, we will explore the various elements Ruby needs to handle within method frames and unveil our approach to making this process nearly zero-cost with ZJIT's Lightweight Frames and method inlining. Additionally, we will discuss the compelling reasons to transition from YJIT to ZJIT in Ruby 4.1, highlighting the performance benefits you can expect.", abstractKo: "Ruby가 느려지는 가장 큰 원인 중 하나가 메서드 호출 오버헤드입니다. 최근 버전의 Ruby에서는 YJIT가 다양한 메서드 호출 유형에 대해 기계어를 최적화하며 성능을 크게 향상시켰지만, 한 가지 큰 병목이 여전히 남아 있습니다—Ruby 메서드 프레임을 푸시하는 과정입니다.\n\n이번 발표에서는 Ruby가 메서드 프레임 안에서 다뤄야 하는 다양한 요소를 살펴보고, ZJIT의 Lightweight Frames와 메서드 인라이닝으로 이 과정을 거의 제로 비용에 가깝게 만드는 접근을 공개합니다. 또한 Ruby 4.1에서 YJIT에서 ZJIT로 전환해야 하는 설득력 있는 이유와 기대할 수 있는 성능 이점도 함께 다룹니다.", bio: "Ruby 커미터이자 Shopify의 Ruby Infrastructure 팀 멤버. 현재 YJIT의 차세대인 ZJIT를 개발 중입니다. 2017년부터 Ruby JIT 컴파일러 개발을 이어오고 있습니다." },
+  { id: "d3-segiddins", day: 3, time: "16:00–16:30", track: "b", lang: "en", officialUrl: "https://rubykaigi.org/2026/presentations/segiddins.html", titleKo: "Ruby the Hard Way: 평범한 Ruby를 최적화하기 위해 바이트코드 쓰기", titleEn: "Ruby the Hard Way: Writing Bytecode to Optimize Plain Ruby", speaker: "Samuel Giddins", abstractEn: "Ruby is famously dynamic, expressive, and productive—but those same qualities can make performance tuning feel opaque when you hit a true hotspot. When profiling stops pointing to anti-patterns code and starts pointing at our beautiful idiomatic Ruby, what options do you have?\n\nIn this talk, we’ll explore an unconventional but powerful approach: writing Ruby bytecode (or generating it) to optimize critical paths in otherwise ordinary Ruby applications. We’ll look at how Ruby code is compiled into bytecode, what that bytecode actually looks like, and how controlling it can eliminate overhead that’s difficult or impossible to remove at the source level.\n\nThrough concrete examples, we’ll demonstrate replacing hot Ruby methods with bytecode-generated equivalents, discuss the tradeoffs and risks involved, and show when this technique is worth considering. The goal is not to replace Ruby—but to understand it deeply enough to bend it, safely, when performance truly matters.", abstractKo: "Ruby는 유명하게도 동적이고, 표현력이 높고, 생산적입니다. 하지만 바로 그 특성 때문에 진짜 핫스팟에 부딪히면 성능 튜닝이 불투명하게 느껴집니다. 프로파일링이 안티패턴 코드가 아니라 우리가 아끼던 관용적인 Ruby를 가리키기 시작하면, 어떤 선택지가 있을까요?\n\n이번 발표에서는 비정통적이지만 강력한 접근을 탐구합니다—평범한 Ruby 애플리케이션의 중요한 경로를 최적화하기 위해 Ruby 바이트코드를 직접 쓰거나 생성하는 것이죠. Ruby 코드가 바이트코드로 어떻게 컴파일되는지, 그 바이트코드가 실제로 어떻게 생겼는지, 그리고 그것을 제어함으로써 소스 수준에서는 제거하기 어렵거나 불가능한 오버헤드를 어떻게 없앨 수 있는지 살펴봅니다.\n\n구체적인 예시로 핫한 Ruby 메서드를 바이트코드 생성 등가물로 대체하는 방법을 보여드리고, 수반되는 트레이드오프와 리스크를 논의하며, 이 기법을 고려할 만한 시점을 짚습니다. 목표는 Ruby를 대체하는 것이 아니라, 성능이 진짜로 중요할 때 안전하게 구부릴 만큼 깊이 이해하는 것입니다.", bio: "Persona의 Security Engineer로 온라인 신원 보안에 종사. 밤에는 Persona의 Rails 모놀리스 최적화 작업을 합니다. 지난 10년간 Ruby 툴링에 몸담으며 RubyGems와 Bundler 전반에 걸쳐 수백 개의 버그를 쏟아냈습니다." },
+  { id: "d3-riseshia", day: 3, time: "16:00–16:30", track: "c", lang: "ja", officialUrl: "https://rubykaigi.org/2026/presentations/riseshia.html", titleKo: "Good Enough Types: Ruby용 휴리스틱 타입 추론", titleEn: "Good Enough Types: Heuristic Type Inference for Ruby", speaker: "Sangyong Sim (@riseshia)", abstractEn: "What if you could get type information without writing type annotations?\n\ntype-guessr is a Ruby LSP addon with duck typing heuristic. Instead of \"if it responds to these methods, it's OK,\" we reason: \"if these methods were called, it must be this class.\"\n\nFor example, if ingredients and steps are called on a variable, and only the Recipe class has both methods, we infer the type as Recipe.\n\nIn this talk, I'll share how it works in practice, its algorithm design, and the limits of this approach.", abstractKo: "타입 주석을 쓰지 않고도 타입 정보를 얻을 수 있다면 어떨까요?\n\ntype-guessr는 덕 타이핑 휴리스틱을 가진 Ruby LSP 애드온입니다. \"이 메서드들에 응답하면 괜찮다\"가 아니라 \"이 메서드들이 호출됐다면 이 클래스일 수밖에 없다\"는 식으로 추론합니다.\n\n예를 들어 어떤 변수에 `ingredients`와 `steps`가 호출되었고, 두 메서드를 모두 가진 클래스가 Recipe뿐이라면 타입을 Recipe로 추론합니다.\n\n이 발표에서는 실제로 어떻게 동작하는지, 알고리즘 설계, 그리고 이 접근의 한계를 공유합니다.", bio: "STORES Inc. 소프트웨어 엔지니어." },
+  { id: "d3-yukihiro_matz", day: 3, time: "16:40–17:40", track: "a", lang: "ja", keynote: true, officialUrl: "https://rubykaigi.org/2026/presentations/yukihiro_matz.html", titleKo: "Matz 키노트", titleEn: "Matz Keynote", speaker: "Yukihiro \"Matz\" Matsumoto (@yukihiro_matz)", abstractEn: "Matz Keynote", abstractKo: "Matz 키노트", bio: "Ruby의 창시자." },
+];
+
+// Day schedule structure with breaks
+const dayBreaks = {
+  1: [
+    { time: "08:30 – 09:30", label: "입장 개시 (Door Open)" },
+    { time: "12:00 – 13:30", label: "점심 시간" },
+    { time: "15:20 – 16:00", label: "오후 휴식" },
+    { time: "17:20 – 18:20", label: "라이트닝 토크 (Lightning Talks)" },
+  ],
+  2: [
+    { time: "12:00 – 13:30", label: "점심 시간" },
+    { time: "15:20 – 16:00", label: "오후 휴식" },
+  ],
+  3: [
+    { time: "12:00 – 13:30", label: "점심 시간" },
+    { time: "15:20 – 16:00", label: "오후 휴식" },
+  ],
+};
+
+// ============================================================
+// State: selected sessions (My Schedule)
+// ============================================================
+const STORAGE_KEY = "rubykaigi2026-selected";
+let selected = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+
+function saveSelected() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify([...selected]));
+  document.getElementById("my-count").textContent = selected.size;
+}
+
+function toggleSelected(id) {
+  if (selected.has(id)) selected.delete(id);
+  else selected.add(id);
+  saveSelected();
+  const isSelected = selected.has(id);
+  // sync all DOM instances
+  document.querySelectorAll(`.talk[data-id="${id}"]`).forEach(el => {
+    el.classList.toggle("selected", isSelected);
+    const star = el.querySelector(".star-btn");
+    if (star) star.textContent = isSelected ? "★" : "☆";
+  });
+  // re-render my schedule if it's the active tab
+  if (document.querySelector('.tab[data-tab="my"]').classList.contains("active")) {
+    renderMySchedule();
+  }
+  refreshConflictMarkers();
+}
+
+// ============================================================
+// Rendering
+// ============================================================
+function talkCard(s, opts = {}) {
+  const details = s.abstractKo || s.abstractEn
+    ? `<div class="details">
+         ${s.abstractKo ? `<div class="label">Abstract (한국어)</div><div class="abstract">${escapeHtml(s.abstractKo)}</div>` : ""}
+         ${s.abstractEn ? `<div class="label">Abstract (원문)</div><div class="abstract-en">${escapeHtml(s.abstractEn)}</div>` : ""}
+         ${s.bio ? `<div class="label">Speaker</div><div class="bio">${escapeHtml(s.bio)}</div>` : ""}
+       </div>`
+    : "";
+  const langBadges = s.lang === "enja"
+    ? `<span class="lang-badge en">EN</span><span class="lang-badge ja">JA</span>`
+    : `<span class="lang-badge ${s.lang}">${s.lang.toUpperCase()}</span>`;
+  const trackHint = opts.showTrack
+    ? `<div style="font-size:0.78rem;color:var(--muted);margin-bottom:4px">${escapeHtml(TRACKS[s.track])} · ${escapeHtml(s.time)}</div>`
+    : "";
+  return `
+    <article class="talk ${s.track} ${selected.has(s.id) ? "selected" : ""}" data-id="${s.id}">
+      <div class="track-row">
+        <span class="track-label">${escapeHtml(TRACKS[s.track].split(" (")[0])}</span>
+        <button class="star-btn" title="내 스케줄에 담기/빼기" data-action="star">${selected.has(s.id) ? "★" : "☆"}</button>
+      </div>
+      ${trackHint}
+      <div class="talk-title-ko" data-action="expand">
+        ${escapeHtml(s.titleKo)} ${langBadges}
+      </div>
+      <div class="talk-title-en">${escapeHtml(s.titleEn)}</div>
+      <div class="talk-speaker">${escapeHtml(s.speaker)}</div>
+      ${details ? `<div class="toggle-hint" data-action="expand">상세 보기</div>${details}` : ""}
+    </article>`;
+}
+
+function toggleExpand(card) {
+  card.classList.toggle("expanded");
+  const hint = card.querySelector(".toggle-hint");
+  if (hint) hint.textContent = card.classList.contains("expanded") ? "접기" : "상세 보기";
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+}
+
+function renderDay(day) {
+  const dayLabel = { 1: "4월 22일 (수)", 2: "4월 23일 (목)", 3: "4월 24일 (금)" }[day];
+  // Group by time slot
+  const daySessions = sessions.filter(s => s.day === day);
+  const slotMap = {};
+  daySessions.forEach(s => {
+    if (!slotMap[s.time]) slotMap[s.time] = [];
+    slotMap[s.time].push(s);
+  });
+  const slotTimes = Object.keys(slotMap).sort();
+
+  // Merge breaks into the timeline
+  const breaks = dayBreaks[day] || [];
+  const items = [];
+  // Simple interleaving: sort all events by their starting time
+  const allEvents = [
+    ...slotTimes.map(t => ({ type: "slot", start: t.split("–")[0].replace(":", ""), time: t })),
+    ...breaks.map(b => ({ type: "break", start: b.time.split("–")[0].replace(":", "").replace(/\s/g, ""), time: b.time, label: b.label }))
+  ];
+  allEvents.sort((a, b) => a.start.localeCompare(b.start));
+
+  let html = `<section class="day active" id="day${day}-section">
+    <h2>Day ${day} — ${dayLabel}</h2>`;
+  for (const ev of allEvents) {
+    if (ev.type === "break") {
+      html += `<div class="break">${escapeHtml(ev.time)} · ${escapeHtml(ev.label)}</div>`;
+    } else {
+      const talks = slotMap[ev.time]
+        .sort((a, b) => a.track.localeCompare(b.track))
+        .map(s => talkCard(s))
+        .join("");
+      const isKeynote = slotMap[ev.time].some(s => s.keynote);
+      html += `<div class="slot">
+        <div class="slot-time">${escapeHtml(ev.time)}${isKeynote ? " · 키노트" : ""}</div>
+        <div class="talks">${talks}</div>
+      </div>`;
+    }
+  }
+  html += `</section>`;
+  return html;
+}
+
+function renderMySchedule() {
+  const root = document.getElementById("schedule-root");
+  if (selected.size === 0) {
+    root.innerHTML = `<section class="day active">
+      <h2>⭐ 내 스케줄</h2>
+      <div class="my-schedule-empty">
+        <h3>아직 선택한 세션이 없습니다</h3>
+        <p>각 세션 카드의 <strong>☆</strong> 버튼을 눌러 내 스케줄에 담아 보세요.<br>localStorage에 저장되어 다시 열어도 그대로입니다.</p>
+      </div>
+    </section>`;
+    return;
+  }
+  // Group by day
+  const byDay = { 1: [], 2: [], 3: [] };
+  [...selected].forEach(id => {
+    const s = sessions.find(x => x.id === id);
+    if (s) byDay[s.day].push(s);
+  });
+
+  // Conflict detection
+  const conflicts = [];
+  for (const d of [1, 2, 3]) {
+    const bySlot = {};
+    byDay[d].forEach(s => {
+      if (!bySlot[s.time]) bySlot[s.time] = [];
+      bySlot[s.time].push(s);
+    });
+    for (const [t, ss] of Object.entries(bySlot)) {
+      if (ss.length > 1) conflicts.push({ day: d, time: t, talks: ss });
+    }
+  }
+
+  let html = `<section class="day active">
+    <h2>⭐ 내 스케줄 (${selected.size}개)</h2>`;
+
+  if (conflicts.length > 0) {
+    html += `<div class="conflict-warning">⚠️ 시간이 겹치는 세션이 ${conflicts.length}개 있습니다: `;
+    html += conflicts.map(c => `Day ${c.day} ${c.time}`).join(", ");
+    html += `</div>`;
+  }
+
+  for (const d of [1, 2, 3]) {
+    if (byDay[d].length === 0) continue;
+    html += `<h3 style="margin-top:24px;color:#444;border-bottom:1px solid var(--border);padding-bottom:4px">Day ${d} — ${ { 1: "4월 22일", 2: "4월 23일", 3: "4월 24일" }[d] }</h3>`;
+    const sorted = byDay[d].sort((a, b) => a.time.localeCompare(b.time) || a.track.localeCompare(b.track));
+    html += `<div class="talks">`;
+    for (const s of sorted) {
+      html += talkCard(s, { showTrack: true });
+    }
+    html += `</div>`;
+  }
+  html += `</section>`;
+  root.innerHTML = html;
+}
+
+function renderSchedule(tab) {
+  const root = document.getElementById("schedule-root");
+  if (tab === "my") {
+    renderMySchedule();
+  } else {
+    const day = parseInt(tab.replace("day", ""), 10);
+    root.innerHTML = renderDay(day);
+  }
+  refreshConflictMarkers();
+}
+
+// 내 스케줄에서 같은 day+time 에 2개 이상 선택된 세션을 시각적으로 표시
+function refreshConflictMarkers() {
+  // 기존 마커 제거
+  document.querySelectorAll(".slot.has-conflict").forEach(el => el.classList.remove("has-conflict"));
+  document.querySelectorAll(".talk.time-conflict").forEach(el => el.classList.remove("time-conflict"));
+
+  // 선택된 세션을 day+time 으로 그룹화
+  const slotMap = {};
+  selected.forEach(id => {
+    const s = sessions.find(x => x.id === id);
+    if (!s) return;
+    const key = `${s.day}|${s.time}`;
+    (slotMap[key] = slotMap[key] || []).push(id);
+  });
+
+  // 겹치는 그룹(2개 이상)의 카드에 마커 부여
+  Object.values(slotMap).forEach(ids => {
+    if (ids.length < 2) return;
+    ids.forEach(id => {
+      document.querySelectorAll(`.talk[data-id="${id}"]`).forEach(card => {
+        card.classList.add("time-conflict");
+        const slot = card.closest(".slot");
+        if (slot) slot.classList.add("has-conflict");
+      });
+    });
+  });
+}
+
+// ============================================================
+// Event wiring
+// ============================================================
+document.querySelectorAll(".tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    tab.classList.add("active");
+    renderSchedule(tab.dataset.tab);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+});
+
+document.getElementById("btn-expand-all").addEventListener("click", () => {
+  document.querySelectorAll(".talk").forEach(t => {
+    t.classList.add("expanded");
+    const hint = t.querySelector(".toggle-hint");
+    if (hint) hint.textContent = "접기";
+  });
+});
+
+document.getElementById("btn-collapse-all").addEventListener("click", () => {
+  document.querySelectorAll(".talk").forEach(t => {
+    t.classList.remove("expanded");
+    const hint = t.querySelector(".toggle-hint");
+    if (hint) hint.textContent = "상세 보기";
+  });
+});
+
+document.getElementById("btn-clear").addEventListener("click", () => {
+  if (selected.size === 0) return;
+  if (confirm(`내 스케줄 ${selected.size}개를 모두 초기화할까요?`)) {
+    selected.clear();
+    saveSelected();
+    document.querySelectorAll(".talk.selected").forEach(t => t.classList.remove("selected"));
+    document.querySelectorAll(".star-btn").forEach(b => b.textContent = "☆");
+    if (document.querySelector('.tab[data-tab="my"]').classList.contains("active")) {
+      renderMySchedule();
+    }
+    refreshConflictMarkers();
+  }
+});
+
+document.getElementById("btn-print").addEventListener("click", () => {
+  if (selected.size === 0) {
+    alert("내 스케줄이 비어 있어요. ⭐ 별을 눌러 원하는 세션을 담은 뒤 다시 시도해 주세요.");
+    return;
+  }
+  // Force switch to "내 스케줄" so print shows only starred sessions
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  document.querySelector('.tab[data-tab="my"]').classList.add("active");
+  renderSchedule("my");
+  // Expand all for print
+  document.querySelectorAll(".talk").forEach(t => t.classList.add("expanded"));
+  // Give the browser a tick to apply the render before opening the print dialog
+  setTimeout(() => window.print(), 50);
+});
+
+// Event delegation on root container for star/expand actions
+document.getElementById("schedule-root").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-action]");
+  if (!btn) return;
+  const card = btn.closest(".talk");
+  if (!card) return;
+  const id = card.dataset.id;
+  const action = btn.dataset.action;
+  if (action === "star") {
+    e.stopPropagation();
+    toggleSelected(id);
+  } else if (action === "expand") {
+    toggleExpand(card);
+  }
+});
+
+// Initial render
+saveSelected(); // updates badge
+renderSchedule("day1");
+</script>
+</body>
+</html>
