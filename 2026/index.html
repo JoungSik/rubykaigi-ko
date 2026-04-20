@@ -412,6 +412,27 @@
     font-size: 0.9rem;
   }
 
+  /* My Schedule — day grouping */
+  .my-day { margin-top: 32px; }
+  .my-day:first-of-type { margin-top: 10px; }
+  .my-day-title {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--red-dark);
+    background: #fff5f4;
+    border-left: 4px solid var(--red);
+    padding: 10px 14px;
+    margin: 0 0 14px;
+    border-radius: 4px;
+  }
+  .my-day .slot { margin-bottom: 14px; }
+  .my-day .slot-time {
+    background: #f6f6f6;
+    padding: 6px 10px;
+    border-radius: 4px;
+    border-left: 3px solid var(--red);
+  }
+
   footer {
     text-align: center;
     color: var(--muted);
@@ -774,13 +795,27 @@ function renderMySchedule() {
     html += `</div>`;
   }
 
+  const dayLabels = { 1: "4월 22일 (수)", 2: "4월 23일 (목)", 3: "4월 24일 (금)" };
   for (const d of [1, 2, 3]) {
     if (byDay[d].length === 0) continue;
-    html += `<h3 style="margin-top:24px;color:#444;border-bottom:1px solid var(--border);padding-bottom:4px">Day ${d} — ${ { 1: "4월 22일", 2: "4월 23일", 3: "4월 24일" }[d] }</h3>`;
-    const sorted = byDay[d].sort((a, b) => a.time.localeCompare(b.time) || a.track.localeCompare(b.track));
-    html += `<div class="talks">`;
-    for (const s of sorted) {
-      html += talkCard(s, { showTrack: true });
+    html += `<div class="my-day"><h3 class="my-day-title">Day ${d} — ${dayLabels[d]}</h3>`;
+
+    // Group by time slot within day
+    const bySlot = {};
+    byDay[d].forEach(s => {
+      if (!bySlot[s.time]) bySlot[s.time] = [];
+      bySlot[s.time].push(s);
+    });
+    const times = Object.keys(bySlot).sort();
+
+    for (const t of times) {
+      const slotTalks = bySlot[t].sort((a, b) => a.track.localeCompare(b.track));
+      const isKeynote = slotTalks.some(s => s.keynote);
+      const talks = slotTalks.map(s => talkCard(s, { showTrack: true })).join("");
+      html += `<div class="slot">
+        <div class="slot-time">${escapeHtml(t)}${isKeynote ? " · 키노트" : ""}</div>
+        <div class="talks">${talks}</div>
+      </div>`;
     }
     html += `</div>`;
   }
