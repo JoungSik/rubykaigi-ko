@@ -279,28 +279,6 @@
   }
   .more-btn:hover { text-decoration: underline; }
 
-  /* Hidden-by-default details block, used for print only */
-  .details {
-    display: none;
-    margin-top: 10px;
-    padding-top: 10px;
-    border-top: 1px dashed rgba(0,0,0,0.12);
-    font-size: 0.9rem;
-    color: #333;
-  }
-  .details .label {
-    font-weight: 700;
-    font-size: 0.78rem;
-    color: var(--muted);
-    letter-spacing: 0.3px;
-    text-transform: uppercase;
-    margin-top: 6px;
-    margin-bottom: 3px;
-  }
-  .details .abstract { line-height: 1.55; white-space: pre-wrap; }
-  .details .abstract-en { font-size: 0.82rem; color: #666; margin-top: 6px; line-height: 1.5; }
-  .details .bio { font-size: 0.85rem; color: #555; }
-
   /* Modal (session detail dialog) */
   .modal-backdrop {
     position: fixed;
@@ -443,12 +421,28 @@
   }
   footer a { color: var(--red); }
 
+  @page { size: A4; margin: 14mm; }
   @media print {
-    .tabs, .toolbar, .star-btn, .more-btn, .abstract-preview, .modal-backdrop, header { display: none !important; }
-    section.day { display: block !important; page-break-inside: avoid; }
-    .talk { break-inside: avoid; }
+    .tabs, .toolbar, .star-btn, .more-btn, .abstract-preview, .modal-backdrop, footer { display: none !important; }
+    header {
+      background: none !important;
+      color: #1a1a1a !important;
+      padding: 0 0 14px !important;
+      text-align: left !important;
+      border-bottom: 1px solid #ddd;
+      margin-bottom: 14px;
+    }
+    header h1 { font-size: 1.2rem !important; }
+    header p { font-size: 0.82rem !important; color: #555 !important; }
+    main { padding: 0 !important; }
+    section.day { display: block !important; }
+    .my-day { page-break-inside: auto; }
+    .slot { page-break-inside: avoid; }
+    .talk { break-inside: avoid; box-shadow: none !important; }
+    .talk-title-ko { font-size: 0.98rem; }
     body { background: #fff; }
-    .details { display: block !important; }
+    .details { display: none !important; }
+    .conflict-warning { break-inside: avoid; }
   }
 </style>
 </head>
@@ -470,7 +464,7 @@
   <div class="hint">카드를 누르면 세부 정보가 열리고, ⭐ 별을 누르면 내 스케줄에 담깁니다.</div>
   <div class="actions">
     <button class="btn danger" id="btn-clear">내 스케줄 초기화</button>
-    <button class="btn primary" id="btn-print">내 스케줄 인쇄 / PDF 저장</button>
+    <button class="btn primary" id="btn-print" title="브라우저 인쇄 창에서 ‘대상: PDF로 저장’을 선택하세요">📄 PDF로 저장</button>
   </div>
 </div>
 
@@ -627,13 +621,6 @@ function toggleSelected(id) {
 // Rendering
 // ============================================================
 function talkCard(s, opts = {}) {
-  const printOnlyDetails = s.abstractKo || s.abstractEn || s.bio
-    ? `<div class="details">
-         ${s.abstractKo ? `<div class="label">Abstract (한국어)</div><div class="abstract">${escapeHtml(s.abstractKo)}</div>` : ""}
-         ${s.abstractEn ? `<div class="label">Abstract (원문)</div><div class="abstract-en">${escapeHtml(s.abstractEn)}</div>` : ""}
-         ${s.bio ? `<div class="label">Speaker</div><div class="bio">${escapeHtml(s.bio)}</div>` : ""}
-       </div>`
-    : "";
   const langBadges = s.lang === "enja"
     ? `<span class="lang-badge en">EN</span><span class="lang-badge ja">JA</span>`
     : `<span class="lang-badge ${s.lang}">${s.lang.toUpperCase()}</span>`;
@@ -659,7 +646,6 @@ function talkCard(s, opts = {}) {
       <div class="talk-speaker">${escapeHtml(s.speaker)}</div>
       ${preview}
       ${hasDetail ? `<button class="more-btn" data-action="open-detail">자세히 보기 →</button>` : ""}
-      ${printOnlyDetails}
     </article>`;
 }
 
@@ -893,12 +879,11 @@ document.getElementById("btn-print").addEventListener("click", () => {
     alert("내 스케줄이 비어 있어요. ⭐ 별을 눌러 원하는 세션을 담은 뒤 다시 시도해 주세요.");
     return;
   }
-  // Force switch to "내 스케줄" so print shows only starred sessions
+  // "내 스케줄" 탭으로 강제 전환 후 브라우저 인쇄 대화상자를 열어 ‘PDF로 저장’을 유도한다.
   document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
   document.querySelector('.tab[data-tab="my"]').classList.add("active");
   renderSchedule("my");
   closeModal();
-  // Give the browser a tick to apply the render before opening the print dialog
   setTimeout(() => window.print(), 50);
 });
 
